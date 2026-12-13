@@ -1866,9 +1866,9 @@ function initAll() {
 
 async function bootstrap() {
   try {
-    const regResp = await fetch("./data/games.json");
+    const regResp = await fetch("./data/games.json", { cache: "no-store" });
     const registry = await regResp.json();
-    const packs = await Promise.all(registry.map(entry => fetch(entry.file).then(r => r.json())));
+    const packs = await Promise.all(registry.map(entry => fetch(entry.file, { cache: "no-store" }).then(r => r.json())));
     gamesLibrary = packs;
     selectGame(gamesLibrary[0].id);
   } catch (err) {
