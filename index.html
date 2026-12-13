@@ -2048,13 +2048,6 @@
           renderSetup();
         });
       });
-      container.querySelectorAll("[data-inline-comp]").forEach(btn => {
-        btn.addEventListener("click", e => {
-          e.preventDefault();
-          e.stopPropagation();
-          openComponentModal(btn.dataset.inlineComp);
-        });
-      });
 
       const checkedSet = getSetupSet();
       const steps = currentGame.setupSteps || [];
@@ -2087,6 +2080,13 @@
           if (cb.checked) checkedSet.add(cb.dataset.setupId);
           else checkedSet.delete(cb.dataset.setupId);
           renderSetup();
+        });
+      });
+      container.querySelectorAll("[data-inline-comp]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.preventDefault();
+          e.stopPropagation();
+          openComponentModal(btn.dataset.inlineComp);
         });
       });
 
