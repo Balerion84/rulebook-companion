@@ -1,0 +1,1174 @@
+{
+  "id": "king-of-tokyo",
+  "title": "King of Tokyo",
+  "shortTitle": "King of Tokyo",
+  "subtitle": "Richard Garfield · IELLO (1. edícia, 2010)",
+  "meta": "2–6 hráčov · 30 min · 8+",
+  "source": "rulebooks/KingofTokyo-ReglesUS-light.pdf (4 strany)",
+  "simulatorType": "kot-dice",
+  "searchPlaceholder": "Hľadaj pravidlo, kartu alebo otázku (napr. liečenie v Tokiu, tri trojky, Mimic, ústup, Tokyo Bay)...",
+  "quickChips": [
+    {
+      "label": "Liečenie v Tokiu",
+      "query": "liečenie v Tokiu"
+    },
+    {
+      "label": "Tri trojky (★)",
+      "query": "tri trojky"
+    },
+    {
+      "label": "Ústup z Tokia",
+      "query": "ústup"
+    },
+    {
+      "label": "Tokyo Bay (5–6)",
+      "query": "Tokyo Bay"
+    },
+    {
+      "label": "Karta ≠ útok",
+      "query": "Gas Refinery"
+    },
+    {
+      "label": "Mimic",
+      "query": "Mimic"
+    }
+  ],
+  "goal": {
+    "eyebrow": "Cieľ hry · 2 spôsoby ako vyhrať",
+    "title": "Staň sa Kráľom Tokia",
+    "desc": "Hra okamžite končí, keď niektorá príšera splní jednu z dvoch podmienok:",
+    "badges": [
+      {
+        "value": "20★",
+        "label": "Získať 20<br/>víťazných bodov"
+      },
+      {
+        "value": "1♥",
+        "label": "Zostať posledná<br/>preživšia príšera"
+      }
+    ]
+  },
+  "setupModes": [
+    {
+      "id": "2-4",
+      "label": "2–4 hráči",
+      "notice": "<strong>Režim 2–4 hráči:</strong> Používate iba <strong>Tokyo City</strong> (v Tokiu je vždy max. 1 príšera). Tokyo Bay nechajte neobsadenú."
+    },
+    {
+      "id": "5-6",
+      "label": "5–6 hráčov (+ Zátoka)",
+      "notice": "<strong>Režim 5–6 hráčov:</strong> Aktivuje sa aj <strong>Tokyo Bay</strong> (v Tokiu môžu byť až 2 príšery naraz). Ak počas hry klesne počet hráčov pod 5, príšera v Tokyo Bay musí odísť."
+    }
+  ],
+  "setupSteps": [
+    {
+      "id": "monsters",
+      "title": "Výber príšer a dosiek",
+      "detail": "Každý hráč si vyberie príšeru (Gigazaur, Cyber Bunny, Kraken, Meka Dragon, Alienoid, The King), jej figúrku so stojanom a dosku príšery. Nastav 10 životov (♥) a 0 víťazných bodov (★)."
+    },
+    {
+      "id": "board",
+      "title": "Hracia doska Tokia",
+      "detail": "Polož dosku Tokia do stredu stola. Na začiatku hry v Tokiu nikto nestojí.",
+      "modeDetails": {
+        "5-6": "Polož dosku Tokia do stredu stola. Pre 5–6 hráčov sa používa Tokyo City aj Tokyo Bay. Na začiatku hry v Tokiu nikto nestojí."
+      }
+    },
+    {
+      "id": "cards",
+      "title": "Balíček 66 kariet a ponuka",
+      "detail": "Zamiešaj 66 kariet a vylož prvé 3 karty lícom nahor vedľa balíčka a 28 žetónov (3 Smoke, 1 Mimic, 12 Shrink, 12 Poison)."
+    },
+    {
+      "id": "dice",
+      "title": "Kocky (6 čiernych + 2 zelené)",
+      "detail": "Polož 6 čiernych kociek do stredu stola. 2 zelené kocky daj bokom — používajú sa len so špeciálnymi kartami."
+    },
+    {
+      "id": "energy",
+      "title": "Bank energie",
+      "detail": "Priprav spoločnú kôpku všetkých zelených kociek energie (⚡)."
+    },
+    {
+      "id": "first-player",
+      "title": "Určenie začínajúceho hráča",
+      "detail": "Každý hráč hodí 6 čiernych kociek. Začína hráč, ktorý hodil najviac symbolov útoku (🐾). Hrá sa v smere hodinových ručičiek (doľava)."
+    }
+  ],
+  "zonesTitle": "3. Ako funguje Tokio a Tokyo Bay",
+  "zonesDesc": "Klikni na pozíciu príšery a zisti, aké výhody, nevýhody a ciele útoku pre ňu platia.",
+  "zones": {
+    "city": {
+      "title": "Tokyo City (Hlavné Tokio)",
+      "badge": "2–6 hráčov · Prioritná pozícia",
+      "shortDesc": "Hlavné miesto v Tokiu. Obsadzuje sa vždy ako prvé.",
+      "points": [
+        "Vstup do Tokyo City: okamžite získaš +1★.",
+        "Začiatok tvojho ťahu v Tokyo City: získaš +2★.",
+        "Tvoje útoky (🐾) zasahujú VŠETKY príšery mimo Tokia.",
+        "NEMÔŽEŠ použiť symbol liečenia (♥) na kockách — liečiť ťa môžu len karty.",
+        "Ak ťa zasiahne útok (🐾), môžeš Tokio opustiť (ústup / yield) útočníkovi, ale zranenie stále dostaneš.",
+        "Ak sú pri hre 5–6 hráčov voľné obe miesta, Tokyo City sa MUSÍ obsadiť ako prvé."
+      ]
+    },
+    "bay": {
+      "title": "Tokyo Bay (Tokijská zátoka)",
+      "badge": "Pokročilé pravidlo · Len 5–6 hráčov",
+      "shortDesc": "Druhé miesto v Tokiu. Zatvára sa, ak klesne počet hráčov pod 5.",
+      "points": [
+        "Platí úplne rovnako ako Tokyo City: +1★ pri vstupe, +2★ na začiatku ťahu, zákaz liečenia kockami ♥.",
+        "Všetky karty, ktoré spomínajú „Tokyo“, platia pre Tokyo City aj Tokyo Bay.",
+        "Príšera v Tokyo Bay a príšera v Tokyo City na seba navzájom NEÚTOČIA — obe zasahujú všetkých mimo Tokia.",
+        "Jedna príšera nikdy nemôže obsadiť Tokyo City aj Tokyo Bay naraz.",
+        "Ak je hráč vyradený a v hre zostanú 4 alebo menej príšer, Tokyo Bay sa okamžite ruší a príšera v nej musí z Tokia odísť!"
+      ]
+    },
+    "outside": {
+      "title": "Mimo Tokia (Predmestie)",
+      "badge": "Všetci ostatní hráči",
+      "shortDesc": "Bezpečnejšia zóna — môžeš sa liečiť kockami ♥ a útočíš na Tokio.",
+      "points": [
+        "Môžeš normálne používať kocky ♥ na liečenie (do maxima 10♥, ak karta nehovorí inak).",
+        "Tvoje útoky (🐾) zasahujú všetky príšery, ktoré sú momentálne v Tokiu (Tokyo City aj Tokyo Bay).",
+        "Ak je Tokio voľné (alebo ho niekto po tvojom útoku opustil), MUSÍŠ do Tokia vstúpiť (+1★).",
+        "Prvý útok v hre do prázdneho Tokia nespôsobuje nikomu zranenie — iba vstúpiš do Tokyo City (+1★)."
+      ]
+    }
+  },
+  "quickTurn": {
+    "title": "Priebeh ťahu (v presnom poradí)",
+    "note": "Po ťahu posuň kocky doľava",
+    "steps": [
+      {
+        "tag": "KROK 1",
+        "title": "Hoď a prehoď kocky",
+        "desc": "Hoď 6 čiernych kociek (+ zelené z kariet). Až 2 prehodenia ľubovoľných kociek (aj skôr odložených)."
+      },
+      {
+        "tag": "KROK 2",
+        "title": "Vyhodnoť symboly",
+        "desc": "Spočítaj ★ z trojíc, zober ⚡, rozdaj zranenia 🐾 (vstup/ústup z Tokia) a vylieč ♥ (len mimo Tokia)."
+      },
+      {
+        "tag": "KROK 3 (voliteľné)",
+        "title": "Kupuj alebo meň karty",
+        "desc": "Kúp ľubovoľné z 3 kariet za ⚡ alebo zaplať 2⚡ za výmenu všetkých 3. Kúpená karta sa ihneď doplní."
+      },
+      {
+        "tag": "KROK 4",
+        "title": "Koniec ťahu",
+        "desc": "Vyhodnoť efekty kariet na konci ťahu (napr. Solar Powered) a odovzdaj kocky hráčovi po ľavici."
+      }
+    ]
+  },
+  "quickCards": [
+    {
+      "title": "Symboly na kockách",
+      "items": [
+        {
+          "badge": "1 2 3",
+          "badgeClass": "",
+          "title": "Víťazné body (★)",
+          "text": "Trojica rovnakých čísel = toľko ★ (napr. <strong>3× trojka = 3★</strong>, nie 9!). Každá ďalšia rovnaká kocka = <strong>+1★</strong>."
+        },
+        {
+          "badge": "⚡",
+          "badgeClass": "text-[var(--success)]",
+          "title": "Energia",
+          "text": "1 kocka energie za každý ⚡ (netreba trojicu). Energia sa prenáša do ďalších ťahov."
+        },
+        {
+          "badge": "🐾",
+          "badgeClass": "text-[var(--error)]",
+          "title": "Útok (1 zranenie = -1♥)",
+          "text": "V Tokiu → biješ <strong>všetkých mimo Tokia</strong>. Mimo Tokia → biješ <strong>všetkých v Tokiu</strong>. Prvý 🐾 do prázdneho Tokia nedáva zranenie!"
+        },
+        {
+          "badge": "♥",
+          "badgeClass": "text-[var(--warning)]",
+          "title": "Liečenie (+1♥)",
+          "text": "Vylieči 1 stratený život (max 10♥ bez karty). <strong>V Tokiu sa kockami ♥ liečiť NEDÁ</strong> (kartami áno)."
+        }
+      ]
+    },
+    {
+      "title": "Tokio & Karty v skratke",
+      "items": [
+        {
+          "badge": "+1/+2★",
+          "badgeClass": "text-[var(--warning)]",
+          "title": "Bonusy v Tokiu",
+          "text": "<strong>Vstup do Tokia:</strong> +1★. <strong>Začiatok ťahu v Tokiu:</strong> +2★. V Tokiu sa nedá liečiť kockami ♥."
+        },
+        {
+          "badge": "ÚSTUP",
+          "badgeClass": "text-[var(--error)]",
+          "title": "Opustenie Tokia (Yield)",
+          "text": "Po útoku 🐾 môžeš Tokio opustiť — <strong>zranenie však stále dostaneš</strong>. Útočník musí nastúpiť."
+        },
+        {
+          "badge": "KEEP",
+          "badgeClass": "text-[var(--primary)]",
+          "title": "Karty KEEP vs DISCARD",
+          "text": "<strong>KEEP:</strong> trvalý efekt do konca hry. <strong>DISCARD:</strong> okamžitý efekt a odhodenie."
+        },
+        {
+          "badge": "2⚡",
+          "badgeClass": "text-[var(--success)]",
+          "title": "Výmena ponuky (Sweep)",
+          "text": "Zaplať <strong>2⚡</strong>, odhoď všetky 3 karty a vylož 3 nové. Nákupy a výmeny v ľubovoľnom poradí."
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "yield-damage",
+      "label": "Zranil ma súper v Tokiu — môžem utiecť bez zranenia?",
+      "verdict": "NIE — zranenie dostaneš vždy, až potom môžeš ustúpiť.",
+      "detail": "Ak si v Tokiu (City alebo Bay) a zasiahne ťa útok (🐾), najprv si odrátaš celé zranenie. Potom sa môžeš rozhodnúť Tokio opustiť (yield) a útočník musí nastúpiť na tvoje miesto (získa +1★). Výnimkou sú len karty, ktoré výslovne umožňujú opustiť Tokio bez zranenia — aj vtedy však útočník vstupuje do Tokia.",
+      "ref": "Str. 2 — Becoming King of Tokyo · Str. 3 — Glossary (Leaving Tokyo)"
+    },
+    {
+      "id": "card-damage",
+      "label": "Zranila ma karta (napr. Gas Refinery) v Tokiu — môžem ustúpiť?",
+      "verdict": "NIE — poškodenie z karty pri nákupe NIE JE útok.",
+      "detail": "Karty typu Discard, ktoré spôsobujú zranenie pri nákupe (napr. Gas Refinery), sa nepovažujú za útok. Príšery v Tokiu preto NEMÔŽU ustúpiť. Ak ťa takáto karta vyradí z hry, nikto tvoje miesto v Tokiu nepreberá a Tokio zostáva prázdne.",
+      "ref": "Str. 2 — Warning · Str. 3 — Glossary (Attack)"
+    },
+    {
+      "id": "first-claw",
+      "label": "Tokio je prázdne a hodil som 🐾 — koľko zranení rozdám?",
+      "verdict": "0 zranení — iba vstúpiš do Tokyo City (+1★).",
+      "detail": "Prvá príšera v hre (alebo keď je Tokio úplne prázdne), ktorá hodí aspoň jednu 🐾, nespôsobí žiadne zranenie. Namiesto toho prevezme kontrolu nad Tokyo City a získa +1★.",
+      "ref": "Str. 1 — Attack · Str. 2 — Becoming King of Tokyo"
+    },
+    {
+      "id": "drop-to-4",
+      "label": "Hráme v 5–6, jeden vypadol a zostali 4 hráči — čo s Tokyo Bay?",
+      "verdict": "Tokyo Bay sa okamžite zatvára a príšera v nej musí odísť.",
+      "detail": "Akonáhle počet preživších príšer klesne pod 5 (t. j. na 4 alebo menej), Tokyo Bay už nesmie byť obsadená. Príšera stojaca v Tokyo Bay musí okamžite opustiť Tokio a vrátiť sa mimo Tokia.",
+      "ref": "Str. 2 — Advanced Rule (Tokyo Bay) · Str. 3 — 5-player example"
+    },
+    {
+      "id": "win-and-die",
+      "label": "Získal som 20★, ale v tom istom ťahu som zomrel (0♥)!",
+      "verdict": "Nevyhrávaš — na víťazstvo musíš ťah prežiť.",
+      "detail": "Vďaka efektom kariet je možné dosiahnuť 20★ a zároveň prísť o posledný život v tom istom ťahu. Pravidlá jasne hovoria: aby si mohol vyhlásiť víťazstvo, musíš ťah prežiť. Ak sú všetci hráči vyradení naraz, prehrávajú všetci!",
+      "ref": "Str. 3 — Understanding the Cards"
+    },
+    {
+      "id": "zero-damage-attack",
+      "label": "Hodil som 🐾, ale súper zranenie zablokoval (0 dmg) — platí Poison Spit?",
+      "verdict": "NIE — ak útok spôsobí 0 zranení, už sa nepovažuje za útok.",
+      "detail": "Ak útok nakoniec nespôsobí žiadne zranenie (napr. kvôli karte Camouflage), prestáva sa počítať ako útok pre efekty kariet ako Poison Spit alebo Herbivore. Rovnako karta zvyšujúca zranenie útoku nezvýši 0 na 1, ak si nehodil žiadnu 🐾.",
+      "ref": "Str. 3 — Glossary (Attack/Attacking Monster)"
+    },
+    {
+      "id": "both-yield",
+      "label": "V 5–6 hráčoch som zaútočil a ustúpili OBE príšery z Tokia!",
+      "verdict": "Vstupuješ do Tokyo City (+1★), Tokyo Bay zostáva prázdna.",
+      "detail": "Jedna príšera nikdy nemôže obsadiť Tokyo City aj Tokyo Bay naraz. Ak máš na výber (obe miesta sa uvoľnili), MUSÍŠ ako prvé obsadiť Tokyo City. Tokyo Bay zostane dočasne voľná pre ďalšieho útočníka.",
+      "ref": "Str. 2 — Tokyo Bay · Str. 3 — 5-player example"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Hodil si štyri trojky (3, 3, 3, 3). Koľko víťazných bodov (★) získaš?",
+      "options": [
+        "12★ (4 × 3)",
+        "4★ (3★ za trojicu + 1★ za štvrtú trojku)",
+        "3★ (maximálne za trojicu)"
+      ],
+      "correct": 1,
+      "explain": "Trojica 3 má hodnotu 3★ (nie 9!) a každá ďalšia rovnaká kocka pridáva vždy +1★. Spolu teda 3 + 1 = 4★."
+    },
+    {
+      "q": "Si v Tokiu, máš 6♥ a hodíš dve srdiečka (♥ ♥). Čo sa stane?",
+      "options": [
+        "Vyliečiš sa na 8♥",
+        "Nevyliečiš sa vôbec — kocky ♥ v Tokiu nefungujú",
+        "Vyliečiš sa len o 1♥"
+      ],
+      "correct": 1,
+      "explain": "Príšera v Tokiu (Tokyo City aj Tokyo Bay) nemôže použiť symbol ♥ na kockách. Liečiť sa v Tokiu môže iba pomocou kariet!"
+    },
+    {
+      "q": "Pri prvom prehodení si odložíš dve kocky. Môžeš ich pri druhom prehodení predsa len prehodiť?",
+      "options": [
+        "Áno, odložené kocky z prvého prehodenia môžeš v druhom opäť prehodiť",
+        "Nie, raz odložené kocky sú zamknuté do konca ťahu"
+      ],
+      "correct": 0,
+      "explain": "Pravidlá (str. 1) výslovne uvádzajú: „Dice kept on the first reroll can be kept again or rerolled on the second.“"
+    },
+    {
+      "q": "Súper mimo Tokia na teba zaútočil za 3🐾. Rozhodneš sa opustiť Tokio. Koľko životov stratíš?",
+      "options": [
+        "0♥, pretože si stihol utiecť",
+        "3♥ — zranenie dostaneš aj tak, potom opustíš Tokio",
+        "1♥ ako penalizáciu za ústup"
+      ],
+      "correct": 1,
+      "explain": "Ústup z Tokia ťa nezachráni pred zranením z daného útoku — najprv stratíš 3♥ a až potom uvoľníš miesto útočníkovi."
+    },
+    {
+      "q": "Súper kúpil Discard kartu Gas Refinery, ktorá ti dá 3 zranenia v Tokiu. Môžeš kvôli tomu opustiť Tokio?",
+      "options": [
+        "Áno, pri každom zranení v Tokiu môžem ustúpiť",
+        "Nie, zranenie z karty nie je útok, takže nemôžeš ustúpiť"
+      ],
+      "correct": 1,
+      "explain": "Poškodenie z karty pri nákupe sa nepovažuje za útok. Nemôžeš ustúpiť, a ak ťa takáto karta vyradí, Tokio zostane prázdne."
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch-contents",
+      "title": "Obsah balenia a cieľ hry",
+      "page": "Str. 1",
+      "tags": [
+        "obsah",
+        "balenie",
+        "komponenty",
+        "cieľ",
+        "výhra",
+        "20",
+        "žetóny",
+        "kocky"
+      ],
+      "blocks": [
+        {
+          "heading": "Obsah krabice",
+          "text": "Pravidlá · 1 hracia doska Tokia (Tokyo City + Tokyo Bay) · 66 kariet · 28 žetónov (3 Smoke / Dym, 1 Mimic / Mimik, 12 Shrink / Zmenšenie, 12 Poison / Jed) · 8 kociek (6 čiernych základných + 2 zelené bonusové) · 6 dosiek príšer · 6 kartónových figúrok so 6 stojanmi · kôpka kociek energie (⚡)."
+        },
+        {
+          "heading": "Cieľ hry",
+          "text": "Staň sa Kráľom Tokia. Hra končí okamžite, keď niektorá príšera získa 20 víťazných bodov (★) alebo zostane poslednou preživšou príšerou v hre."
+        }
+      ]
+    },
+    {
+      "id": "ch-setup",
+      "title": "Príprava hry a začínajúci hráč",
+      "page": "Str. 1",
+      "tags": [
+        "setup",
+        "príprava",
+        "začiatok",
+        "prvý hráč",
+        "počet hráčov",
+        "zelené kocky"
+      ],
+      "blocks": [
+        {
+          "heading": "Rozloženie hry",
+          "text": "Každý hráč si vezme figúrku a dosku príšery, nastaví 10 životov (♥) a 0 víťazných bodov (★). Dosku Tokia položte do stredu. Pre 2–4 hráčov (alebo prvú hru) sa používa len Tokyo City; pre 5–6 hráčov aj Tokyo Bay. Na začiatku hry v Tokiu nikto nie je. Zamiešajte 66 kariet a vyložte 3 karty lícom nahor. Do stredu dajte 6 čiernych kociek (2 zelené bokom pre špeciálne karty) a vytvorte bank energie (⚡)."
+        },
+        {
+          "heading": "Kto začína?",
+          "text": "Každý hráč hodí 6 čiernych kociek. Začína ten, kto hodil najviac symbolov útoku (🐾). Ťahy pokračujú po ľavici (v smere hodinových ručičiek)."
+        }
+      ]
+    },
+    {
+      "id": "ch-dice",
+      "title": "Krok 1 & 2: Hádzanie a vyhodnotenie kociek",
+      "page": "Str. 1–2",
+      "tags": [
+        "kocky",
+        "hod",
+        "prehodenie",
+        "reroll",
+        "trojica",
+        "energia",
+        "útok",
+        "liečenie",
+        "príklad",
+        "gigazaur"
+      ],
+      "blocks": [
+        {
+          "heading": "1. Hod a prehodenie",
+          "text": "Na začiatku ťahu hodíš všetkých 6 kociek (plus zelené, ak máš príslušné karty). Potom môžeš až dvakrát prehodiť ľubovoľný počet kociek (celkovo max. 3 hody). Kocky, ktoré si si odložil pri prvom prehodení, si môžeš nechať, ale môžeš ich pri druhom prehodení aj znovu prehodiť."
+        },
+        {
+          "heading": "2. Vyhodnotenie symbolov",
+          "text": "• 1 / 2 / 3 (Víťazné body ★): Trojica rovnakých čísel dáva toľko ★ (napr. tri 3 = 3★, nie 9!). Každá ďalšia rovnaká kocka pridáva +1★.\n• ⚡ (Energia): Každý symbol ⚡ dáva 1 kocku energie (netreba trojicu). Kocky energie si môžeš šetriť z ťahu na ťah.\n• 🐾 (Útok): Každá 🐾 spôsobí 1 zranenie (-1♥) príšerám, ktoré NIE sú na rovnakom mieste ako ty (v Tokiu → všetci mimo Tokia; mimo Tokia → všetci v Tokiu). Ak príšera klesne na 0♥, vypadáva z hry. Prvá príšera v hre, ktorá hodí 🐾 do prázdneho Tokia, nedáva zranenie — namiesto toho vstúpi do Tokyo City (+1★).\n• ♥ (Liečenie): Každé ♥ vylieči 1 stratený život. Maximum je 10♥ (ak karta nehovorí inak). V Tokiu sa symbol ♥ na kockách nesmie použiť."
+        },
+        {
+          "heading": "Oficiálny príklad z pravidiel (Gigazaur)",
+          "text": "Gigazaur hodí [1, 2, 3, 3, ♥, ⚡]. Odloží si [3, 3], prehodí zvyšok a padne [3, 3, 2, 2, 2, 🐾]. V druhom prehodení sa rozhodne prehodiť odložené [3, 3] a [🐾] — skončí s [2, 2, 2, 2, ⚡, 🐾]. Vyhodnotenie: trojica dvojok = 2★ + štvrtá dvojka = +1★ (spolu 3★), 1⚡ = 1 kocka energie, 1🐾 = CyberBunny v Tokiu stráca 1♥ (keby bol Gigazaur v Tokiu, stratili by 1♥ všetci ostatní). Nekúpi kartu a posúva kocky doľava."
+        }
+      ]
+    },
+    {
+      "id": "ch-cards",
+      "title": "Krok 3 & 4: Nákup kariet a koniec ťahu",
+      "page": "Str. 2–3",
+      "tags": [
+        "karty",
+        "nákup",
+        "keep",
+        "discard",
+        "sweep",
+        "výmena",
+        "koniec ťahu",
+        "20",
+        "vyradenie"
+      ],
+      "blocks": [
+        {
+          "heading": "Typy kariet",
+          "text": "Cena karty (⚡) je v ľavom hornom rohu. Karty KEEP (Nechaj si) zostávajú pred tebou do konca hry (ak karta neuvádza podmienku odhodenia). Karty DISCARD (Odhod) sa vyhodnotia okamžite po kúpe a potom sa odhodia."
+        },
+        {
+          "heading": "Nákup a výmena ponuky (Sweep)",
+          "text": "Po vyhodnotení kociek môžeš kúpiť ľubovoľnú z 3 vyložených kariet. Kúpená karta sa OKAMŽITE doplní z vrchu balíčka. Za 2⚡ môžeš odhodiť (sweep) všetky 3 vyložené karty a vyložiť 3 nové. Nakupovať a vymieňať ponuku môžeš v ľubovoľnom poradí, pokiaľ máš dosť energie."
+        },
+        {
+          "heading": "Koniec ťahu a hraničné víťazstvo",
+          "text": "Niektoré efekty kariet sa vyhodnocujú na konci ťahu. Potom odovzdáš kocky hráčovi po ľavici. Poznámka: Karta nemôže zvýšiť životy nad 10♥, ak to výslovne nehovorí. Ak v jednom ťahu získaš 20★ a zároveň si vyradený (0♥), ťah musíš prežiť, aby si vyhral. Ak sú všetky príšery vyradené naraz, prehrávajú všetci!"
+        }
+      ]
+    },
+    {
+      "id": "ch-tokyo",
+      "title": "Tokio, ústup a pokročilé pravidlo Tokyo Bay (5–6 hráčov)",
+      "page": "Str. 2–3",
+      "tags": [
+        "tokio",
+        "tokyo city",
+        "tokyo bay",
+        "zátoka",
+        "ústup",
+        "yield",
+        "5 hráčov",
+        "6 hráčov",
+        "príklad"
+      ],
+      "blocks": [
+        {
+          "heading": "Ako funguje Tokio",
+          "text": "• Pri vstupe do Tokia získaš +1★.\n• Na začiatku svojho ťahu v Tokiu získaš +2★.\n• V Tokiu nemôžeš použiť ♥ na kockách (liečenie kartami funguje).\n• Ak si v Tokiu napadnutý (🐾), môžeš ustúpiť (yield) útočníkovi — zranenie však stále dostaneš. Ak ťa útok v Tokiu vyradí, útočník tvoje miesto automaticky preberá.\n• UPOZORNENIE: Zranenie z Discard karty NIE JE útok — nemôžeš ustúpiť a pri vyradení takouto kartou zostáva Tokio prázdne."
+        },
+        {
+          "heading": "Tokyo Bay (pre 5–6 hráčov)",
+          "text": "Pri 5–6 hráčoch môžu byť v Tokiu dve príšery naraz (Tokyo City a Tokyo Bay). Obe miesta sa počítajú ako „v Tokiu“. Ak príšera mimo Tokia zaútočí, musí vstúpiť, ak je aspoň jedno miesto voľné alebo uvoľnené (ak sú voľné obe, Tokyo City má prednosť). Jedna príšera nikdy nemôže obsadiť obe miesta. Ak počet preživších príšer klesne pod 5 (≤4), Tokyo Bay sa ruší a príšera v nej musí Tokio opustiť."
+        },
+        {
+          "heading": "Oficiálny príklad hry 5 hráčov",
+          "text": "Gigazaur je v Tokyo City, Kraken v Tokyo Bay; Kong, MekaDragon a CyberBunny sú vonku. MekaDragon hodí 4🐾 → obaja v Tokiu dostanú 4 zranenia a obaja ustúpia → MekaDragon musí vstúpiť do Tokyo City (+1★), Bay zostáva voľná. Gigazaur hodí 1🐾 → zraní MekaDragona a musí vstúpiť do voľnej Tokyo Bay (+1★). CyberBunny hodí 1🐾 → zraní oboch, Gigazaur ustúpi z Bay → CyberBunny vstupuje do Bay (+1★). Neskôr MekaDragon vyradí Gigazaura → zostali len 4 hráči → CyberBunny musí okamžite opustiť Tokyo Bay!"
+        }
+      ]
+    },
+    {
+      "id": "ch-glossary",
+      "title": "Oficiálny slovník pojmov (Glossary)",
+      "page": "Str. 3",
+      "tags": [
+        "slovník",
+        "glossary",
+        "reroll",
+        "damage",
+        "attack",
+        "leaving tokyo",
+        "flee",
+        "eliminated",
+        "camouflage"
+      ],
+      "blocks": [
+        {
+          "heading": "Reroll (Prehodenie)",
+          "text": "Dodatočné prehodenie ľubovoľného počtu kociek počas ťahu príšery, pokiaľ karta výslovne nešpecifikuje, že sa prehadzuje len jedna kocka."
+        },
+        {
+          "heading": "Damage (Zranenie)",
+          "text": "Strata životov (♥)."
+        },
+        {
+          "heading": "Attack / Attacking Monster (Útok / Útočiaca príšera)",
+          "text": "Príšera útočí iba vtedy, keď má aspoň jednu 🐾. Karta, ktorá zvyšuje zranenie útoku, nezvýši zranenie z 0 na 1, ak nemáš 🐾. Ak útok nakoniec nespôsobí žiadne zranenie (napr. kvôli Camouflage), prestáva sa počítať ako útok pre karty ako Poison Spit alebo Herbivore. Ak karta spôsobí zranenie pri nákupe (napr. Gas Refinery), NIE JE to útok — príšery nemôžu ustúpiť a karty upravujúce útoky naň nepôsobia."
+        },
+        {
+          "heading": "Leaving Tokyo / Flee (Opustenie Tokia / Útek)",
+          "text": "Príšera môže opustiť Tokio (prenechať miesto) príšere, ktorá na ňu práve zaútočila. Ak karta dovolí príšere opustiť Tokio bez zranenia z útoku, útočník aj tak musí vstúpiť do Tokia."
+        },
+        {
+          "heading": "Eliminated (Vyradený)",
+          "text": "Keď máš 0♥ (vypadávaš z hry)."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "id": "faq-triples",
+      "category": "Kocky",
+      "q": "Koľko víťazných bodov (★) dávajú tri trojky (3, 3, 3) a čo štvrtá trojka?",
+      "a": "Tri trojky dávajú 3★ (NIE 9!). Každá ďalšia kocka rovnakého čísla pridáva +1★. Príklady: 3× jednotka = 1★, 4× jednotka = 2★, 3× dvojka = 2★, 4× dvojka = 3★, 3× trojka = 3★, 5× trojka = 5★.",
+      "keywords": [
+        "tri trojky",
+        "trojica",
+        "body",
+        "victory points",
+        "1 2 3"
+      ]
+    },
+    {
+      "id": "faq-reroll-kept",
+      "category": "Kocky",
+      "q": "Môžem v druhom prehodení prehodiť kocky, ktoré som si pri prvom prehodení odložil?",
+      "a": "Áno! Pravidlá to výslovne povoľujú: kocky odložené po prvom hode si môžeš v druhom prehodení nechať, alebo ich opäť zobrať a prehodiť.",
+      "keywords": [
+        "prehodenie",
+        "reroll",
+        "odložené kocky",
+        "zamknuté"
+      ]
+    },
+    {
+      "id": "faq-green-dice",
+      "category": "Kocky",
+      "q": "Na čo slúžia 2 zelené kocky v balení?",
+      "a": "Na začiatku hry sa odkladajú bokom. Do hry sa dostávajú iba vtedy, keď si hráč kúpi špeciálnu kartu (napr. Extra Head), ktorá mu umožňuje hádzať ďalšou kockou navyše.",
+      "keywords": [
+        "zelené kocky",
+        "green dice",
+        "extra head",
+        "8 kociek"
+      ]
+    },
+    {
+      "id": "faq-heal-tokyo",
+      "category": "Tokio & Zátoka",
+      "q": "Môžem sa v Tokiu vyliečiť, keď hodím srdiečka (♥) alebo kúpim liečiacu kartu?",
+      "a": "Kockami ♥ sa v Tokiu (Tokyo City ani Tokyo Bay) liečiť NEMÔŽEŠ. Liečenie pomocou kariet (napr. Heal, Regeneration, Even Bigger) však v Tokiu funguje normálne! Bez špeciálnej karty sa však nikto nedostane nad 10♥.",
+      "keywords": [
+        "liečenie",
+        "heal",
+        "srdiečko",
+        "životy",
+        "v tokiu",
+        "10"
+      ]
+    },
+    {
+      "id": "faq-yield-damage",
+      "category": "Tokio & Zátoka",
+      "q": "Ak opustím Tokio po útoku (ústup / yield), vyhnem sa zraneniu?",
+      "a": "Nie. Najprv utrpíš celé zranenie z útoku a až potom sa rozhodneš, či v Tokiu zostaneš, alebo ustúpiš útočníkovi. Výnimkou sú len špeciálne karty (napr. Jets), ktoré výslovne rušia zranenie pri úteku.",
+      "keywords": [
+        "ústup",
+        "yield",
+        "flee",
+        "útek",
+        "zranenie",
+        "opustiť tokio"
+      ]
+    },
+    {
+      "id": "faq-first-attack",
+      "category": "Tokio & Zátoka",
+      "q": "Spôsobí prvý útok (🐾) v hre zranenie ostatným hráčom?",
+      "a": "Nie. Keď je Tokio prázdne, prvá príšera, ktorá hodí aspoň 1🐾, nespôsobí nikomu zranenie — namiesto toho obsadí Tokyo City a získa +1★.",
+      "keywords": [
+        "prvý útok",
+        "prázdne tokio",
+        "vstup",
+        "labka"
+      ]
+    },
+    {
+      "id": "faq-tokyo-bay-4",
+      "category": "Tokio & Zátoka",
+      "q": "Kedy sa používa Tokyo Bay a čo ak počas hry niekto vypadne?",
+      "a": "Tokyo Bay sa používa iba v hre 5–6 hráčov. Ak počas hry vypadne hráč a v hre zostanú 4 alebo menej príšer, Tokyo Bay sa okamžite uzatvára a príšera, ktorá tam stála, musí Tokio opustiť.",
+      "keywords": [
+        "tokyo bay",
+        "zátoka",
+        "5 hráčov",
+        "6 hráčov",
+        "4 hráči",
+        "vyradenie"
+      ]
+    },
+    {
+      "id": "faq-card-not-attack",
+      "category": "Útok & Zranenie",
+      "q": "Počíta sa zranenie z karty (napr. Gas Refinery) ako útok? Môžem ustúpiť z Tokia?",
+      "a": "Nie! Zranenie spôsobené kúpou Discard karty sa nepovažuje za útok. Hráč v Tokiu preto nemôže ustúpiť, karty upravujúce útoky naň nepôsobia, a ak hráč v Tokiu na toto zranenie zomrie, nikto zaňho do Tokia nevstupuje (Tokio zostáva prázdne).",
+      "keywords": [
+        "gas refinery",
+        "discard",
+        "útok",
+        "attack",
+        "karta",
+        "ústup"
+      ]
+    },
+    {
+      "id": "faq-zero-damage",
+      "category": "Útok & Zranenie",
+      "q": "Čo ak môj útok spôsobí 0 zranení (napr. kvôli Camouflage) alebo nemám žiadnu 🐾?",
+      "a": "Ak nemáš aspoň 1🐾, vôbec neútočíš — karta zvyšujúca zranenie útoku nezvýši 0 na 1. Ak si hodil 🐾, ale cieľ znížil zranenie na 0 (napr. Camouflage), už sa to nepovažuje za útok pre efekty kariet ako Poison Spit alebo Herbivore.",
+      "keywords": [
+        "camouflage",
+        "0 zranení",
+        "poison spit",
+        "herbivore",
+        "attack",
+        "útok"
+      ]
+    },
+    {
+      "id": "faq-sweep-order",
+      "category": "Karty & Špeciálne karty",
+      "q": "Môžem v jednom ťahu kúpiť kartu, potom za 2⚡ vymeniť ponuku (sweep) a kúpiť ďalšiu?",
+      "a": "Áno. Nákupy kariet aj výmenu všetkých 3 kariet za 2⚡ môžeš robiť v ľubovoľnom poradí a koľkokrát chceš, pokiaľ máš energiu (⚡). Každá kúpená karta sa okamžite doplní z vrchu balíčka.",
+      "keywords": [
+        "sweep",
+        "výmena",
+        "ponuka",
+        "nákup",
+        "2 energie",
+        "poradie"
+      ]
+    },
+    {
+      "id": "faq-20-and-die",
+      "category": "Výhra & Vyradenie",
+      "q": "Čo ak získam 20★ a v tom istom ťahu klesnem na 0♥? A čo ak zomrú všetci naraz?",
+      "a": "Na víťazstvo musíš ťah prežiť — ak dosiahneš 20★ ale v tom istom ťahu si vyradený, nevyhrávaš. Ak sú všetky príšery vyradené súčasne, smola — prehrávajú všetci!",
+      "keywords": [
+        "20 bodov",
+        "výhra",
+        "smrť",
+        "vyradenie",
+        "remíza",
+        "všetci zomrú"
+      ]
+    },
+    {
+      "id": "faq-eliminate-in-tokyo",
+      "category": "Výhra & Vyradenie",
+      "q": "Kto ide do Tokia, ak niekoho v Tokiu vyradím útokom (🐾)?",
+      "a": "Ak príšeru v Tokiu vyradíš útokom, automaticky preberáš jej miesto v Tokiu (a získaš +1★). Ak však bola vyradená kartou (nie útokom), Tokio zostáva prázdne.",
+      "keywords": [
+        "vyradenie v tokiu",
+        "smrť v tokiu",
+        "prebratie"
+      ]
+    },
+    {
+      "id": "card-even-bigger",
+      "category": "Karty & Špeciálne karty",
+      "badge": "Špeciálna karta · 4⚡",
+      "q": "Even Bigger! — Čo sa stane, ak o túto kartu prídem?",
+      "a": "Ak o kartu Even Bigger! prídeš, strácaš aj tie 2♥, ktoré si získal pri jej kúpe (a tvoje maximum životov sa vracia na 10♥).",
+      "keywords": [
+        "even bigger",
+        "životy",
+        "12",
+        "strata karty"
+      ]
+    },
+    {
+      "id": "card-eater-dead",
+      "category": "Karty & Špeciálne karty",
+      "badge": "Špeciálna karta · 4⚡",
+      "q": "Eater of the Dead — Aktivuje sa, ak hráč prežije vďaka karte „It Has a Child“?",
+      "a": "Áno! Hráč, ktorý zostane v hre vďaka karte „It Has a Child“, sa stále považuje za hráča, ktorý klesol na 0♥ — efekt Eater of the Dead sa teda spustí.",
+      "keywords": [
+        "eater of the dead",
+        "it has a child",
+        "0 životov"
+      ]
+    },
+    {
+      "id": "card-parasitic",
+      "category": "Karty & Špeciálne karty",
+      "badge": "Špeciálna karta · 4⚡",
+      "q": "Parasitic Tentacles — Kedy môžem kupovať karty súperov a čo žetóny na nich?",
+      "a": "Karty od ostatných hráčov môžeš kupovať iba vtedy, keď je tvoj ťah a si vo fáze nákupu kariet. Ak sú na kupovanej karte nejaké žetóny (counters), prenášajú sa spolu s kartou.",
+      "keywords": [
+        "parasitic tentacles",
+        "žetóny",
+        "counters",
+        "nákup od súpera"
+      ]
+    },
+    {
+      "id": "card-mimic",
+      "category": "Karty & Špeciálne karty",
+      "badge": "Špeciálna karta · 8⚡",
+      "q": "Mimic — Čo ak kopírovaná karta opustí hru alebo má na sebe žetóny?",
+      "a": "Ak kopírovaná karta opustí hru (napr. jej majiteľ je vyradený), zober si žetón Mimic späť. Na začiatku svojho ďalšieho ťahu ho môžeš opäť položiť na novú kartu zaplatením 1⚡. Ak má kopírovaná karta na sebe žetóny, použiješ vlastné žetóny, akoby si tú kartu práve zahral.",
+      "keywords": [
+        "mimic",
+        "žetón",
+        "kopírovanie",
+        "1 energia"
+      ]
+    },
+    {
+      "id": "card-opportunist",
+      "category": "Karty & Špeciálne karty",
+      "badge": "Špeciálna karta · 3⚡",
+      "q": "Opportunist — Kto má prednosť, ak majú kartu Opportunist dvaja hráči?",
+      "a": "Prvú možnosť kúpiť novo odhalenú kartu dostáva ten hráč, ktorý sedí najbližšie v smere hodinových ručičiek od hráča, ktorý je práve na ťahu.",
+      "keywords": [
+        "opportunist",
+        "dvaja",
+        "poradie",
+        "prednosť"
+      ]
+    },
+    {
+      "id": "card-fire-breathing",
+      "category": "Karty & Špeciálne karty",
+      "badge": "Špeciálna karta · 4⚡",
+      "q": "Fire Breathing — Počíta sa zranenie susedovi ako útok?",
+      "a": "Zranenie z Fire Breathing sa pripočítava k akémukoľvek útoku, ktorý vedieš proti danému susedovi. Ak však na tohto suseda neútočíš, toto zranenie sa NEPOVAŽUJE za útok.",
+      "keywords": [
+        "fire breathing",
+        "sused",
+        "útok",
+        "zranenie"
+      ]
+    },
+    {
+      "id": "card-metamorph",
+      "category": "Karty & Špeciálne karty",
+      "badge": "Špeciálna karta · 3⚡",
+      "q": "Metamorph — Kedy predávam karty a môžem predať kartu kúpenú v tomto ťahu?",
+      "a": "Predaj kariet prebieha až po fáze nákupu kariet. Áno, môžeš predať aj kartu (Keep), ktorú si práve v tomto ťahu kúpil.",
+      "keywords": [
+        "metamorph",
+        "predaj",
+        "karty"
+      ]
+    },
+    {
+      "id": "card-solar-powered",
+      "category": "Karty & Špeciálne karty",
+      "badge": "Špeciálna karta · 2⚡",
+      "q": "Solar Powered — Funguje už v tom istom ťahu, kedy kartu kúpim?",
+      "a": "Áno! Kartu Solar Powered môžeš použiť hneď na konci toho istého ťahu, v ktorom si ju kúpil.",
+      "keywords": [
+        "solar powered",
+        "koniec ťahu",
+        "0 energie"
+      ]
+    },
+    {
+      "id": "card-drop-altitude",
+      "category": "Karty & Špeciálne karty",
+      "badge": "Špeciálna karta · 5⚡",
+      "q": "Drop from High Altitude — Čo ak som už v Tokyo Bay?",
+      "a": "Ak si v Tokyo Bay, už sa nachádzaš v Tokiu, takže sa nepresúvaš do Tokyo City.",
+      "keywords": [
+        "drop from high altitude",
+        "tokyo bay",
+        "tokyo city"
+      ]
+    },
+    {
+      "id": "card-poison-shrink",
+      "category": "Karty & Špeciálne karty",
+      "badge": "Špeciálne karty · 4⚡ / 6⚡",
+      "q": "Spit Poison & Shrink Ray — Zostávajú žetóny v hre, ak karta odíde z hry?",
+      "a": "Áno! Žetóny Jed (Poison) a Zmenšenie (Shrink) zostávajú v hre a naďalej účinkujú, aj keď karta Poison Spit alebo Shrink Ray opustí hru.",
+      "keywords": [
+        "spit poison",
+        "poison spit",
+        "shrink ray",
+        "jed",
+        "zmenšenie",
+        "žetóny"
+      ]
+    }
+  ],
+  "cover": "./assets/king-of-tokyo/en/kot_cover.webp",
+  "imagesEn": {
+    "kot_board_setup": {
+      "title": "Rozloženie hry King of Tokyo",
+      "caption": "Doska Tokia (City & Bay), 3 vyložené karty, 6 čiernych + 2 zelené kocky a bank ⚡ (str. 1)",
+      "src": "./assets/king-of-tokyo/en/kot_board_setup.webp"
+    },
+    "kot_dice_effects": {
+      "title": "Prehľad symbolov na kockách",
+      "caption": "Trojice 1/2/3 (★), Energia (⚡), Útok (🐾) a Liečenie (♥) (str. 1)",
+      "src": "./assets/king-of-tokyo/en/kot_dice_effects.webp"
+    },
+    "kot_card_anatomy": {
+      "title": "Popis kariet (KEEP vs DISCARD)",
+      "caption": "1: Cena v ⚡ · 2: KEEP (trvalá) alebo DISCARD (okamžitá) · 3: Efekt (str. 2)",
+      "src": "./assets/king-of-tokyo/en/kot_card_anatomy.webp"
+    },
+    "kot_dice_example": {
+      "title": "Oficiálny príklad hodu kociek (Gigazaur)",
+      "caption": "Ukážka 2 prehodení vrátane opätovného prehodenia odložených kociek a vyhodnotenia (str. 2)",
+      "src": "./assets/king-of-tokyo/en/kot_dice_example.webp"
+    },
+    "kot_tokyo_control": {
+      "title": "Ovládnutie Tokia a jeho efekty",
+      "caption": "+1★ za vstup, +2★ na začiatku ťahu, zákaz ♥ na kockách a ciele útoku (str. 2)",
+      "src": "./assets/king-of-tokyo/en/kot_tokyo_control.webp"
+    },
+    "kot_special_cards_1": {
+      "title": "Špeciálne karty — časť 1",
+      "caption": "Even Bigger!, Eater of the Dead, Parasitic Tentacles, Mimic, Opportunist, Fire Breathing (str. 3)",
+      "src": "./assets/king-of-tokyo/en/kot_special_cards_1.webp"
+    },
+    "kot_special_cards_2": {
+      "title": "Špeciálne karty — časť 2",
+      "caption": "Metamorph, Solar Powered, Drop from High Altitude, Spit Poison & Shrink Ray (str. 3)",
+      "src": "./assets/king-of-tokyo/en/kot_special_cards_2.webp"
+    }
+  },
+  "imagesCz": {},
+  "mediaMap": {
+    "setup": "kot_board_setup",
+    "zones": {
+      "city": "kot_tokyo_control",
+      "bay": "kot_board_setup",
+      "outside": "kot_dice_effects"
+    },
+    "quickVisuals": [
+      "kot_dice_effects",
+      "kot_card_anatomy",
+      "kot_tokyo_control",
+      "kot_dice_example"
+    ],
+    "chapters": {
+      "ch-contents": [
+        "kot_board_setup"
+      ],
+      "ch-setup": [
+        "kot_board_setup"
+      ],
+      "ch-dice": [
+        "kot_dice_effects",
+        "kot_dice_example"
+      ],
+      "ch-cards": [
+        "kot_card_anatomy"
+      ],
+      "ch-tokyo": [
+        "kot_tokyo_control"
+      ],
+      "ch-glossary": [
+        "kot_special_cards_1",
+        "kot_special_cards_2"
+      ]
+    },
+    "faqRefs": [
+      "kot_special_cards_1",
+      "kot_special_cards_2",
+      "kot_dice_effects"
+    ]
+  },
+  "components": [
+    {
+      "id": "k-comp-board",
+      "name": "Hracia doska Tokia",
+      "nameCz": "Herní plán Tokia",
+      "qty": "1×",
+      "cat": "Doska & Figúrky",
+      "img": "./assets/king-of-tokyo/components/tokyo_board.webp",
+      "setup": "Položte do stredu stola. Na začiatku hry v Tokiu nikto nestojí.",
+      "desc": "Rozdelená na Tokyo City (2–6 hráčov) a Tokyo Bay (len 5–6 hráčov). Vstup = +1★, začiatok ťahu = +2★, zákaz liečenia kockami ♥.",
+      "search": "Tokyo Bay"
+    },
+    {
+      "id": "k-comp-figures",
+      "name": "Figúrky príšer so stojanmi",
+      "nameCz": "Figurky příšer se stojánky",
+      "qty": "6×",
+      "cat": "Doska & Figúrky",
+      "img": "./assets/king-of-tokyo/components/monster_figures.webp",
+      "setup": "Každý hráč si vyberie 1 príšeru (Gigazaur, Cyber Bunny, Kraken, Meka Dragon, Alienoid, The King).",
+      "desc": "Presúva sa do Tokyo City / Tokyo Bay pri prevzatí Tokia a mimo dosky pri ústupe.",
+      "search": "ústup"
+    },
+    {
+      "id": "k-comp-mboards",
+      "name": "Dosky príšer",
+      "nameCz": "Desky příšer",
+      "qty": "6×",
+      "cat": "Doska & Figúrky",
+      "img": "./assets/king-of-tokyo/components/monster_boards.webp",
+      "setup": "Nastavte počítadlo životov na 10♥ a víťazných bodov na 0★.",
+      "desc": "Sleduje tvoje životy (0♥ = vyradenie; max 10♥ bez špeciálnej karty) a víťazné body (20★ = okamžitá výhra).",
+      "search": "20"
+    },
+    {
+      "id": "k-comp-bdice",
+      "name": "Čierne kocky (základné)",
+      "nameCz": "Černé kostky (základní)",
+      "qty": "6×",
+      "cat": "Kocky",
+      "img": "./assets/king-of-tokyo/components/black_dice.webp",
+      "setup": "Položte do stredu stola. Každý nimi hodí na určenie začínajúceho hráča (najviac 🐾).",
+      "desc": "Každý ťah máš 1 hod + až 2 prehodenia ľubovoľných kociek (aj skôr odložených). Symboly: 1, 2, 3, ⚡, 🐾, ♥.",
+      "search": "prehodenie"
+    },
+    {
+      "id": "k-comp-gdice",
+      "name": "Zelené kocky (bonusové)",
+      "nameCz": "Zelené kostky (bonusové)",
+      "qty": "2×",
+      "cat": "Kocky",
+      "img": "./assets/king-of-tokyo/components/green_dice.webp",
+      "setup": "Odložte bokom mimo dosky.",
+      "desc": "Používajú sa výhradne vtedy, keď si hráč kúpi špeciálnu kartu (napr. Extra Head), ktorá mu pridá kocku navyše.",
+      "search": "zelené kocky"
+    },
+    {
+      "id": "k-comp-energy",
+      "name": "Kocky energie (⚡)",
+      "nameCz": "Kostky energie (⚡)",
+      "qty": "Bank",
+      "cat": "Karty & Žetóny",
+      "img": "./assets/king-of-tokyo/components/energy_cubes.webp",
+      "setup": "Vytvorte spoločnú kôpku vedľa dosky.",
+      "desc": "Každý symbol ⚡ na kockách dáva 1 kocku energie. Šetria sa z ťahu na ťah na nákup kariet alebo výmenu ponuky za 2⚡ (Sweep).",
+      "search": "Sweep"
+    },
+    {
+      "id": "k-comp-cards",
+      "name": "Karty energie (Keep & Discard)",
+      "nameCz": "Karty energie (Keep & Discard)",
+      "qty": "66×",
+      "cat": "Karty & Žetóny",
+      "img": "./assets/king-of-tokyo/components/power_cards.webp",
+      "setup": "Zamiešajte balíček a vyložte 3 karty lícom nahor.",
+      "desc": "KEEP zostávajú pred tebou natrvalo, DISCARD sa vyhodnotia ihneď a odhodia (zranenie z Discard karty NIE JE útok!). Kúpená karta sa hneď doplní.",
+      "search": "Gas Refinery"
+    },
+    {
+      "id": "k-comp-counters",
+      "name": "Špeciálne žetóny (Counters)",
+      "nameCz": "Speciální žetony",
+      "qty": "28×",
+      "cat": "Karty & Žetóny",
+      "img": "./assets/king-of-tokyo/components/counters.webp",
+      "setup": "Položte vedľa balíčka kariet (3 Smoke, 1 Mimic, 12 Shrink, 12 Poison).",
+      "desc": "Používajú sa so špeciálnymi kartami. POZOR: Žetóny Jed (Poison) a Zmenšenie (Shrink) zostávajú v hre aj po odchode karty!",
+      "search": "Mimic"
+    }
+  ],
+  "setupCompMap": {
+    "monsters": [
+      "k-comp-figures",
+      "k-comp-mboards"
+    ],
+    "board": [
+      "k-comp-board"
+    ],
+    "cards": [
+      "k-comp-cards",
+      "k-comp-counters"
+    ],
+    "dice": [
+      "k-comp-bdice",
+      "k-comp-gdice"
+    ],
+    "energy": [
+      "k-comp-energy"
+    ],
+    "first-player": [
+      "k-comp-bdice"
+    ]
+  },
+  "walkthrough": {
+    "title": "Sprievodca 1. kolom — King of Tokyo",
+    "subtitle": "Otvorte krabicu a odohrajte prvé ťahy priamo pri stole. Sprievodca vás prevedie kockami, vstupom do Tokia, ústupom aj nákupom kariet.",
+    "startNode": "k-start",
+    "totalPhases": 4,
+    "nodes": {
+      "k-start": {
+        "phase": 1,
+        "badge": "Príprava & Začínajúci hráč",
+        "title": "Určite začínajúceho hráča a režim Tokia",
+        "action": "1. Každý má príšeru na 10♥ a 0★, v Tokiu zatiaľ nikto nie je, 3 karty sú lícom nahor.\n2. Každý hráč hodí 6 čiernych kociek — začína ten, komu padlo NAJVIAC symbolov útoku (🐾).",
+        "tip": "2 zelené kocky zostávajú bokom (používajú sa len so špeciálnymi kartami).",
+        "image": "kot_board_setup",
+        "question": "Koľko hráčov hrá?",
+        "choices": [
+          {
+            "label": "2–4 hráči (len Tokyo City)",
+            "sub": "V Tokiu je vždy max. 1 príšera",
+            "next": "k-roll"
+          },
+          {
+            "label": "5–6 hráčov (Tokyo City + Tokyo Bay)",
+            "sub": "V Tokiu môžu byť až 2 príšery naraz",
+            "next": "k-roll-bay"
+          }
+        ]
+      },
+      "k-roll-bay": {
+        "phase": 1,
+        "badge": "Pravidlo 5–6 hráčov",
+        "title": "Pripomienka pre Tokyo Bay",
+        "action": "V 5–6 hráčoch sú v Tokiu 2 miesta (City a Bay) a obe platia rovnako (+1★ vstup, +2★ štart, zákaz ♥ z kociek). Ak sú voľné obe, Tokyo City sa obsadzuje ako prvé. Ak neskôr vypadne hráč a zostanú ≤4 hráči, príšera v Bay musí okamžite odísť!",
+        "tip": "Príšery v Tokyo City a Tokyo Bay na seba navzájom neútočia — obe zraňujú všetkých mimo Tokia.",
+        "image": "kot_board_setup",
+        "question": "Jasné — poďme na 1. hod kociek!",
+        "choices": [
+          {
+            "label": "Začínajúci hráč hádže 6 kociek",
+            "sub": "Krok 1: Hod a prehodenia",
+            "next": "k-roll",
+            "primary": true
+          }
+        ]
+      },
+      "k-roll": {
+        "phase": 1,
+        "badge": "Krok 1 · Hod a prehodenie kociek",
+        "title": "Hoď 6 čiernych kociek (máš až 2 prehodenia)",
+        "action": "1. Aktívny hráč hodí všetkých 6 čiernych kociek.\n2. Môže si odložiť ľubovoľné kocky a zvyšok prehodiť — až 2× (celkovo max. 3 hody).\n3. Aj kocky, ktoré si odložil pri 1. prehodení, môžeš v 2. prehodení pokojne znova prehodiť!",
+        "tip": "Čísla 1, 2, 3 dávajú body iba v trojiciach. Energia (⚡), Útok (🐾) a Liečenie (♥) fungujú už od 1 kusu!",
+        "image": "kot_dice_example",
+        "question": "Skončil hráč s prehadzovaním kociek?",
+        "choices": [
+          {
+            "label": "Áno → Krok 2a: Vyhodnotenie ★, ⚡ a ♥",
+            "sub": "Spočítame body, energiu a liečenie",
+            "next": "k-resolve-basics",
+            "primary": true
+          }
+        ]
+      },
+      "k-resolve-basics": {
+        "phase": 2,
+        "badge": "Krok 2a · Vyhodnotenie symbolov",
+        "title": "Spočítaj body (★), vezmi energiu (⚡) a vylieč (♥)",
+        "action": "• Trojica 1 / 2 / 3 = toľko ★ (napr. tri trojky = 3★, NIE 9!). Každá ďalšia rovnaká kocka = +1★.\n• Každý blesk (⚡) = 1 kocka energie z banku (šetrí sa do ďalších ťahov).\n• Každé srdiečko (♥) = +1 život (max. 10♥). POZOR: ak stojíš v Tokiu, kocky ♥ nefungujú!",
+        "tip": "Ak niekto kedykoľvek dosiahne 20★ (a prežije ťah), hra okamžite končí!",
+        "image": "kot_dice_effects",
+        "question": "Padla hráčovi na kockách aspoň jedna labka útoku (🐾)?",
+        "choices": [
+          {
+            "label": "Áno, a Tokio je PRÁZDNE (1. útok v hre)",
+            "sub": "Vstup do Tokyo City bez zranenia",
+            "next": "k-attack-empty"
+          },
+          {
+            "label": "Áno, som mimo Tokia a v Tokiu UŽ niekto stojí",
+            "sub": "Útočím na príšeru(y) v Tokiu",
+            "next": "k-attack-tokyo"
+          },
+          {
+            "label": "Áno, a JA stojím v Tokiu",
+            "sub": "Útočím na všetkých mimo Tokia",
+            "next": "k-attack-from-tokyo"
+          },
+          {
+            "label": "Nie, nepadla žiadna 🐾",
+            "sub": "Pokračujeme na nákup kariet",
+            "next": "k-buy"
+          }
+        ]
+      },
+      "k-attack-empty": {
+        "phase": 2,
+        "badge": "Krok 2b · Prvý vstup do Tokia",
+        "title": "0 zranení — vstupuješ do Tokyo City (+1★)",
+        "action": "Keďže je Tokio prázdne, nespôsobíš nikomu žiadne zranenie! Postav svoju figúrku na Tokyo City a okamžite si pripočítaj +1★.",
+        "tip": "Ak v Tokiu prežiješ až do začiatku svojho ďalšieho ťahu, dostaneš ďalších +2★!",
+        "image": "kot_tokyo_control",
+        "question": "Figúrka v Tokyo City a +1★ pripísané?",
+        "choices": [
+          {
+            "label": "Áno → Krok 3: Nákup kariet (voliteľné)",
+            "sub": "Môžeš minúť kocky energie ⚡",
+            "next": "k-buy",
+            "primary": true
+          }
+        ]
+      },
+      "k-attack-tokyo": {
+        "phase": 2,
+        "badge": "Krok 2b · Útok na Tokio",
+        "title": "Zraň príšery v Tokiu — chcú ustúpiť (Yield)?",
+        "action": "1. Každá príšera v Tokiu (City aj Bay) si odráta 1♥ za každú tvoju 🐾.\n2. Kto klesne na 0♥, vypadáva z hry a ty automaticky preberáš jeho miesto (+1★).\n3. Ak príšera v Tokiu prežila, môže sa rozhodnúť opustiť Tokio (ústup / yield) — zranenie však UŽ dostala!",
+        "tip": "Ak príšera z Tokia ustúpi, MUSÍŠ nastúpiť na jej miesto (+1★). Ak v 5–6 hráčoch ustúpia obe, berieš Tokyo City.",
+        "image": "kot_tokyo_control",
+        "question": "Ustúpila (alebo vypadla) príšera z Tokia?",
+        "choices": [
+          {
+            "label": "Áno → Vstupujem do Tokia (+1★) a idem na karty",
+            "sub": "Posuň figúrku do Tokia a pripíš +1★",
+            "next": "k-buy",
+            "primary": true
+          },
+          {
+            "label": "Nie, zostáva v Tokiu → Idem na karty",
+            "sub": "Zostávaš mimo Tokia",
+            "next": "k-buy"
+          }
+        ]
+      },
+      "k-attack-from-tokyo": {
+        "phase": 2,
+        "badge": "Krok 2b · Útok z Tokia",
+        "title": "Zraňuješ VŠETKÝCH hráčov mimo Tokia!",
+        "action": "Každá príšera stojaca mimo Tokia si odráta 1♥ za každú tvoju 🐾. Hráči mimo Tokia nemôžu nikam ustúpiť — jednoducho stratia životy. Ak zostaneš posledná preživšia príšera, okamžite vyhrávaš!",
+        "tip": "Pamätaj: kým si v Tokiu, na konci hodu sa nemôžeš liečiť srdiečkami ♥ (iba kartami).",
+        "image": "kot_tokyo_control",
+        "question": "Zranenia rozdané?",
+        "choices": [
+          {
+            "label": "Áno → Krok 3: Nákup kariet (voliteľné)",
+            "sub": "Môžeš minúť kocky energie ⚡",
+            "next": "k-buy",
+            "primary": true
+          }
+        ]
+      },
+      "k-buy": {
+        "phase": 3,
+        "badge": "Krok 3 · Nákup kariet (voliteľné)",
+        "title": "Kúp kartu za ⚡ alebo vymeň ponuku za 2⚡",
+        "action": "• Môžeš kúpiť ľubovoľnú z 3 vyložených kariet za cenu ⚡ v ľavom hornom rohu. Kúpenú kartu IHNEĎ doplň z balíčka.\n• KEEP (Nechaj si): zostáva pred tebou natrvalo.\n• DISCARD (Odhod): vyhodnotí sa hneď a odhodí (POZOR: zranenie z Discard karty NIE JE útok — v Tokiu sa nedá ustúpiť!).\n• Výmena (Sweep): za 2⚡ môžeš odhodiť všetky 3 karty a vyložiť 3 nové (v ľubovoľnom poradí).",
+        "tip": "Nemusíš nič kupovať — energiu (⚡) si môžeš pokojne šetriť na ďalšie ťahy!",
+        "image": "kot_card_anatomy",
+        "question": "Nákup kariet vybavený?",
+        "choices": [
+          {
+            "label": "Áno → Krok 4: Koniec ťahu",
+            "sub": "Posúvame kocky ďalšiemu hráčovi",
+            "next": "k-end",
+            "primary": true
+          }
+        ]
+      },
+      "k-end": {
+        "phase": 4,
+        "badge": "Krok 4 · Koniec ťahu — Hotovo!",
+        "title": "Odovzdaj kocky hráčovi po ľavici",
+        "action": "1. Vyhodnoť efekty kariet na konci ťahu (napr. Solar Powered).\n2. Odovzdaj 6 čiernych kociek hráčovi po svojej ľavici.\n3. Pri každom ďalšom ťahu nezabudnite: ak hráč ZAČÍNA svoj ťah v Tokiu, okamžite si pripíše +2★ ešte pred hodom kociek!",
+        "tip": "Kedykoľvek si počas hry nie ste istí špeciálnou kartou (Mimic, Opportunist, Poison Spit...), stlačte / a vyhľadajte ju za 2 sekundy.",
+        "image": "kot_special_cards_1",
+        "isEnd": true,
+        "choices": [
+          {
+            "label": "Otvoriť Rýchly ťahák počas hry",
+            "sub": "Tabuľka symbolov a rozhodovač situácií",
+            "actionTab": "play",
+            "primary": true
+          },
+          {
+            "label": "Znova prejsť 1. ťah (pre ďalšieho hráča)",
+            "sub": "Reštartovať sprievodcu na Krok 1",
+            "restart": true
+          }
+        ]
+      }
+    }
+  }
+}

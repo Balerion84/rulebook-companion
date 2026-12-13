@@ -1,0 +1,2456 @@
+{
+  "id": "dune-imperium-uprising",
+  "title": "Dune: Imperium – Uprising",
+  "shortTitle": "Dune: Imperium – Uprising",
+  "subtitle": "Paul Dennen · Dire Wolf Digital (2023)",
+  "meta": "1–4 (6) hráčov · 60–120 min · 13+",
+  "source": "DUNE_IMPERIUM_UPRISING_RULEBOOK.pdf (20 str.) + RULES_SUPPLEMENTS.pdf (14 str.)",
+  "simulatorType": "dune-combat",
+  "searchPlaceholder": "Hľadaj pravidlo, ikonu, lídra alebo otázku (napr. Špióni, červ, Shield Wall, remíza, CHOAM, Fremen Bond)...",
+  "quickChips": [
+    {
+      "label": "Špióni (Spies)",
+      "query": "Špión"
+    },
+    {
+      "label": "Piesočný červ (2×)",
+      "query": "piesočný červ"
+    },
+    {
+      "label": "Shield Wall",
+      "query": "Shield Wall"
+    },
+    {
+      "label": "Remíza v boji",
+      "query": "remíza"
+    },
+    {
+      "label": "Battle Icons",
+      "query": "Battle Icon"
+    },
+    {
+      "label": "CHOAM kontrakty",
+      "query": "CHOAM"
+    },
+    {
+      "label": "Tiebreaker",
+      "query": "tiebreaker"
+    }
+  ],
+  "goal": {
+    "eyebrow": "Cieľ hry · Koniec na konci kola",
+    "title": "Ovládni Arrakis a získaj najviac víťazných bodov (★)",
+    "desc": "Hra končí na konci kola (Fáza 5: Recall), keď nastane jedna z dvoch podmienok. Potom sa vyhodnotia Endgame Intrigy a vyhráva najvyšší počet ★.",
+    "badges": [
+      {
+        "value": "10+★",
+        "label": "Ktokoľvek má 10+<br/>víťazných bodov"
+      },
+      {
+        "value": "0",
+        "label": "Vyčerpá sa 10-kartový<br/>balíček Konfliktov"
+      }
+    ]
+  },
+  "setupModes": [
+    {
+      "id": "3p",
+      "label": "3 hráči (Základ)",
+      "notice": "<strong>Režim 3 hráči:</strong> Žetón skóre začína na <strong>0</strong>. Použite karty Cieľov (Objectives) označené „1-3P“. V Konflikte sa udeľuje 1. a 2. odmena (3. odmena sa používa len pri remíze o 2. miesto)."
+    },
+    {
+      "id": "4p",
+      "label": "4 hráči (Štart na 1★)",
+      "notice": "<strong>Režim 4 hráči:</strong> Každý hráč položí svoj disk skóre na políčko <strong>1★</strong>! Použite karty Objectives označené „4/6P“. V Konflikte sa štandardne udeľuje 1., 2. aj 3. odmena."
+    },
+    {
+      "id": "choam",
+      "label": "+ CHOAM modul",
+      "notice": "<strong>CHOAM modul (str. 16):</strong> Pridajte 20 žetónov Kontraktov (2 lícom nahor pod Landsraad Council), 4 Imperium karty, 4 Intrigue karty (so symbolom CHOAM) a odomknite lídra <strong>Shaddam Corrino IV</strong>."
+    },
+    {
+      "id": "1p",
+      "label": "1 hráč (Sólo · 2 Rivali)",
+      "notice": "<strong>Sólo režim (Supplement):</strong> Vyber 2 Rivalov (odporúčaný Swordmaster ≥8) a obtiažnosť (Mercenary / Sardaukar / Mentat / Kwisatz Haderach). Z House Hagal balíčka <strong>vyber kartu Reshuffle (2P)</strong>. Objectives sa rozdávajú náhodne všetkým 3 (aj Rival môže začínať!)."
+    },
+    {
+      "id": "2p",
+      "label": "2 hráči (+ 1 Rival)",
+      "notice": "<strong>Hra 2 hráčov (Supplement):</strong> Vyberte 1 spoločného Rivala (pre 1. hru odporúčaný <em>Streamlined Rivals</em>: Lady Amber Metulli alebo Beast Rabban). Dajte mu <strong>Ornithopter Objective</strong> — Rival v 2P nikdy nemá First Player marker a vždy hrá medzi oboma hráčmi."
+    },
+    {
+      "id": "6p",
+      "label": "6 hráčov (Tímy 3v3)",
+      "notice": "<strong>Tímový režim 6 hráčov (Supplement):</strong> Otočte dosku na druhú stranu (Great Houses & Fringe Worlds). <strong>CHOAM modul je povinný</strong>, balíček Konfliktov má iba <strong>9 kariet (bez Conflict I)</strong>. Velitelia (Muad’Dib, Shaddam IV) štartujú na <strong>4★</strong>, Spojenci na <strong>1★</strong>."
+    }
+  ],
+  "setupSteps": [
+    {
+      "id": "dune-board",
+      "title": "Doska, Shield Wall a Aliancie (A)",
+      "detail": "Polož dosku lícom nahor (bez Mentata!). Polož žetón Shield Wall pod políčko Spice Refinery a 4 žetóny Aliancií na políčka 4 Vplyvu všetkých 4 Frakcií.",
+      "modeDetails": {
+        "choam": "Polož dosku, žetón Shield Wall a 4 žetóny Aliancií. Navyše zamiešaj 20 CHOAM kontraktov lícom nadol a vylož 2 lícom nahor pod Landsraad Council (18 do banku)."
+      }
+    },
+    {
+      "id": "dune-conflict",
+      "title": "10-kartový balíček Konfliktov (B)",
+      "detail": "Zospodu nahor: všetky 4 karty Conflict III (zamiešané), na ne 5 náhodných z 9 kariet Conflict II, na vrch 1 náhodnú z 3 kariet Conflict I. Zvyšné karty vráť do krabice bez pozerania."
+    },
+    {
+      "id": "dune-decks",
+      "title": "Karty Imperium, Intrigue & Rezerva (C)",
+      "detail": "Zamiešaj Intrigue Deck a Imperium Deck (bez kariet so symbolom CHOAM!). Vylož 5 kariet do Imperium Row. Vedľa daj 2 kôpky Rezervy: Prepare the Way (8) a The Spice Must Flow (10).",
+      "modeDetails": {
+        "choam": "Do Intrigue Decku a Imperium Decku ZAMIEŠAJ aj po 4 bonusové CHOAM karty! Vylož 5 kariet do Imperium Row + 2 kôpky Rezervy (Prepare the Way a The Spice Must Flow)."
+      }
+    },
+    {
+      "id": "dune-leaders",
+      "title": "Lídri a 10-kartový štartovací balíček (D–E)",
+      "detail": "Každý hráč si vyberie Lídra (pre prvú hru odporúčaní lídri s 1 ikonou zložitosti; bez Shaddama IV) a zamieša svoj 10-kartový štartovací balíček. Každý získa 1 Vodu.",
+      "modeDetails": {
+        "choam": "Každý hráč si vyberie Lídra (teraz je dostupný aj Shaddam Corrino IV) a zamieša svoj 10-kartový štartovací balíček. Každý získa 1 Vodu."
+      }
+    },
+    {
+      "id": "dune-bank",
+      "title": "Bank zdrojov, Červy a Maker Hooks (F)",
+      "detail": "Priprav bank: Solari, Korenie (Spice), zostávajúcu Vodu, 4 žetóny Maker Hooks a figúrky Piesočných červov (drevené alebo plastové — zdroje sú neobmedzené)."
+    },
+    {
+      "id": "dune-player",
+      "title": "Komponenty hráčov a Ciele (G–H)",
+      "detail": "2 Agenti na Lídra (3. Agent / Swordmaster vedľa dosky), disk na 0★, bojový žetón na 0, 4 kocky na spodok Frakcií, 3 vojaci do posádky (9 do zásoby), 3 Špióni do zásoby. Rozdaj karty Objectives („1-3P“) — symbol určuje prvého hráča.",
+      "modeDetails": {
+        "4p": "2 Agenti na Lídra (3. vedľa dosky), disk na 1★ (v 4 hráčoch!), bojový žetón na 0, 4 kocky na spodok Frakcií, 3 vojaci do posádky, 3 Špióni do zásoby. Rozdaj karty Objectives („4/6P“) — symbol určuje prvého hráča."
+      }
+    }
+  ],
+  "zonesTitle": "3. Kľúčové mechaniky Uprising: 5 fáz kola & Špióni",
+  "zonesDesc": "Klikni na fázu kola alebo mechaniku Špiónov a pozri si presný priebeh a pravidlá.",
+  "zones": {
+    "phase-agent": {
+      "title": "Ťah Agenta (Agent Turn)",
+      "badge": "Fáza 2 · Hlavná akcia",
+      "shortDesc": "Zahraj 1 kartu s ikonou → pošli Agenta na voľné políčko → vyhodnoť efekty.",
+      "points": [
+        "Zahraj 1 kartu z ruky lícom nahor a pošli 1 Agenta na neobsadené políčko s rovnakou ikonou (1 karta = max. 1 Agent; karty bez ikony nemožno hrať na Agent turn).",
+        "Náklady políčka (voda, korenie, Solari) a podmienku Vplyvu (2 Vplyvu pre Imperial Privilege, Shipping, Sietch Tabr) musíš splniť HNEĎ pred vyhodnotením efektov.",
+        "Získaš efekty políčka + Agent boxu karty (+ 1 Vplyv na frakčnom políčku) v ľubovoľnom poradí. Reveal box karty sa ignoruje!",
+        "Ak pošleš Agenta na Combat políčko (skrížené meče), môžeš nasadiť do Konfliktu všetkých vojakov naverbovaných v tomto ťahu + max. 2 ďalších z posádky."
+      ]
+    },
+    "phase-reveal": {
+      "title": "Ťah Odhalenia (Reveal Turn)",
+      "badge": "Fáza 2 · Nákup & Sila",
+      "shortDesc": "Odhaľ zvyšné karty v ruke → nakúp karty za Persuasion → nastav silu v boji.",
+      "points": [
+        "Keď už nemáš Agentov (alebo ich nechceš použiť), odhaľ všetky zvyšné karty v ruke (oddelene od kariet z Agent ťahov).",
+        "Vyhodnoť Reveal boxy odhalených kariet v ľubovoľnom poradí. Za Persuasion kupuj karty z 5-kartovej Imperium Row alebo Rezervy (karta ide do odhadzovacieho balíčka; Row sa ihneď doplní).",
+        "Nevyužité Persuasion prepadá (nedá sa šetriť!).",
+        "Nastav silu na Combat tracku: 1 vojak = 2 sily, 1 piesočný červ = 3 sily, 1 odhalený meč = 1 sila. Ak máš 0 jednotiek v Konflikte, tvoja sila je VŽDY 0! Nakoniec odhoď všetky karty spred seba (Clean Up)."
+      ]
+    },
+    "spies": {
+      "title": "Špióni (Spies) — Novinka v Uprising",
+      "badge": "3 spôsoby využitia",
+      "shortDesc": "Pozorovateľne na doske: Infiltrate, Gather Intelligence alebo Spy ikona.",
+      "points": [
+        "Umiestnenie: ikona Špióna položí tvojho Špióna na voľnú pozorovateľňu (ak nemáš Špióna v zásobe, môžeš najprv 1 odvolať bez efektu).",
+        "Infiltrate (odvolanie Špióna): pošli Agenta na políčko UŽ OBSADENÉ súperom, ak odvoláš svojho Špióna z pripojenej pozorovateľne.",
+        "Gather Intelligence (odvolanie Špióna): pri poslaní Agenta odvolaj svojho Špióna z pripojenej pozorovateľne a potiahni si 1 kartu (rozhodni sa HNEĎ po položení Agenta, pred efektmi!).",
+        "Spy Agent ikona na karte: umožní poslať Agenta na ľubovoľné políčko pripojené k tvojmu Špiónovi BEZ jeho odvolania! Toho istého Špióna nemožno odvolať naraz na Infiltrate aj Gather Intelligence."
+      ]
+    },
+    "worms": {
+      "title": "Piesočné červy & Shield Wall",
+      "badge": "3 sily + 2× odmeny",
+      "shortDesc": "Maker Hooks + 2× odmeny v Konflikte, ale blokované Shield Wallom.",
+      "points": [
+        "Červ (Sandworm) sa nasadzuje priamo do Konfliktu (nikdy do posádky) a má bojovú silu 3.",
+        "Na privolanie červa zvyčajne potrebuješ žetón Maker Hooks na svojej posádke (získaš v Sietch Tabr).",
+        "Shield Wall blokuje privolanie červov do Konfliktov na 3 chránených lokáciách: Arrakeen, Spice Refinery a Imperial Basin — pokiaľ niekto Shield Wall neodpáli (ikona výbuchu)!",
+        "Ak máš pri vyhodnotení Konfliktu aspoň 1 červa (aj na 2. či 3. mieste!), ZDVОJNÁSOBUJEŠ svoje odmeny (okrem Kontroly lokácie a Battle Icons). Voliteľný náklad (šípku) môžeš zaplatiť 2×."
+      ]
+    },
+    "combat-end": {
+      "title": "Boj, Makers, Recall & Koniec hry",
+      "badge": "Fázy 3, 4 a 5",
+      "shortDesc": "Combat Intrigy, Battle Icons, bonusové korenie a tiebreakers.",
+      "points": [
+        "Fáza 3 (Combat): hráči s ≥1 jednotkou v Konflikte striedavo hrajú Combat Intrigy alebo pasujú (môžeš hrať aj po predchádzajúcom pase!). Po boji idú vojaci do zásoby a červy do banku.",
+        "Battle Icons: víťaz si berie kartu Konfliktu. Ak má v zásobe druhú lícom nahor s rovnakou ikonou (Crysknife / Desert Mouse / Ornithopter), obe otočí lícom nadol a získa +1★! (Wild ikona sa páruje v Endgame.)",
+        "Fáza 4 (Makers): každé Maker políčko bez Agenta (Deep Desert, Hagga Basin, Imperial Basin) dostane +1 bonusové korenie.",
+        "Fáza 5 (Recall): ak má niekto 10+★ alebo došiel balíček Konfliktov → Endgame Intrigy → výhra! Remízu rozhoduje poradie: Korenie → Solari → Voda → Vojaci v posádke."
+      ]
+    },
+    "factions": {
+      "title": "Frakcie, Aliancie a Kontrola lokácií",
+      "badge": "4 Frakcie · 3 Kritické lokácie",
+      "shortDesc": "2 Vplyvu (+1★), 4 Vplyvu (bonus + Aliancia +1★), Kontrola (+1 obranca).",
+      "points": [
+        "2 Vplyvu u Frakcie: získaš +1★ (pri poklese pod 2 ho strácaš) a odomkneš frakčné políčko (Imperial Privilege / Shipping / Sietch Tabr).",
+        "4 Vplyvu u Frakcie: získaš bonus na políčku (pri poklese ho nevraciaš) a prvý hráč berie žetón Aliancie (+1★). Ak ťa súper predbehne vyššie, odovzdáš mu Alianciu aj ★!",
+        "Kontrola lokácie (Arrakeen, Spice Refinery, Imperial Basin): vždy keď tam KTOKOĽVEK pošle Agenta, majiteľ dostane bonus (1 Solari / 1 Solari / 1 Korenie).",
+        "Obranný bonus: ak sa otočí Konflikt pre lokáciu, ktorú už kontroluješ, môžeš hneď nasadiť 1 vojaka zo zásoby do Konfliktu."
+      ]
+    },
+    "rivals-1-2p": {
+      "title": "Sólo & 2 hráči (Rivali)",
+      "badge": "Supplement · 1–2 hráči",
+      "shortDesc": "Automatickí súperi cez House Hagal karty, Schemes a nákup ★.",
+      "points": [
+        "1 hráč hrá proti 2 Rivalom (4 obtiažnosti, bez karty Reshuffle 2P); 2 hráči hrajú proti 1 spoločnému Rivalovi (dostáva Ornithopter Objective, nikdy nie je prvý hráč).",
+        "Rival hrá iba Agent ťahy (House Hagal karty) — ignoruje bežné náklady/efekty políčka, berie len efekty z karty. Na Combat políčku vždy nasadí naverbovaných + max. 2 z posádky.",
+        "Rival nepoužíva Infiltrate/Gather Intel — položením 3. Špióna ihneď odvolá ostatných 2 a spustí svoje Scheme!",
+        "Zdroje najprv šetrí na Swordmastera (Solari → Korenie → Intrigy → Voda), potom kupuje body: 7 Solari, 7 Korenia, 3 Intrigy alebo 3 Vody = 1★. V boji otočí 1 House Hagal kartu na bonusové meče."
+      ]
+    },
+    "mode-6p": {
+      "title": "6 hráčov (Tímy 3v3)",
+      "badge": "Supplement · Muad’Dib vs Shaddam",
+      "shortDesc": "2 tímy po 3 hráčoch, Velitelia s Osobnými doskami, Reinforce & Trade.",
+      "points": [
+        "Používa sa zadná strana dosky (Great Houses & Fringe Worlds), povinný CHOAM modul a iba 9 Konfliktov (5× II + 4× III, bez Conflict I).",
+        "Velitelia štartujú na 4★ a nemajú vlastných vojakov — v každom ťahu aktivujú 1 Spojenca (šípka na Agent žetóne), ktorý preberá Vplyv na hlavnej doske, vojakov aj meče.",
+        "Osobné dosky Veliteľov (Fremen / Emperor) dávajú na 1 a 3 Vplyvu tímovú odmenu všetkým 3 hráčom v tíme!",
+        "Swordmaster v 6P je jednorazový Agent, ale pridá trvalý Swordmaster Bonus žetón (+2 meče každý Reveal ťah). V boji si remizujúci Spojenci z rovnakého tímu môžu prepustiť lepšiu odmenu."
+      ]
+    }
+  },
+  "quickTurn": {
+    "title": "5 fáz kola (v presnom poradí)",
+    "note": "Po 5. fáze sa posúva First Player marker v smere hodinových ručičiek",
+    "steps": [
+      {
+        "tag": "FÁZA 1",
+        "title": "Začiatok kola",
+        "desc": "Otoč novú kartu Konfliktu (majiteľ lokácie môže nasadiť 1 vojaka zo zásoby). Každý hráč si potiahne 5 kariet."
+      },
+      {
+        "tag": "FÁZA 2",
+        "title": "Ťahy hráčov",
+        "desc": "Striedavo Ťahy Agentov (1 karta + 1 Agent) až po Ťah Odhalenia (nákup kariet za Persuasion, výpočet sily, Clean Up)."
+      },
+      {
+        "tag": "FÁZA 3",
+        "title": "Boj (Combat)",
+        "desc": "Combat Intrigy → vyhodnotenie odmien (červ = 2× odmena) → Battle Icon párovanie (+1★) → vojaci do zásoby, červy do banku."
+      },
+      {
+        "tag": "FÁZA 4 & 5",
+        "title": "Makers & Recall",
+        "desc": "+1 korenie na prázdne Maker políčka. Ak má niekto 10+★ alebo došli Konflikty → Endgame! Inak vráť Agentov a posuň prvého hráča."
+      }
+    ]
+  },
+  "quickCards": [
+    {
+      "title": "Boj, Jednotky & Remízy v skratke",
+      "items": [
+        {
+          "badge": "2 / 3 / 1",
+          "badgeClass": "text-[var(--error)]",
+          "title": "Bojová sila",
+          "text": "Vojak = <strong>2 sily</strong> · Piesočný červ = <strong>3 sily</strong> (+ 2× odmena) · Meč = <strong>1 sila</strong>. <strong>0 jednotiek = vždy 0 sily!</strong>"
+        },
+        {
+          "badge": "+2",
+          "badgeClass": "text-[var(--primary)]",
+          "title": "Nasadenie do Konfliktu",
+          "text": "Na Combat políčku nasadíš všetkých vojakov naverbovaných v tomto ťahu + <strong>max. 2 ďalších z posádky</strong>."
+        },
+        {
+          "badge": "REMÍZA",
+          "badgeClass": "text-[var(--warning)]",
+          "title": "Remízy v Konflikte",
+          "text": "<strong>Remíza o 1. miesto:</strong> všetci berú 2. odmenu (nikto neberie kartu Konfliktu!). <strong>Remíza o 2. miesto:</strong> všetci berú 3. odmenu. <strong>Remíza o 3. miesto:</strong> nič."
+        },
+        {
+          "badge": "2×",
+          "badgeClass": "text-[var(--success)]",
+          "title": "Zdvojnásobenie červom",
+          "text": "Stačí 1 červ v Konflikte (aj na 2./3. mieste) → 2× odmeny. <strong>Nedá sa zdvojnásobiť:</strong> Kontrola lokácie a Battle Icon."
+        }
+      ]
+    },
+    {
+      "title": "Špióni, Frakcie & Koniec hry",
+      "items": [
+        {
+          "badge": "ŠPIÓN",
+          "badgeClass": "text-[var(--primary)]",
+          "title": "3 akcie Špióna",
+          "text": "<strong>Infiltrate:</strong> odvolaj Špióna → vstup na obsadené políčko. <strong>Gather Intel:</strong> odvolaj HNEĎ po položení Agenta → ťahaj kartu. <strong>Spy ikona:</strong> pošli Agenta bez odvolania Špióna."
+        },
+        {
+          "badge": "2 / 4",
+          "badgeClass": "text-[var(--success)]",
+          "title": "Stupnica Vplyvu",
+          "text": "<strong>2 Vplyvu:</strong> +1★ (pri poklese stratíš) + odomknuté políčko. <strong>4 Vplyvu:</strong> bonus (nevracia sa) + prvý berie Alianciu (+1★)."
+        },
+        {
+          "badge": "ŠÍPKA",
+          "badgeClass": "text-[var(--warning)]",
+          "title": "Náklady a efekty (→)",
+          "text": "Náklad vľavo/hore je voliteľný, ale môžeš ho zaplatiť <strong>najviac 1× za ťah</strong> (výnimka: 2× pri odmene Konfliktu s červom)."
+        },
+        {
+          "badge": "KONIEC",
+          "badgeClass": "text-[var(--error)]",
+          "title": "Tiebreaker na konci hry",
+          "text": "Po Endgame Intrigách rozhoduje pri rovnosti ★ poradie: <strong>1. Korenie → 2. Solari → 3. Voda → 4. Vojaci v posádke</strong>."
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dune-tie-1st",
+      "label": "Remíza o 1. miesto v Konflikte — kto berie kartu a odmeny?",
+      "verdict": "Nikto nevyhráva kartu Konfliktu! Všetci remizujúci dostanú 2. odmenu.",
+      "detail": "Pri remíze o 1. miesto nikto nezíska 1. odmenu ani kartu Konfliktu (teda ani Battle Icon). Každý z remizujúcich hráčov dostane 2. odmenu. V 3 hráčoch už nikto ďalší nič nedostane; v 4 (alebo 6) hráčoch, ak remizovali presne 2 hráči o 1. miesto, zvyšní súťažia o 3. odmenu (ak remizovali 3+ o 1. miesto, ďalšie odmeny sa nedávajú).",
+      "ref": "Str. 14 — Resolve Combat (Ties)"
+    },
+    {
+      "id": "dune-zero-units",
+      "label": "Mám 0 jednotiek v Konflikte, ale odhalil som 4 meče (⚔) — aká je moja sila?",
+      "verdict": "0 sily — bez aspoň jednej jednotky v Konflikte nemôžeš získať žiadnu odmenu.",
+      "detail": "Na to, aby si mal akúkoľvek bojovú silu (a mohol hrať Combat Intrigy či získať odmenu), musíš mať v Konflikte aspoň 1 jednotku (vojaka alebo piesočného červa). Ak ti súper kartou odstráni poslednú jednotku, tvoja sila okamžite klesá na 0.",
+      "ref": "Str. 12 — Setting Your Strength · Str. 14 — Combat"
+    },
+    {
+      "id": "dune-spy-both",
+      "label": "Môžem jedného Špióna odvolať na Infiltrate A ZÁROVEŇ si potiahnuť kartu?",
+      "verdict": "NIE — toho istého Špióna môžeš odvolať len na jeden z týchto efektov.",
+      "detail": "Jedného Špióna nemôžeš použiť na Infiltrate aj Gather Intelligence naraz. Na niektorých políčkach (napr. Research Station), ktoré sú pripojené k dvom pozorovateľniam, však môžeš odvolať jedného Špióna na Infiltrate a druhého svojho Špióna na Gather Intelligence!",
+      "ref": "Str. 11 — Spies"
+    },
+    {
+      "id": "dune-worm-shield",
+      "label": "Môžem privolať Piesočného červa do Konfliktu v Arrakeen / Spice Refinery / Imperial Basin?",
+      "verdict": "LEN ak už bol zničený Shield Wall! Inak ikona červa neurobí nič.",
+      "detail": "Kým žetón Shield Wall leží na doske, piesočné červy NEMOŽNO privolať do Konfliktu v Arrakeen, Spice Refinery ani Imperial Basin. Akonáhle však niekto použije efekt zničenia Shield Wallu a odstráni žetón z dosky, červy sa môžu privolávať do akéhokoľvek Konfliktu do konca hry.",
+      "ref": "Str. 10 — Critical Locations and the Shield Wall · Str. 20"
+    },
+    {
+      "id": "dune-worm-double",
+      "label": "Mám 2 Piesočné červy v Konflikte — násobím odmeny 4×? A čo Kontrola či Battle Icon?",
+      "verdict": "NIE — 1 alebo viac červov zdvojnásobuje odmeny vždy len 2× (nie 4×!). Kontrola a Battle Icon sa nezdvojnásobujú.",
+      "detail": "Pravidlo hovorí „one or more sandworms“ → vždy 2×. Zdvojnásobiť možno zdroje, Vplyv, karty, ★ a vojakov (a voliteľný náklad so šípkou možno zaplatiť 2×, napr. 6 korenia za 2★ namiesto 3 korenia za 1★). Kontrolu lokácie ani Battle Icon na karte Konfliktu zdvojnásobiť nemožno.",
+      "ref": "Str. 14 — Sandworm Reward Doubling"
+    },
+    {
+      "id": "dune-pass-combat",
+      "label": "V Combat fáze som pasoval, ale súper potom zahral Combat Intrigu — môžem ešte hrať?",
+      "verdict": "ÁNO — predchádzajúci pas ťa nevylučuje z hrania ďalších Combat Intríg.",
+      "detail": "Combat fáza končí až vtedy, keď VŠETCI hráči zapojení v Konflikte pasujú po sebe bez prerušenia. Ak si pasoval a súper po tebe zahral Combat Intrigu, v ďalšom kole môžeš normálne zahrať vlastnú Combat Intrigu!",
+      "ref": "Str. 14–15 — Combat Intrigue Cards"
+    },
+    {
+      "id": "dune-contract-same-turn",
+      "label": "Vzal som CHOAM kontrakt na políčko, kde som práve poslal Agenta — splní sa hneď?",
+      "verdict": "NIE — kontrakt musíš mať už v momente, keď Agenta posielaš.",
+      "detail": "Ak získaš kontrakt na políčko, na ktoré si v tomto istom ťahu práve poslal Agenta, musíš počkať na budúci ťah (výnimkou je iba Immediate kontrakt, ktorý sa splní okamžite pri vzatí).",
+      "ref": "Str. 16 — Completing Contracts"
+    },
+    {
+      "id": "dune-fremen-bond",
+      "label": "Mám dve karty s Fremen Bond — aktivujú sa navzájom bez ohľadu na poradie?",
+      "verdict": "ÁNO — stačí, že obe sú „In Play“ (zahrané na Agent turn alebo odhalené na Reveal turn).",
+      "detail": "Všetky karty zahrané na Agent ťahoch aj odhalené na Reveal ťahu zostávajú v hre („In Play“) až do Clean Up na konci tvojho Reveal ťahu. Dve karty s Fremen Bond sa aktivujú navzájom nezávisle od poradia, v akom si ich zahral.",
+      "ref": "Str. 20 — Fremen Bond & In Play"
+    },
+    {
+      "id": "dune-rival-spend",
+      "label": "Rival (1–2P) má zdroje — kedy berie Swordmastera a kedy kupuje ★?",
+      "verdict": "Najprv šetrí na Swordmastera; potom okamžite kupuje 1★ za 7 Solari / 7 Korenia / 3 Intrigy / 3 Vody.",
+      "detail": "Hneď ako má Rival celkový počet zdrojov rovný svojej hodnote Swordmastera, minie ich v poradí Solari → Korenie → Intrigy → Voda (zvyšok si nechá). Keď už Swordmastera má, akonáhle nazbiera 7 Solari, 7 Korenia, 3 Intrigy alebo 3 Vody, ihneď ich vymení za +1★!",
+      "ref": "Supplement (Rivals) — Str. 5 (Rival Resource Use & Buying Victory Points)"
+    },
+    {
+      "id": "dune-rival-3rd-spy",
+      "label": "Rival (1–2P) položil svojho 3. Špióna — čo sa stane?",
+      "verdict": "Okamžite odvolá svojich OSTATNÝCH 2 Špiónov a spustí schopnosť Scheme!",
+      "detail": "Rivali nikdy nepoužívajú Špiónov na Infiltrate ani Gather Intelligence. Namiesto toho v momente, keď Rival umiestni svojho 3. (posledného) Špióna zo zásoby, hneď vráti ostatných 2 Špiónov do zásoby a vyhodnotí Scheme z karty Rivala (ak pritom naverbuje vojakov pred poslaním Agenta na Combat políčko, nasadí ich do Konfliktu!).",
+      "ref": "Supplement (Rivals) — Str. 5 (Schemes)"
+    },
+    {
+      "id": "dune-6p-ally-tie",
+      "label": "V 6 hráčoch (3v3) remizujú dvaja Spojenci z rovnakého tímu v Konflikte!",
+      "verdict": "Jeden z nich môže prepustiť (concede) vyššiu odmenu svojmu spoluhráčovi!",
+      "detail": "Keď v 6-hráčovej hre remizujú dvaja Spojenci rovnakého tímu, jeden sa môže vzdať lepšieho miesta v prospech druhého — napr. pri remíze o 1. miesto jeden získa 1. odmenu aj kartu Konfliktu a druhý 2. odmenu. Ak remizovali o 3. odmenu, ustupujúci hráč nedostane nič.",
+      "ref": "Supplement (Six-Player Games) — Str. 11 (When Allies Tie)"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Na Reveal ťahu si odhalil 3 meče (⚔⚔⚔), ale v Konflikte nemáš žiadneho vojaka ani červa. Aká je tvoja bojová sila?",
+      "options": [
+        "3 sily (za 3 meče)",
+        "0 sily — bez jednotky v Konflikte máš vždy 0 sily",
+        "1 sila ako základ"
+      ],
+      "correct": 1,
+      "explain": "Str. 12: Musíš mať v Konflikte aspoň jednu jednotku (vojaka alebo piesočného červa), aby si mohol mať akúkoľvek bojovú silu."
+    },
+    {
+      "q": "Pošleš Agenta na Combat políčko, kde naverbuješ 2 vojakov, a v posádke máš ďalších 5 vojakov. Koľko vojakov môžeš maximálne nasadiť do Konfliktu?",
+      "options": [
+        "Len 2 vojakov celkovo",
+        "4 vojakov (2 novo naverbovaní + max. 2 z posádky)",
+        "Všetkých 7 vojakov"
+      ],
+      "correct": 1,
+      "explain": "Str. 10: Na Combat políčku môžeš nasadiť všetkých vojakov naverbovaných v tomto ťahu (z políčka aj karty) PLUS maximálne 2 ďalších zo svojej posádky."
+    },
+    {
+      "q": "Chceš ísť na obsadené políčko, pri ktorom máš 1 svojho Špióna. Môžeš ho odvolať na Infiltrate a zároveň si potiahnuť kartu (Gather Intelligence)?",
+      "options": [
+        "Áno, odvolanie Špióna aktivuje oba efekty",
+        "Nie, jedného Špióna nemožno odvolať na oba efekty naraz"
+      ],
+      "correct": 1,
+      "explain": "Str. 11: Toho istého Špióna nemôžeš použiť naraz na Infiltrate aj Gather Intelligence (iba ak má políčko dve rôzne pozorovateľne s dvoma tvojimi Špiónmi)."
+    },
+    {
+      "q": "Vyhral si Konflikt s 2 Piesočnými červami. Koľkokrát násobíš odmeny a zdvojnásobí sa aj Battle Icon?",
+      "options": [
+        "4× všetky odmeny vrátane Battle Icon",
+        "2× bežné odmeny; Kontrola lokácie a Battle Icon sa NEZDVОJNÁSOBUJÚ",
+        "2× len ak si na 1. mieste"
+      ],
+      "correct": 1,
+      "explain": "Str. 14: 1 alebo viac červov zdvojnásobí odmeny vždy 2× (platí aj pre 2. a 3. miesto!), ale Kontrolu lokácie ani Battle Icon zdvojnásobiť nemožno."
+    },
+    {
+      "q": "Na konci 4. kola má hráč 10★, ale v balíčku Konfliktov ostávajú ešte karty. Kedy hra končí?",
+      "options": [
+        "Okamžite v strede kola, keď dosiahne 10★",
+        "Na konci tohto kola (Fáza 5: Recall) po odohraní Endgame Intríg",
+        "Hrá sa vždy celých 10 kôl"
+      ],
+      "correct": 1,
+      "explain": "Str. 6 & 15: Koniec hry sa kontroluje vo Fáze 5 (Recall). Ak má ktokoľvek 10+★ (alebo je balíček Konfliktov prázdny), vyhodnotia sa Endgame Intrigy a vyhráva najviac ★."
+    }
+  ],
+  "chapters": [
+    {
+      "id": "dune-ch-components",
+      "title": "Obsah balenia a rozdiely oproti pôvodnej Dune: Imperium",
+      "page": "Str. 3 & 5",
+      "tags": [
+        "obsah",
+        "komponenty",
+        "rozdiely",
+        "mentat",
+        "foldspace",
+        "špióni",
+        "červy",
+        "objectives"
+      ],
+      "blocks": [
+        {
+          "heading": "Hlavné komponenty",
+          "text": "Obojstranná hracia doska (3–4P / 6P) · 69 kariet Imperium (vrátane 4 pre CHOAM) · 44 kariet Intrigue (vrátane 4 pre CHOAM) · 18 kariet Rezervy (8 Prepare the Way, 10 The Spice Must Flow) · 16 kariet Konfliktov (3× I, 9× II, 4× III) · 9 obojstranných Lídrov (Shaddam IV pre CHOAM) · 5 kariet Objectives · 20 Vody, Solari, Korenie, Piesočné červy (4 plastové + 4 drevené), Shield Wall, 4 Maker Hooks, 4 žetóny Aliancií, žetón Feyd, žetón prvého hráča. Pre každého hráča: 10-kartový štartovací balíček, 16 kociek (4 Frakcie + 12 vojakov), 3 Agenti, 3 Špióni, 3 Control markery, 2 disky (skóre + High Council), Combat marker."
+        },
+        {
+          "heading": "Čo je nové v Uprising oproti základnej Dune: Imperium",
+          "text": "• Žiadny Mentat Agent ani Foldspace karty — na doske je namiesto toho žetón Shield Wall.\n• Špióni (Spies) a nová Agent ikona Spy.\n• Piesočné červy (Sandworms) so silou 3 a zdvojnásobením odmien + Maker Hooks.\n• Karty Objectives (určujú prvého hráča) a Battle Icons na párovanie za +1★.\n• Viac políčok vyžadujúcich 2 Vplyvu u Frakcií (Imperial Privilege, Shipping, Sietch Tabr).\n• Nastavenie sily (Setting Your Strength) prebieha kedykoľvek počas Reveal efektov (nie až ako samostatný krok po nich).\n• Nový voliteľný CHOAM modul (kontrakty)."
+        }
+      ]
+    },
+    {
+      "id": "dune-ch-setup",
+      "title": "Príprava hry (Setup) a Konfliktný balíček",
+      "page": "Str. 4–5",
+      "tags": [
+        "setup",
+        "príprava",
+        "konflikt",
+        "4 hráči",
+        "objectives",
+        "začiatok"
+      ],
+      "blocks": [
+        {
+          "heading": "Doska a Konfliktný balíček (10 kariet)",
+          "text": "Polož dosku, žetón Shield Wall pod Spice Refinery a 4 žetóny Aliancií na stupnice Frakcií. Vytvor 10-kartový balíček Konfliktov zospodu nahor: všetky 4 zamiešané Conflict III + na ne 5 náhodných Conflict II + na vrch 1 náhodná Conflict I. Zvyšné vráť do krabice bez pozerania."
+        },
+        {
+          "heading": "Karty, Lídri a Hráči",
+          "text": "Zamiešaj Intrigue a Imperium Deck (bez CHOAM kariet, ak nehráš modul), vylož 5 kariet do Imperium Row + 2 kôpky Rezervy. Každý hráč berie Lídra (pre prvú hru 1 ikona zložitosti), 10-kartový štartovací balíček, 1 Vodu, 2 Agentov na Lídra (3. bokom), 3 vojakov do posádky (9 do zásoby), 3 Špiónov, 4 kocky na spodok Frakcií, Combat marker na 0. Disk skóre ide na 0★ — v hre 4 hráčov na 1★! Rozdaj karty Objectives podľa počtu hráčov („1-3P“ alebo „4/6P“); symbol prvého hráča určí začínajúceho."
+        }
+      ]
+    },
+    {
+      "id": "dune-ch-concepts",
+      "title": "Kľúčové koncepty: Lídri, Deck-building, Frakcie a Intrigy",
+      "page": "Str. 6–7",
+      "tags": [
+        "lídri",
+        "signet ring",
+        "deck-building",
+        "trash",
+        "frakcie",
+        "aliancia",
+        "intrigy",
+        "plot",
+        "combat",
+        "endgame"
+      ],
+      "blocks": [
+        {
+          "heading": "Lídri a Deck-building",
+          "text": "Každý Líder má 2 schopnosti: ľavú (pasívnu/aktívnu počas hry) a pravú (Signet Ring — aktivuje sa zahraním karty Signet Ring na Agent ťahu). Nové karty idú vždy do odhadzovacieho balíčka; keď dôjde ťahací balíček, zamiešaš odhadzovací. „Trash“ vyradí kartu natrvalo do krabice (Rezervné karty sa vracajú na svoju kôpku). Karty akéhokoľvek typu môžu prebiť bežné pravidlá hry!"
+        },
+        {
+          "heading": "Frakcie a Aliancie",
+          "text": "Poslaním Agenta na políčko Frakcie získaš +1 Vplyv. Na 2 Vplyvu získaš +1★ (ak klesneš pod 2, stratíš ho). Na 4 Vplyvu získaš bonus políčka (pri poklese ho nevraciaš) a prvý hráč získa žetón Aliancie (+1★). Ak ťa súper predbehne vyššie na stupnici, musíš mu odovzdať Alianciu aj ★."
+        },
+        {
+          "heading": "3 typy kariet Intríg",
+          "text": "Karty Intríg sú mimo balíčka lícom nadol (môžeš si ich kedykoľvek pozrieť). 3 typy:\n• Plot — hraj kedykoľvek počas svojho Agent alebo Reveal ťahu.\n• Combat — hraj iba počas Fázy 3 (Combat).\n• Endgame — hraj iba na konci hry (Fáza 5, po spustení konca hry)."
+        }
+      ]
+    },
+    {
+      "id": "dune-ch-agent",
+      "title": "Fáza 1 & 2: Začiatok kola a Ťah Agenta",
+      "page": "Str. 8–9",
+      "tags": [
+        "fáza 1",
+        "fáza 2",
+        "agent turn",
+        "ikony",
+        "náklady",
+        "vplyv",
+        "šípka"
+      ],
+      "blocks": [
+        {
+          "heading": "Fáza 1: Začiatok kola",
+          "text": "Otoč vrchnú kartu Konfliktu (ak ide o kritickú lokáciu, ktorú niekto kontroluje, jej majiteľ môže hneď nasadiť 1 vojaka zo zásoby do Konfliktu). Každý hráč si potiahne 5 kariet."
+        },
+        {
+          "heading": "Ťah Agenta (Agent Turn)",
+          "text": "Zahraj 1 kartu s Agent ikonou (Emperor, Spacing Guild, Bene Gesserit, Fremen, Landsraad, City, Spice Trade alebo Spy) a pošli 1 Agenta na neobsadené zodpovedajúce políčko. 1 karta = max. 1 Agent. Všetky náklady políčka a požiadavky na Vplyv (2 Vplyvu pre Imperial Privilege, Shipping, Sietch Tabr) musíš splniť HNEĎ pred vyhodnotením efektov. Efekty políčka, Agent boxu karty a +1 Vplyvu vyhodnotíš v ľubovoľnom poradí. Šípka (→) znamená voliteľný náklad (vľavo/hore) za efekt (vpravo/dole) — možno zaplatiť max. 1× za ťah."
+        }
+      ]
+    },
+    {
+      "id": "dune-ch-units",
+      "title": "Jednotky, Konflikt, Piesočné červy a Shield Wall",
+      "page": "Str. 10",
+      "tags": [
+        "vojaci",
+        "posádka",
+        "garrison",
+        "combat space",
+        "piesočný červ",
+        "sandworm",
+        "maker hooks",
+        "shield wall",
+        "kontrola"
+      ],
+      "blocks": [
+        {
+          "heading": "Verbovanie a nasadzovanie vojakov",
+          "text": "Ikona kocky verbuje vojaka zo zásoby do posádky (garrison). Vojaci v posádke nebojujú. Ak pošleš Agenta na Combat políčko (skrížené meče — vrátane Heighliner, Desert Tactics a Fremkit), môžeš do Konfliktu nasadiť všetkých vojakov naverbovaných v tomto ťahu (z políčka aj z karty) PLUS až 2 ďalších z posádky."
+        },
+        {
+          "heading": "Piesočné červy (Sandworms) & Shield Wall",
+          "text": "Ikona červa privolá a ihneď nasadí červa z banku priamo do Konfliktu (nikdy do posádky). Dve podmienky: 1) Zvyčajne musíš mať žetón Maker Hooks na svojej posádke (zo Sietch Tabr). 2) Červa NEMOŽNO privolať do Konfliktu v Arrakeen, Spice Refinery ani Imperial Basin, pokiaľ na doske stojí žetón Shield Wall. Po jeho zničení (ikona detonácie) sa žetón vráti do krabice a červy môžu útočiť všade."
+        },
+        {
+          "heading": "Kontrola kritických lokácií",
+          "text": "Výhrou Konfliktu pre Arrakeen, Spice Refinery alebo Imperial Basin získaš Control marker na danú vlajku. Kedykoľvek tam ktokoľvek (aj ty) pošle Agenta, získaš bonus (1 Solari pre Arrakeen/Spice Refinery, 1 Korenie pre Imperial Basin). Pri otočení ďalšieho Konfliktu pre túto lokáciu nasadíš zdarma 1 vojaka zo zásoby."
+        }
+      ]
+    },
+    {
+      "id": "dune-ch-spies",
+      "title": "Špióni (Spies)",
+      "page": "Str. 11",
+      "tags": [
+        "špión",
+        "spies",
+        "infiltrate",
+        "gather intelligence",
+        "pozorovateľňa",
+        "observation post"
+      ],
+      "blocks": [
+        {
+          "heading": "Umiestnenie a odvolanie Špióna",
+          "text": "Ikona Špióna položí 1 tvojho Špióna na voľnú pozorovateľňu (observation post). Ak máš všetkých 3 Špiónov na doske, môžeš jedného odvolať bez efektu a hneď ho položiť inam. Niektoré efekty obmedzujú umiestnenie len na pozorovateľňu pripojenú ku konkrétnej Agent ikone."
+        },
+        {
+          "heading": "Tri spôsoby použitia Špióna",
+          "text": "• Infiltrate: Odvolaj Špióna z pripojenej pozorovateľne, aby si mohol poslať Agenta na políčko už obsadené súperom.\n• Gather Intelligence: HNEĎ po položení Agenta (pred efektmi políčka a karty!) odvolaj Špióna z pripojenej pozorovateľne a potiahni si 1 kartu.\n• Spy Agent ikona: Karta s ikonou Špióna ti dovolí poslať Agenta na akékoľvek políčko pripojené k tvojmu Špiónovi BEZ jeho odvolania.\n• Pravidlo: Toho istého Špióna nemožno odvolať na Infiltrate aj Gather Intelligence naraz."
+        }
+      ]
+    },
+    {
+      "id": "dune-ch-reveal",
+      "title": "Ťah Odhalenia (Reveal Turn): Nákup kariet a Bojová sila",
+      "page": "Str. 12–13",
+      "tags": [
+        "reveal turn",
+        "persuasion",
+        "nákup",
+        "imperium row",
+        "bojová sila",
+        "strength",
+        "meče",
+        "clean up"
+      ],
+      "blocks": [
+        {
+          "heading": "Odhalenie kariet a nákup za Persuasion",
+          "text": "Keď už nehráš Agent ťahy (môžeš prejsť na Reveal aj so zvyšnými Agentmi), odhaľ všetky zvyšné karty v ruke oddelene od Agent kariet. Vyhodnoť ich Reveal boxy v ľubovoľnom poradí. Za Persuasion kupuj karty z 5-kartovej Imperium Row alebo Rezervy (cena vpravo hore). Kúpená karta ide do odhadzovacieho balíčka; Row sa ihneď doplní (môžeš kúpiť aj novú kartu). Nevyužité Persuasion sa neprenáša."
+        },
+        {
+          "heading": "Výpočet bojovej sily a Clean Up",
+          "text": "Počas Reveal efektov spočítaj silu a posuň Combat marker (nad 20 otoč na +20): 1 vojak = 2 sily, 1 piesočný červ = 3 sily, 1 odhalený meč = 1 sila. Ak nemáš v Konflikte aspoň 1 jednotku, tvoja sila je 0! Nakoniec (Clean Up) odhoď všetky karty z Agent aj Reveal ťahov do odhadzovacieho balíčka."
+        }
+      ]
+    },
+    {
+      "id": "dune-ch-combat",
+      "title": "Fáza 3, 4 & 5: Boj, Makers, Recall a Koniec hry",
+      "page": "Str. 14–15",
+      "tags": [
+        "combat",
+        "boj",
+        "remíza",
+        "ties",
+        "battle icons",
+        "zdvojnásobenie",
+        "makers",
+        "recall",
+        "endgame",
+        "tiebreaker"
+      ],
+      "blocks": [
+        {
+          "heading": "Fáza 3: Boj (Combat), Remízy, Battle Icons & 2× Červy",
+          "text": "Od prvého hráča v smere hodinových ručičiek hráči s ≥1 jednotkou v Konflikte hrajú ľubovoľný počet Combat Intríg alebo pasujú (môžu hrať aj neskôr, kým nepasujú všetci po sebe).\n• Remíza o 1. miesto: všetci remizujúci berú 2. odmenu, nikto nevyhráva kartu Konfliktu. (V 4/6P ak remizovali presne 2, zvyšok hrá o 3. odmenu.)\n• Remíza o 2. miesto: všetci remizujúci berú 3. odmenu.\n• Remíza o 3. miesto: nič. Hráč s 0 sily nedostáva nič.\n• Battle Icons: víťaz berie kartu Konfliktu. Ak má v zásobe druhú lícom nahor s rovnakou ikonou (Crysknife / Desert Mouse / Ornithopter), obe otočí lícom nadol a získa +1★!\n• Sandworm Reward Doubling: ≥1 červ v Konflikte zdvojnásobuje tvoje odmeny (nie Kontrolu lokácie ani Battle Icon; voliteľný náklad so šípkou možno zaplatiť 2×).\n• Po boji: vojaci idú do zásoby (nie do posádky!), červy do banku, Combat markery na 0."
+        },
+        {
+          "heading": "Fáza 4 (Makers) a Fáza 5 (Recall & Endgame)",
+          "text": "Fáza 4 (Makers): na každé Maker políčko bez Agenta (Deep Desert, Hagga Basin, Imperial Basin; v 6P aj Habbanya Erg) pridaj +1 bonusové korenie.\nFáza 5 (Recall): ak má niekto 10+★ alebo došiel balíček Konfliktov → Endgame! Zahrajú sa Endgame Intrigy (a spárujú sa Wild Battle Icons), vyhráva najvyšší počet ★. Tiebreakers v poradí: 1. Korenie → 2. Solari → 3. Voda → 4. Vojaci v posádke. Inak sa všetci Agenti vrátia na Lídrov a First Player marker sa posunie doľava."
+        }
+      ]
+    },
+    {
+      "id": "dune-ch-choam",
+      "title": "CHOAM modul, Clarifications a Kombinovanie s rozšíreniami",
+      "page": "Str. 16–18",
+      "tags": [
+        "choam",
+        "kontrakty",
+        "rise of ix",
+        "immortality",
+        "clarifications",
+        "shaddam",
+        "feyd",
+        "jessica"
+      ],
+      "blocks": [
+        {
+          "heading": "CHOAM modul (Kontrakty)",
+          "text": "Bez modulu dáva ikona Kontraktu 2 Solari. S modulom berieš jeden z 2 vyložených kontraktov (ihneď sa doplní z banku). Splnenie: poslaním Agenta na uvedené políčko (kontrakt musíš mať už predtým!), Harvest (získať dané korenie na Maker políčku v tom ťahu spolu zo všetkých zdrojov), Immediate (ihneď pri vzatí), Acquire The Spice Must Flow (pri ďalšom nákupe tejto karty). Splnený kontrakt otoč lícom nadol a nechaj v zásobe."
+        },
+        {
+          "heading": "Kombinovanie s Rise of Ix, Immortality a základnou hrou",
+          "text": "• Rise of Ix: prelož CHOAM overlay napoly (zakryje len Assembly Hall a Gather Support). Pridaj 2 virtuálne pozorovateľne (jedna pre Interstellar Shipping + Smuggling, druhá pre Tech Negotiation + Dreadnought). Pre CHOAM + Rise of Ix použi aj 10 špeciálnych Rise of Ix kontraktov (každý hráč dostane 2 a 1 si nechá na štart).\n• Immortality: prekry Research Station overlayom z Immortality.\n• Základná Dune: Imperium: odporúča sa nemiešať Conflict karty (sťažuje párovanie Battle Icons) a vybrať karty viazané na Mentata (Calculated Hire, Sort Through the Chaos)."
+        }
+      ]
+    },
+    {
+      "id": "dune-ch-icons",
+      "title": "Sprievodca ikonami a slovník pojmov",
+      "page": "Str. 20",
+      "tags": [
+        "ikony",
+        "slovník",
+        "acquire",
+        "retreat",
+        "steal intrigue",
+        "trash",
+        "discard",
+        "fremen bond",
+        "in play",
+        "recall agent"
+      ],
+      "blocks": [
+        {
+          "heading": "Najdôležitejšie ikony a pojmy (str. 20)",
+          "text": "• Acquire: jednorazový efekt v momente nákupu karty (nie pri hraní z ruky).\n• Discard: odhoď kartu z ruky (nikdy nie Intrigu, ak to nie je výslovne napísané).\n• Fremen Bond: aktivuje sa, ak máš v hre („In Play“) aspoň 1 ďalšiu Fremen kartu. Dve karty s Fremen Bond sa aktivujú navzájom bez ohľadu na poradie.\n• In Play: karty zahrané na Agent ťahoch aj odhalené na Reveal ťahu až do Clean Up.\n• Recall Agent: vráť INÉHO svojho Agenta z dosky na Lídra (nie toho z aktuálneho ťahu) — môžeš ho použiť znova v tomto kole.\n• Retreat: presuň vojaka z Konfliktu späť do posádky.\n• Steal Intrigue: každý súper so 4 alebo viac kartami Intríg ti musí dať 1 náhodnú.\n• Trash: odstráň kartu z ruky, odhadzovacieho balíčka alebo z hry natrvalo do krabice (Rezervné karty na ich kôpku). Voliteľné, ak to nie je náklad alebo „trash this card“.\n• Gain 2 Influence (ľubovoľná Frakcia): obe musia ísť k TEJ ISTEJ Frakcii!"
+        }
+      ]
+    },
+    {
+      "id": "dune-ch-board-spaces",
+      "title": "Sprievodca všetkými 22 políčkami dosky (Board Space Guide)",
+      "page": "Supplement str. 1–2",
+      "tags": [
+        "board space guide",
+        "políčka",
+        "arrakeen",
+        "heighliner",
+        "high council",
+        "swordmaster",
+        "sietch tabr",
+        "deep desert",
+        "hagga basin",
+        "sardaukar",
+        "shipping",
+        "espionage"
+      ],
+      "blocks": [
+        {
+          "heading": "Frakčné políčka (Emperor, Spacing Guild, Bene Gesserit, Fremen)",
+          "text": "• Sardaukar (Emperor, náklad 4 korenia / 3 v 6P): +1 Vplyv, 1 Intriga, 4 vojaci.\n• Dutiful Service (Emperor): +1 Vplyv, Kontrakt (alebo 2 Solari bez CHOAM).\n• Heighliner (Spacing Guild, Combat, náklad 5 korenia): +1 Vplyv, 5 vojakov.\n• Deliver Supplies (Spacing Guild): +1 Vplyv, +1 Voda.\n• Espionage (Bene Gesserit, náklad 1 korenie): +1 Vplyv, 1 karta, umiestni Špióna.\n• Secrets (Bene Gesserit): +1 Vplyv, 1 Intriga, ukradni Intrigu každému súperovi so 4+ Intrigami.\n• Desert Tactics (Fremen, Combat, náklad 1 voda): +1 Vplyv, 1 vojak, trash 1 karty.\n• Fremkit (Fremen, Combat): +1 Vplyv, 1 karta."
+        },
+        {
+          "heading": "Landsraad & CHOAM",
+          "text": "• High Council (Landsraad, náklad 5 Solari): 1. raz → kreslo v Rade (+2 Persuasion každý Reveal ťah navždy); každý ďalší raz → 2 korenia, 1 Intriga, 3 vojaci.\n• Imperial Privilege (Landsraad, vyžaduje 2 Vplyvu Emperor, náklad 3 Solari): môžeš zahodiť Intrigu a potiahnuť novú, Recall iného Agenta, potiahni 1 kartu.\n• Swordmaster (Landsraad, náklad 8 Solari prvý / 6 Solari ostatní, max. 1× za hru): získaš 3. Agenta natrvalo (v 6P funguje inak!).\n• Assembly Hall (Landsraad): 1 Intriga + 1 Persuasion počas Reveal ťahu.\n• Gather Support (Landsraad, náklad 0 alebo 2 Solari): 2 vojaci (+ 1 Voda, ak si zaplatil 2 Solari).\n• Shipping (Spice Trade, vyžaduje 2 Vplyvu Spacing Guild, náklad 3 korenia): +5 Solari a +1 Vplyv u ľubovoľnej Frakcie.\n• Accept Contract (Spice Trade): 1 karta + Kontrakt (alebo 2 Solari bez CHOAM)."
+        },
+        {
+          "heading": "Mestá a Púšť Arrakisu (City & Spice Trade — všetky sú Combat!)",
+          "text": "• Arrakeen (City, Combat): 1 vojak, 1 karta; majiteľ kontroly získa 1 Solari.\n• Spice Refinery (City, Combat, náklad 0 alebo 1 korenie): +2 Solari (alebo +4 Solari za 1 korenie); majiteľ kontroly získa 1 Solari.\n• Research Station (City, Combat, náklad 2 vody): 2 vojaci, 2 karty.\n• Sietch Tabr (City, Combat, vyžaduje 2 Vplyvu Fremen): vyber buď [Maker Hooks + 1 vojak + 1 Voda] ALEBO [1 Voda + zničenie Shield Wallu].\n• Imperial Basin (Spice Trade, Combat, Maker): +1 korenie + bonusové korenie; majiteľ kontroly získa 1 korenie.\n• Hagga Basin (Spice Trade, Combat, Maker, náklad 1 voda): bonusové korenie + vyber buď [+2 korenia] ALEBO [s Maker Hooks: 1 Piesočný červ].\n• Deep Desert (Spice Trade, Combat, Maker, náklad 3 vody): bonusové korenie + vyber buď [+4 korenia] ALEBO [s Maker Hooks: 2 Piesočné červy]."
+        }
+      ]
+    },
+    {
+      "id": "dune-ch-rivals",
+      "title": "Rivali — Hra 1 a 2 hráčov (Rivals Supplement)",
+      "page": "Supplement str. 3–6",
+      "tags": [
+        "rivals",
+        "sólo",
+        "solo",
+        "1 hráč",
+        "2 hráči",
+        "house hagal",
+        "scheme",
+        "obtiažnosť",
+        "mercenary",
+        "sardaukar",
+        "mentat",
+        "kwisatz haderach",
+        "streamlined",
+        "brutal escalation",
+        "expert deployment",
+        "smart politics"
+      ],
+      "blocks": [
+        {
+          "heading": "Príprava pre 1 a 2 hráčov & 4 obtiažnosti",
+          "text": "Používa sa 37 kariet House Hagal a 10 kariet Rivalov (každá má hodnotu Swordmastera — čím nižšia, tým ťažší Rival, Signet Ring, Scheme a poradie priority Frakcií).\n• Sólo (1P): 2 Rivali (na 1. hru Swordmaster ≥8), vyber z balíčka kartu „Reshuffle (2P)“, Objectives rozdaj náhodne. 4 obtiažnosti: Mercenary (Rivali bez vojakov v posádke, ty začínaš s 1 Intrigou), Sardaukar (štandard), Mentat (pridáva Brutal Escalation + Expert Deployment + Smart Politics), Kwisatz Haderach (ako Mentat + nesmieš získať Swordmastera!).\n• 2 hráči (2P): 1 spoločný Rival (dostáva Ornithopter Objective, nikdy nemá First Player marker a vždy hrá medzi oboma ľuďmi)."
+        },
+        {
+          "heading": "Ťahy Rivala, Zdroje, Schemes a Boj",
+          "text": "• Agent ťahy: Rival nikdy nemá Reveal Turn. Otáčaj House Hagal karty po prvé voľné políčko (Place Spy umiestni Špióna a otočí ďalšiu kartu). Ignoruje náklady/efekty políčka — berie len efekty z karty. Na Combat políčku vždy nasadí naverbovaných + max. 2 z posádky. Aliancie berie normálne, ale neberie bonusy za 4 Vplyvu.\n• Maker políčka & Červy: vždy berie bonusové korenie; ak má Maker Hooks a červy smú do Konfliktu, privolá 1 (Hagga Basin) alebo 2 (Deep Desert), inak berie základné korenie.\n• Schemes: položením 3. Špióna ihneď odvolá ostatných 2 Špiónov a spustí Scheme!\n• Zdroje & Nákup ★: najprv šetrí na Swordmastera (míňa v poradí: Solari → Korenie → Intrigy → Voda). Potom okamžite kupuje 1★ za: 7 Solari, 7 Korenia, 3 Intrigy alebo 3 Vody.\n• Boj & CHOAM: na začiatku boja otočí 1 House Hagal kartu na bonusové meče. Zdvojnásobuje odmeny červom, páruje Battle Icons, berie Kontrolu. Nikdy neberie CHOAM kontrakty (dostane 2 Solari). Pri voľbe Vplyvu berie Frakciu s najnižším Vplyvom (remízu láme priorita na karte zľava)."
+        },
+        {
+          "heading": "Herné varianty (5) a kombinovanie s Rise of Ix / Immortality",
+          "text": "• Dice-Based Imperium Row Churn (1P): na konci Reveal ťahu hoď 2k6 a odstráň z Imperium Row karty na príslušných pozíciách (6 ignoruj; rovnaké číslo odstráni 1 kartu).\n• Streamlined Rivals (2P): Lady Amber Metulli a Glossu „The Beast“ Rabban nemôžu vyhrať hru a po Swordmasterovi vracajú bonusové korenie do banku.\n• Brutal Escalation (Mentat+): pri Conflict III otočí Rival 2 House Hagal karty na meče.\n• Expert Deployment (Mentat+): pri Conflict I/II Rival nenasadzuje vojakov, ak už vedie o 3+ jednotiek (červy privolá vždy!).\n• Smart Politics (Mentat+): ignoruje bezplatné frakčné políčko, ak tam už vedie s Alianciou o ≥1 alebo má ≥2 a stráca ≥2 za lídrom.\n• Rise of Ix (1–2P): vyber 5 Uprising Hagal kariet (2× Accept Contract/Shipping, 2× Gather Support, Assembly Hall) a z Ix vyber Foldspace/Interstellar Shipping. Immortality: v 2P bez zmeny; v 1P vyber 1 Research Station a pridaj 4 Immortality karty (Carthag ignoruje políčko a vojaka, vykoná zvyšok a otočí ďalšiu kartu)."
+        }
+      ]
+    },
+    {
+      "id": "dune-ch-6p",
+      "title": "Hra 6 hráčov — Tímy 3v3 (Six-Player Supplement)",
+      "page": "Supplement str. 7–13",
+      "tags": [
+        "6 hráčov",
+        "six-player",
+        "tímy",
+        "3v3",
+        "veliteľ",
+        "commander",
+        "muad'dib",
+        "shaddam",
+        "spojenec",
+        "ally",
+        "throne row",
+        "reinforce",
+        "trade",
+        "swordmaster bonus"
+      ],
+      "blocks": [
+        {
+          "heading": "Tímy, príprava a nová strana dosky",
+          "text": "Dva tímy po 3 hráčoch: Veliteľ (Muad’Dib vs Shaddam Corrino IV) + 2 Spojenci. Velitelia sedia oproti sebe, Spojenci sa striedajú po tímoch v smere hodinových ručičiek.\n• Zadná strana dosky: Emperor a Fremen sú nahradení Frakciami Great Houses a Fringe Worlds. Velitelia majú vlastné Osobné dosky (Fremen pre Muad’Diba, Emperor pre Shaddama) a vlastné 10-kartové štartovacie balíčky.\n• Konflikty & CHOAM: iba 9 kariet Konfliktov (5× II + 4× III, bez Conflict I!). CHOAM modul je POVINNÝ.\n• Štartovné skóre: Velitelia na 4★ („C“), Spojenci na 1★ („A“). Objectives ťahajú iba Spojenci (každý tím musí mať 1 Desert Mouse + 1 Crysknife)."
+        },
+        {
+          "heading": "Aktivácia Spojencov, Osobné dosky, Zdieľaný Vplyv a Throne Row",
+          "text": "• Aktivácia Spojencov: Velitelia nemajú vlastných vojakov ani kocky na hlavnej doske. Na Agent ťahu určuje aktivovaného Spojenca šípka na Agent žetóne (vľavo/vpravo); pri Swordmasterovi a Reveal ťahu si Veliteľ vyberá. Aktivovaný Spojenec preberá Vplyv na hlavnej doske, verbovanie/nasadzovanie jednotiek aj meče.\n• Osobné dosky: na 1 a 3 Vplyvu dávajú odmenu CELÉMU TÍMU (Muad’Dib: 1 korenie / 1 voda; Shaddam: 1 Solari / umiestniť Špióna). Na 2 a 4 Vplyvu berie ★ a Alianciu Veliteľ.\n• Zdieľaný Vplyv & Jednotky: Veliteľ má vždy taký Vplyv na hlavnej doske, aký má jeho Spojenec s vyšším Vplyvom (platí aj pri aktivácii druhého Spojenca). Jednotky aktivovaného Spojenca sa rátajú ako spoločne naverbované/nasadené.\n• Shaddam’s Throne Row: Shaddam môže presúvať karty z Imperium Row do svojej neobmedzenej Throne Row — kupovať ich môže iba jeho tím.\n• Swordmaster v 6P: Agent je jednorazový (po použití ide do krabice!), ale hráč získa trvalý Swordmaster Bonus žetón (+2 meče na každom Reveal ťahu!)."
+        },
+        {
+          "heading": "Boj, remízy Spojencov, Endgame a rozšírenia v 6P",
+          "text": "• Každý Spojenec bojuje v Konflikte samostatne (sily tímu sa nesčítavajú!). Veliteľ môže hrať Combat Intrigy v prospech jedného svojho Spojenca v boji.\n• Remíza Spojencov rovnakého tímu: jeden môže prepustiť (concede) vyššiu odmenu spoluhráčovi (pri remíze o 3. miesto ustupujúci nedostane nič).\n• Koniec hry: spúšťa sa individuálne pri 10+★ alebo prázdnom balíčku Konfliktov → sčítajú sa ★ všetkých 3 členov tímu (pri remíze sa sčítajú zdroje tímu). Súkromná komunikácia v tíme sa neodporúča.\n• Rozšírenia v 6P: Velitelia nevedia vyhrať Konflikt (karty „when you win a Conflict“ vymeňte cez Trade!). Pri Rise of Ix dostane každý Spojenec 2 kontrakty (1 si nechá, 1 dá Veliteľovi). Pri Epic Mode (10 Konfliktov) ťahá každý na štarte 1 Intrigu."
+        }
+      ]
+    },
+    {
+      "id": "dune-ch-6p-spaces",
+      "title": "Sprievodca políčkami a ikonami pre 6 hráčov",
+      "page": "Supplement str. 14",
+      "tags": [
+        "6p políčka",
+        "carthag",
+        "habbanya erg",
+        "hardy warriors",
+        "military support",
+        "economic support",
+        "vast wealth",
+        "desert mastery",
+        "expedition",
+        "controversial technology",
+        "reinforce",
+        "trade"
+      ],
+      "blocks": [
+        {
+          "heading": "Nové ikony v 6-hráčovej hre",
+          "text": "• Reinforce: naverbuj 3 vojakov rozdelených ľubovoľne medzi oboch Spojencov v tíme (ktorýkoľvek z nich môže byť nasadený do Konfliktu).\n• Trade: vyber si 1 spoluhráča — každý môže dať druhému 1+ kusov jedného typu komodity (Intrigy, Korenie, Voda alebo Solari); jedna alebo obe strany môžu dať aj nič.\n• Team Reward: každý hráč v tíme získa zobrazenú odmenu."
+        },
+        {
+          "heading": "10 špeciálnych políčok pre 6 hráčov",
+          "text": "• Carthag (City, Combat): 1 vojak + 1 Intriga.\n• Controversial Technology (Fremen/Fringe, náklad 2 korenia): +1 Vplyv Fringe Worlds, 1 Intriga, 1 karta, trash 1 karty.\n• Desert Mastery (Osobná doska Muad’Diba, Combat): +1 Vplyv Fremen, 1 karta, +1 korenie.\n• Hardy Warriors (Osobná doska Muad’Diba, Combat, náklad 1 voda): +1 Vplyv Fremen, 2 vojaci.\n• Economic Support (Emperor/Great Houses): +1 Vplyv Great Houses, +1 korenie + Trade so spoluhráčom.\n• Military Support (Emperor/Great Houses, náklad 2 korenia): +1 Vplyv Great Houses + Reinforce (3 vojaci pre Spojencov).\n• Vast Wealth (Osobná doska Shaddama): +1 Vplyv Emperor, +3 Solari.\n• Expedition (Fremen/Fringe): +1 Vplyv Fringe Worlds + Kontrakt (alebo 2 Solari).\n• Habbanya Erg (Spice Trade, Combat, Maker, náklad 1 voda): +2 korenia + bonusové korenie + 1 karta.\n• Swordmaster (Landsraad, náklad 8 / 6 Solari): jednorazový 3. Agent + trvalý Swordmaster Bonus žetón (+2 sily každý Reveal ťah)."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "id": "dune-clar-feyd",
+      "category": "Oficiálne Clarifications (Lídri & Karty)",
+      "badge": "Líder · Str. 17",
+      "q": "Feyd-Rautha Harkonnen — Kam ide Feyd žetón a čo keď príde na koniec?",
+      "a": "Pri príprave hry polož žetón Feyd na políčko úplne vľavo na Training tracku na Lídrovi. Keď žetón dosiahne políčko úplne vpravo, zostáva tam už do konca hry.",
+      "keywords": [
+        "feyd-rautha",
+        "harkonnen",
+        "training track",
+        "žetón"
+      ]
+    },
+    {
+      "id": "dune-clar-jessica",
+      "category": "Oficiálne Clarifications (Lídri & Karty)",
+      "badge": "Líder · Str. 17",
+      "q": "Lady Jessica — Ktorou stranou Lídra začínam hru?",
+      "a": "Hru vždy začínaš so stranou „Lady Jessica“ lícom nahor (NIE so stranou Reverend Mother Jessica).",
+      "keywords": [
+        "lady jessica",
+        "reverend mother",
+        "líder"
+      ]
+    },
+    {
+      "id": "dune-clar-margot-irulan",
+      "category": "Oficiálne Clarifications (Lídri & Karty)",
+      "badge": "Líder · Str. 17",
+      "q": "Lady Margot Fenring / Princess Irulan — Počíta sa „dosiahnutie 2 Vplyvu“ aj pri preskočení alebo opakovane?",
+      "a": "Áno! „Dosiahneš“ 2 Vplyvu aj vtedy, ak získaš viac Vplyvu naraz a políčko 2 preskočíš. Rovnako môžeš 2 Vplyvu u tej istej Frakcie dosiahnuť viackrát za hru (ak klesneš a znova stúpneš) — platí to však iba pri pohybe HORE po stupnici, nie pri poklese dolu.",
+      "keywords": [
+        "lady margot fenring",
+        "princess irulan",
+        "2 influence",
+        "vplyv"
+      ]
+    },
+    {
+      "id": "dune-clar-shaddam",
+      "category": "Oficiálne Clarifications (Lídri & Karty)",
+      "badge": "Líder (CHOAM) · Str. 17",
+      "q": "Shaddam Corrino IV — Kedy začne platiť obmedzenie nasadzovania jednotiek pri Signet Ringu?",
+      "a": "Keď zahráš svoj Signet Ring na poslanie Agenta na políčko, obmedzenie „Emperor of the Known Universe“ na nasadzovanie jednotiek do Konfliktu začína platiť OKAMŽITE (už v tom istom ťahu).",
+      "keywords": [
+        "shaddam corrino",
+        "signet ring",
+        "emperor",
+        "choam"
+      ]
+    },
+    {
+      "id": "dune-clar-guild-favor",
+      "category": "Oficiálne Clarifications (Lídri & Karty)",
+      "badge": "Karta · Str. 17",
+      "q": "Spacing Guild’s Favor — Spustí sa jej discard efekt pri Clean Up na konci Reveal ťahu?",
+      "a": "NIE! Presun karty z hry („in play“) do odhadzovacieho balíčka počas Clean Up nespúšťa discard schopnosť. Spustí ju iba odhodenie priamo z ruky.",
+      "keywords": [
+        "spacing guild's favor",
+        "discard",
+        "clean up"
+      ]
+    },
+    {
+      "id": "dune-faq-spy-no-supply",
+      "category": "Špióni (Spies)",
+      "q": "Mám umiestniť Špióna, ale všetkých 3 už mám na doske. Čo sa stane?",
+      "a": "Ak nemáš v zásobe žiadneho voľného Špióna, môžeš najprv odvolať jedného zo svojich Špiónov z dosky BEZ akéhokoľvek efektu a hneď ho umiestniť na novú voľnú pozorovateľňu.",
+      "keywords": [
+        "špión",
+        "spy",
+        "všetci 3",
+        "odvolanie",
+        "zásoba"
+      ]
+    },
+    {
+      "id": "dune-faq-spy-timing",
+      "category": "Špióni (Spies)",
+      "q": "Kedy presne sa musím rozhodnúť pre Gather Intelligence (potiahnutie karty za Špióna)?",
+      "a": "Musíš sa rozhodnúť IHNEĎ po položení Agenta na políčko — ešte PRED vyhodnotením akýchkoľvek efektov políčka alebo zahranej karty! (A toho istého Špióna nemôžeš použiť na Infiltrate aj Gather Intelligence naraz.)",
+      "keywords": [
+        "gather intelligence",
+        "infiltrate",
+        "timing",
+        "ťahanie karty",
+        "špión"
+      ]
+    },
+    {
+      "id": "dune-faq-spy-icon",
+      "category": "Špióni (Spies)",
+      "q": "Musím odvolať Špióna, keď hrám kartu so Spy Agent ikonou?",
+      "a": "NIE! Spy Agent ikona ti umožní poslať Agenta na ľubovoľné políčko pripojené k pozorovateľni, kde máš Špióna, BEZ jeho odvolania. (Ak chceš ísť na obsadené políčko alebo potiahnuť kartu, až vtedy ho odvoláš na Infiltrate / Gather Intelligence.)",
+      "keywords": [
+        "spy icon",
+        "špión ikona",
+        "odvolať",
+        "agent"
+      ]
+    },
+    {
+      "id": "dune-faq-worm-garrison",
+      "category": "Piesočné červy & Shield Wall",
+      "q": "Môžem si Piesočného červa odložiť do posádky (garrison) na ďalšie kolo?",
+      "a": "NIE. Piesočný červ nikdy nemôže stáť v posádke — privoláva sa vždy priamo do Konfliktu a po skončení boja sa vracia späť do banku.",
+      "keywords": [
+        "piesočný červ",
+        "sandworm",
+        "posádka",
+        "garrison"
+      ]
+    },
+    {
+      "id": "dune-faq-worm-doubling",
+      "category": "Piesočné červy & Shield Wall",
+      "q": "Ako presne funguje zdvojnásobenie odmien Piesočným červom pri voliteľných nákladoch a 2./3. mieste?",
+      "a": "Zdvojnásobenie platí pre akúkoľvek odmenu, ktorú v Konflikte získaš (aj 2. alebo 3. miesto!), pokiaľ máš v Konflikte ≥1 červa. Ak má odmena voliteľný náklad so šípkou (napr. 3 korenia → 1★), môžeš ho zaplatiť 2× (6 korenia → 2★). Kontrolu lokácie ani Battle Icon zdvojnásobiť nemožno.",
+      "keywords": [
+        "sandworm",
+        "zdvojnásobenie",
+        "doubling",
+        "2x",
+        "odmena",
+        "náklad"
+      ]
+    },
+    {
+      "id": "dune-faq-shield-wall",
+      "category": "Piesočné červy & Shield Wall",
+      "q": "Ktoré lokácie chráni Shield Wall a dá sa po zničení ešte opraviť?",
+      "a": "Shield Wall chráni 3 kritické lokácie: Arrakeen, Spice Refinery a Imperial Basin. Kým stojí, do Konfliktov na týchto 3 miestach nemožno privolať červy. Po jeho zničení sa žetón vráti do krabice a už sa do konca hry neobnovuje.",
+      "keywords": [
+        "shield wall",
+        "arrakeen",
+        "spice refinery",
+        "imperial basin",
+        "zničenie"
+      ]
+    },
+    {
+      "id": "dune-faq-combat-zero",
+      "category": "Boj & Konflikty",
+      "q": "Môžem hrať Combat Intrigu alebo získať odmenu, ak mám 0 jednotiek v Konflikte?",
+      "a": "NIE. Do Combat fázy (hranie Combat Intríg) sa zapájajú len hráči s aspoň 1 jednotkou v Konflikte. Bez jednotky je tvoja sila vždy 0 (aj keby si odhalil meče) a hráč s 0 sily nedostáva žiadnu odmenu.",
+      "keywords": [
+        "0 jednotiek",
+        "0 sily",
+        "combat intrigue",
+        "meče"
+      ]
+    },
+    {
+      "id": "dune-faq-combat-ties",
+      "category": "Boj & Konflikty",
+      "q": "Ako sa riešia remízy o 1., 2. a 3. miesto v Konflikte?",
+      "a": "• Remíza o 1. miesto: všetci remizujúci berú 2. odmenu, nikto nevyhráva kartu Konfliktu. (V 4/6P ak remizovali presne 2, zvyšní hrajú o 3. odmenu.)\n• Remíza o 2. miesto: všetci remizujúci berú 3. odmenu (víťaz má 1. odmenu aj kartu).\n• Remíza o 3. miesto: nikto z nich nedostane nič.",
+      "keywords": [
+        "remíza",
+        "ties",
+        "1. miesto",
+        "2. miesto",
+        "3. miesto"
+      ]
+    },
+    {
+      "id": "dune-faq-battle-icons",
+      "category": "Boj & Konflikty",
+      "q": "Ako fungujú Battle Icons a divoká (wild) ikona na konci hry?",
+      "a": "Keď vyhráš Konflikt, položíš kartu lícom nahor do zásoby. Ak už máš inú kartu Konfliktu alebo Objective s rovnakou ikonou (Crysknife / Desert Mouse / Ornithopter), MUSÍŠ obe otočiť lícom nadol a získaš +1★. Divokú (wild) ikonu môžeš spárovať s ľubovoľnou jednou ikonou až počas Endgame.",
+      "keywords": [
+        "battle icon",
+        "crysknife",
+        "desert mouse",
+        "ornithopter",
+        "wild",
+        "objective"
+      ]
+    },
+    {
+      "id": "dune-faq-influence-drop",
+      "category": "Frakcie & Karty",
+      "q": "Čo sa stane, ak stratím Vplyv a klesnem pod 2 alebo pod 4 na stupnici Frakcie?",
+      "a": "• Pokles pod 2 Vplyvu: stratíš 1★ (a dočasne stratíš prístup na políčko vyžadujúce 2 Vplyvu).\n• Pokles pod 4 Vplyvu: jednorazový bonus z políčka 4 NEVRACIAŠ! (Ak sa tam neskôr vrátiš, môžeš ho dokonca získať znova.) Žetón Aliancie si nechávaš, kým ťa niekto nepredbehne vyššie.",
+      "keywords": [
+        "vplyv",
+        "influence",
+        "pokles",
+        "aliancia",
+        "bonus",
+        "4"
+      ]
+    },
+    {
+      "id": "dune-faq-two-influence",
+      "category": "Frakcie & Karty",
+      "q": "Keď mám získať „2 ľubovoľný Vplyv“, môžem ich rozdeliť medzi dve rôzne Frakcie?",
+      "a": "NIE (pri ikone +2 Vplyvu)! Str. 20 jasne uvádza: pri získaní 2 Vplyvu z jednej ikony nemôžeš vybrať dve rôzne Frakcie — oba idú k jednej Frakcii. (Výnimkou je zdvojnásobená odmena Konfliktu s červom: 2× po 1 Vplyve môže ísť k rovnakej alebo dvom rôznym Frakciám!)",
+      "keywords": [
+        "2 influence",
+        "dve frakcie",
+        "rozdeliť",
+        "vplyv"
+      ]
+    },
+    {
+      "id": "dune-faq-recall-agent",
+      "category": "Frakcie & Karty",
+      "q": "Môžem efektom Recall Agent vrátiť toho istého Agenta, ktorého som práve poslal?",
+      "a": "NIE. Ikona Recall Agent vráti na Lídra jedného z tvojich INÝCH Agentov na doske (nie Agenta poslaného v aktuálnom ťahu). Môžeš ho potom použiť znova na ďalšom Agent ťahu v tom istom kole.",
+      "keywords": [
+        "recall agent",
+        "vrátiť agenta",
+        "iný agent"
+      ]
+    },
+    {
+      "id": "dune-faq-steal-intrigue",
+      "category": "Frakcie & Karty",
+      "q": "Kedy platí ikona Steal Intrigue a môžu sa odhadzovať Intrigy pri efekte Discard?",
+      "a": "• Steal Intrigue: každý súper, ktorý má 4 ALEBO VIAC kariet Intríg, ti dá 1 náhodnú.\n• Discard karta: vždy odhadzuješ kartu z ruky z tvojho balíčka — NIKDY nie Intrigu (pokiaľ karta výslovne nehovorí o Intrige).",
+      "keywords": [
+        "steal intrigue",
+        "4 intrigy",
+        "discard",
+        "odhodenie"
+      ]
+    },
+    {
+      "id": "dune-faq-trash-reserve",
+      "category": "Frakcie & Karty",
+      "q": "Je Trashovanie povinné a kam idú zničené karty z Rezervy?",
+      "a": "Trash je voliteľný, pokiaľ to nie je cena (vľavo od šípky) alebo príkaz „trash this card“. Bežné karty idú do krabice, ale karty z Rezervy (Prepare the Way, The Spice Must Flow) sa vracajú späť na svoju kôpku v Rezerve!",
+      "keywords": [
+        "trash",
+        "rezerva",
+        "prepare the way",
+        "spice must flow"
+      ]
+    },
+    {
+      "id": "dune-faq-endgame-tie",
+      "category": "Koniec hry & CHOAM",
+      "q": "Aké je presné poradie tiebreakerov na konci hry?",
+      "a": "Po zahraní všetkých Endgame Intríg vyhráva hráč s najviac ★. Ak je remíza, rozhoduje v presnom poradí: 1. najviac Korenia (Spice) → 2. najviac Solari → 3. najviac Vody → 4. najviac vojakov v posádke (garrison).",
+      "keywords": [
+        "tiebreaker",
+        "remíza",
+        "koniec hry",
+        "korenie",
+        "solari",
+        "voda",
+        "posádka"
+      ]
+    },
+    {
+      "id": "dune-faq-rival-vp",
+      "category": "Rivali (1–2 hráči)",
+      "badge": "Supplement · Str. 5",
+      "q": "Za koľko zdrojov kupuje Rival víťazné body (★) a v akom poradí míňa na Swordmastera?",
+      "a": "Najprv Rival šetrí ľubovoľné zdroje, kým ich počet nedosiahne jeho hodnotu Swordmastera — vtedy ich minie v poradí: Solari → Korenie → Intrigy → Voda (zvyšok si nechá). Keď už Swordmastera má, okamžite vymieňa za 1★: 7 Solari, 7 Korenia, 3 Intrigy alebo 3 Vody.",
+      "keywords": [
+        "rival",
+        "swordmaster",
+        "7 solari",
+        "7 korenia",
+        "3 intrigy",
+        "3 vody",
+        "body"
+      ]
+    },
+    {
+      "id": "dune-faq-rival-scheme",
+      "category": "Rivali (1–2 hráči)",
+      "badge": "Supplement · Str. 5",
+      "q": "Používa Rival Špiónov na Infiltrate alebo Gather Intelligence?",
+      "a": "NIE. Rival nikdy neodvoláva Špiónov na Infiltrate ani Gather Intelligence. Namiesto toho, keď položí svojho 3. (posledného) Špióna, okamžite odvolá ostatných 2 Špiónov späť do zásoby a spustí schopnosť Scheme na svojej karte Rivala.",
+      "keywords": [
+        "rival",
+        "špión",
+        "scheme",
+        "infiltrate",
+        "3. špión"
+      ]
+    },
+    {
+      "id": "dune-faq-rival-2p-order",
+      "category": "Rivali (1–2 hráči)",
+      "badge": "Supplement · Str. 3–4",
+      "q": "Kedy hrá Rival v hre 2 hráčov a aký Objective dostáva?",
+      "a": "V hre 2 hráčov dostáva Rival vždy kartu Ornithopter Objective a NIKDY nevlastní First Player marker (ten si podávajú len dvaja ľudskí hráči). Rival sa vždy považuje za sediaceho po ľavici prvého hráča — teda každé kolo hrá medzi oboma ľuďmi.",
+      "keywords": [
+        "2 hráči",
+        "rival",
+        "ornithopter",
+        "first player",
+        "poradie"
+      ]
+    },
+    {
+      "id": "dune-faq-rival-choam",
+      "category": "Rivali (1–2 hráči)",
+      "badge": "Supplement · Str. 5",
+      "q": "Berú Rivali CHOAM kontrakty alebo bonusy za 4 Vplyvu?",
+      "a": "NIE. Rivali nikdy neberú CHOAM kontrakty (za odmenu kontraktu v Konflikte dostanú 2 Solari). Rovnako nikdy nedostávajú jednorazové bonusy z políčka 4 Vplyvu na stupnici Frakcií — žetóny Aliancií (+1★) však získavajú a strácajú normálne!",
+      "keywords": [
+        "rival",
+        "choam",
+        "kontrakt",
+        "4 vplyvu",
+        "aliancia"
+      ]
+    },
+    {
+      "id": "dune-faq-rival-streamlined",
+      "category": "Rivali (1–2 hráči)",
+      "badge": "Supplement · Str. 6",
+      "q": "Čo je variant Streamlined Rivals (pre 2 hráčov) a Dice Churn (pre sólo)?",
+      "a": "• Streamlined Rivals (2P): Lady Amber Metulli a Glossu „The Beast“ Rabban nemôžu vyhrať hru a po získaní Swordmastera vracajú bonusové korenie z dosky do banku (zrýchľuje správu Rivala).\n• Dice Churn (1P): Na konci Reveal ťahu hoď 2k6 a vyraď z Imperium Row karty na príslušných pozíciách zľava (6 = nič, dve rovnaké čísla = len 1 karta).",
+      "keywords": [
+        "streamlined",
+        "lady amber",
+        "rabban",
+        "dice churn",
+        "imperium row"
+      ]
+    },
+    {
+      "id": "dune-faq-6p-swordmaster",
+      "category": "6 hráčov (Tímy 3v3)",
+      "badge": "Supplement · Str. 11",
+      "q": "Ako inak funguje Swordmaster v 6-hráčovej hre?",
+      "a": "V 6 hráčoch je tretí Agent (Swordmaster) iba JEDNORAZOVÝ — na konci kola, v ktorom ho pošleš na dosku, ide do krabice (ak ho nepošleš, zostáva ti do ďalšieho kola). Zároveň však získaš trvalý Swordmaster Bonus žetón, ktorý ti do konca hry pridáva +2 meče na každom Reveal ťahu!",
+      "keywords": [
+        "6 hráčov",
+        "swordmaster",
+        "bonus",
+        "jednorazový",
+        "2 meče"
+      ]
+    },
+    {
+      "id": "dune-faq-6p-throne-row",
+      "category": "6 hráčov (Tímy 3v3)",
+      "badge": "Supplement · Str. 11",
+      "q": "Ako funguje Shaddam’s Throne Row v 6-hráčovej hre?",
+      "a": "Shaddam môže presúvať karty z Imperium Row do svojej špeciálnej Throne Row (Imperium Row sa ihneď doplní). Karty v Throne Row môže kupovať IBA Shaddam a jeho Spojenci (nikdy Muad’Dibov tím), neplatia na ne efekty pre Imperium Row a veľkosť Throne Row nie je obmedzená.",
+      "keywords": [
+        "throne row",
+        "shaddam",
+        "imperium row",
+        "6 hráčov"
+      ]
+    },
+    {
+      "id": "dune-faq-6p-shared-influence",
+      "category": "6 hráčov (Tímy 3v3)",
+      "badge": "Supplement · Str. 10–11",
+      "q": "Aký Vplyv má Veliteľ na hlavnej doske a čo ak dvaja Spojenci remizujú v boji?",
+      "a": "• Zdieľaný Vplyv: Veliteľ má u každej Frakcie na hlavnej doske taký Vplyv, aký má jeho Spojenec s VYŠŠÍM Vplyvom (platí aj v ťahu, keď aktivuje druhého Spojenca).\n• Remíza Spojencov v boji: jeden z nich môže prepustiť (concede) vyššiu odmenu svojmu spoluhráčovi (pri remíze o 3. miesto ustupujúci nedostane nič).",
+      "keywords": [
+        "veliteľ",
+        "commander",
+        "zdieľaný vplyv",
+        "remíza",
+        "concede",
+        "6 hráčov"
+      ]
+    }
+  ],
+  "cover": "./assets/dune-imperium-uprising/en/dune_cover.webp",
+  "imagesEn": {
+    "dune_components": {
+      "title": "Komponenty hry",
+      "caption": "Prehľad komponentov Dune: Imperium – Uprising (str. 3)",
+      "src": "./assets/dune-imperium-uprising/en/dune_components.webp"
+    },
+    "dune_setup_board": {
+      "title": "Schéma rozloženia dosky (Setup)",
+      "caption": "Kompletné rozloženie dosky A1–A2, B, C1–C3, F2, G1–G5 (str. 4–5)",
+      "src": "./assets/dune-imperium-uprising/en/dune_setup_board.webp"
+    },
+    "dune_factions_intrigue": {
+      "title": "Stupnica Frakcie & 3 typy Intríg",
+      "caption": "Vplyv 2 (+1★), Vplyv 4 (bonus + Aliancia) a Plot / Combat / Endgame Intrigy (str. 7)",
+      "src": "./assets/dune-imperium-uprising/en/dune_factions_intrigue.webp"
+    },
+    "dune_round_flow": {
+      "title": "5 fáz kola",
+      "caption": "Round Start → Player Turns → Combat → Makers → Recall (str. 8)",
+      "src": "./assets/dune-imperium-uprising/en/dune_round_flow.webp"
+    },
+    "dune_card_anatomy": {
+      "title": "Anatómia karty (A–G)",
+      "caption": "Rozdelenie na Agent box (D) a Reveal box (E), cena (F) a Acquire efekt (G) (str. 8)",
+      "src": "./assets/dune-imperium-uprising/en/dune_card_anatomy.webp"
+    },
+    "dune_agent_icons": {
+      "title": "8 ikon Agentov (+ nová ikona Spy)",
+      "caption": "Prehľad všetkých 8 ikon a ukážka karty Imperial Spymaster (str. 9)",
+      "src": "./assets/dune-imperium-uprising/en/dune_agent_icons.webp"
+    },
+    "dune_shield_wall": {
+      "title": "Kritické lokácie a Shield Wall",
+      "caption": "Arrakeen, Spice Refinery a Imperial Basin chránené Shield Wallom proti červom (str. 10)",
+      "src": "./assets/dune-imperium-uprising/en/dune_shield_wall.webp"
+    },
+    "dune_spies_post": {
+      "title": "Špióni a pozorovateľne (Observation Posts)",
+      "caption": "Ako sa pozorovateľne spájajú s políčkami na doske (str. 11)",
+      "src": "./assets/dune-imperium-uprising/en/dune_spies_post.webp"
+    },
+    "dune_combat_battle_icons": {
+      "title": "Battle Icons & Zdvojnásobenie červom",
+      "caption": "Párovanie Crysknife / Desert Mouse / Ornithopter za +1★ a 2× odmena s červom (str. 14)",
+      "src": "./assets/dune-imperium-uprising/en/dune_combat_battle_icons.webp"
+    },
+    "dune_choam_module": {
+      "title": "CHOAM modul — komponenty",
+      "caption": "20 kontraktov, 4 Imperium + 4 Intrigue karty a Líder Shaddam Corrino IV (str. 16)",
+      "src": "./assets/dune-imperium-uprising/en/dune_choam_module.webp"
+    },
+    "dune_icon_guide": {
+      "title": "Kompletný sprievodca ikonami (str. 20)",
+      "caption": "Všetky ikony a kľúčové pojmy na jednej strane — klikni pre plný detail (str. 20)",
+      "src": "./assets/dune-imperium-uprising/en/dune_icon_guide.webp"
+    },
+    "dune_rivals_card": {
+      "title": "Anatómia karty Rivala (1–2 hráči)",
+      "caption": "Názov (A), hodnota Swordmastera (B), Signet Ring (C), Scheme (D) a priorita Frakcií (E) (Supplement str. 3)",
+      "src": "./assets/dune-imperium-uprising/en/dune_rivals_card.webp"
+    },
+    "dune_rivals_vp_schemes": {
+      "title": "Rivali: Nákup ★ a aktivácia Scheme",
+      "caption": "Po získaní Swordmastera míňa Rival: 7 Solari / 7 Korenia / 3 Intrigy / 3 Vody = 1★; 3. Špión spustí Scheme (Supplement str. 5)",
+      "src": "./assets/dune-imperium-uprising/en/dune_rivals_vp_schemes.webp"
+    },
+    "dune_6p_components": {
+      "title": "Komponenty pre 6 hráčov (Tímy 3v3)",
+      "caption": "6 Swordmaster Bonus žetónov, Aliancie Great Houses & Fringe Worlds, 2 Osobné dosky a štartovacie balíčky Veliteľov (Supplement str. 7)",
+      "src": "./assets/dune-imperium-uprising/en/dune_6p_components.webp"
+    },
+    "dune_6p_allies_boards": {
+      "title": "6 hráčov: Osobné dosky Veliteľov",
+      "caption": "Fremen doska (Muad’Dib) a Emperor doska (Shaddam IV) s tímovými bonusmi na 1 a 3 Vplyvu (Supplement str. 9)",
+      "src": "./assets/dune-imperium-uprising/en/dune_6p_allies_boards.webp"
+    }
+  },
+  "imagesCz": {
+    "dune_components": {
+      "title": "Herní komponenty (CZ)",
+      "caption": "Přehled komponent Duna: Impérium – Povstání (REXhry, str. 3)",
+      "src": "./assets/dune-imperium-uprising/cz/dune_components_cz.webp"
+    },
+    "dune_setup_board": {
+      "title": "Schéma přípravy herního plánu (CZ)",
+      "caption": "Kompletní rozložení plánu A1–A2, B, C1–C3, F2, G1–G5 (REXhry, str. 4–5)",
+      "src": "./assets/dune-imperium-uprising/cz/dune_setup_board_cz.webp"
+    },
+    "dune_factions_intrigue": {
+      "title": "Stupnice frakce a 3 druhy intrik (CZ)",
+      "caption": "Vliv 2 (+1★), Vliv 4 (bonus + Aliance) a karty intrik (REXhry, str. 7)",
+      "src": "./assets/dune-imperium-uprising/cz/dune_factions_intrigue_cz.webp"
+    },
+    "dune_round_flow": {
+      "title": "5 fází kola (CZ)",
+      "caption": "Zahájení kola → Tahy hráčů → Boj → Tvůrci → Vyhodnocení kola (REXhry, str. 8)",
+      "src": "./assets/dune-imperium-uprising/cz/dune_round_flow_cz.webp"
+    },
+    "dune_card_anatomy": {
+      "title": "Informace na kartách A–G (CZ)",
+      "caption": "Sekce agenta (D), Sekce odhalení (E), Cena v bodech přízně (F), Efekt při získání (G) (str. 8)",
+      "src": "./assets/dune-imperium-uprising/cz/dune_card_anatomy_cz.webp"
+    },
+    "dune_agent_icons": {
+      "title": "8 ikon agenta + Špion (CZ)",
+      "caption": "Přehled všech 8 ikon agenta a ukázka karty (REXhry, str. 9)",
+      "src": "./assets/dune-imperium-uprising/cz/dune_agent_icons_cz.webp"
+    },
+    "dune_shield_wall": {
+      "title": "Důležitá místa a Štítový val (CZ)",
+      "caption": "Arrakén, Továrna na koření a Imperiální pánev chráněné Štítovým valem (str. 10)",
+      "src": "./assets/dune-imperium-uprising/cz/dune_shield_wall_cz.webp"
+    },
+    "dune_spies_post": {
+      "title": "Špioni a pozorovací stanoviště (CZ)",
+      "caption": "Jak fungují špioni a pozorovací stanoviště na plánu (REXhry, str. 11)",
+      "src": "./assets/dune-imperium-uprising/cz/dune_spies_post_cz.webp"
+    },
+    "dune_combat_battle_icons": {
+      "title": "Ikony bitvy a zdvojnásobení červem (CZ)",
+      "caption": "Párování ikon bitvy za +1★ a 2× odměna s písečným červem (str. 14)",
+      "src": "./assets/dune-imperium-uprising/cz/dune_combat_battle_icons_cz.webp"
+    },
+    "dune_choam_module": {
+      "title": "Modul CHOAM – komponenty (CZ)",
+      "caption": "20 smluv, 4 karty Impéria + 4 intriky a Shaddam Corrino IV (str. 16)",
+      "src": "./assets/dune-imperium-uprising/cz/dune_choam_module_cz.webp"
+    },
+    "dune_icon_guide": {
+      "title": "Průvodce ikonami a pojmy (CZ, str. 20)",
+      "caption": "Všechny oficiální české ikony a pojmy na jedné straně — klikni pro zvětšení (str. 20)",
+      "src": "./assets/dune-imperium-uprising/cz/dune_icon_guide_cz.webp"
+    },
+    "dune_rivals_card": {
+      "title": "Karta rivala – 1–2 hráči (CZ)",
+      "caption": "Jméno (A), hodnota mistra meče (B), Pečetní prsten (C), Pikle (D), priority frakcí (E)",
+      "src": "./assets/dune-imperium-uprising/cz/dune_rivals_card_cz.webp"
+    },
+    "dune_rivals_vp_schemes": {
+      "title": "Rivalové: Nákup ★ a Pikle (CZ)",
+      "caption": "7 solárů / 7 koření / 3 intriky / 3 vody = 1★; 3. špion spouští Pikle",
+      "src": "./assets/dune-imperium-uprising/cz/dune_rivals_vp_schemes_cz.webp"
+    },
+    "dune_6p_components": {
+      "title": "Komponenty pro 6 hráčů – 3v3 (CZ)",
+      "caption": "6 žetonů bonusu mistra meče, 2 osobní desky a startovní balíčky velitelů",
+      "src": "./assets/dune-imperium-uprising/cz/dune_6p_components_cz.webp"
+    },
+    "dune_6p_allies_boards": {
+      "title": "6 hráčů: Osobní desky velitelů (CZ)",
+      "caption": "Fremenská deska (Muad’Dib) a Imperátorova deska (Shaddam IV) s týmovými bonusy",
+      "src": "./assets/dune-imperium-uprising/cz/dune_6p_allies_boards_cz.webp"
+    }
+  },
+  "mediaMap": {
+    "setup": "dune_setup_board",
+    "zones": {
+      "phase-agent": "dune_agent_icons",
+      "phase-reveal": "dune_card_anatomy",
+      "spies": "dune_spies_post",
+      "worms": "dune_shield_wall",
+      "combat-end": "dune_combat_battle_icons",
+      "factions": "dune_factions_intrigue",
+      "rivals-1-2p": "dune_rivals_card",
+      "mode-6p": "dune_6p_allies_boards"
+    },
+    "quickVisuals": [
+      "dune_round_flow",
+      "dune_icon_guide",
+      "dune_card_anatomy",
+      "dune_combat_battle_icons"
+    ],
+    "chapters": {
+      "dune-ch-components": [
+        "dune_components"
+      ],
+      "dune-ch-setup": [
+        "dune_setup_board"
+      ],
+      "dune-ch-concepts": [
+        "dune_factions_intrigue"
+      ],
+      "dune-ch-agent": [
+        "dune_round_flow",
+        "dune_agent_icons"
+      ],
+      "dune-ch-units": [
+        "dune_shield_wall"
+      ],
+      "dune-ch-spies": [
+        "dune_spies_post"
+      ],
+      "dune-ch-reveal": [
+        "dune_card_anatomy"
+      ],
+      "dune-ch-combat": [
+        "dune_combat_battle_icons"
+      ],
+      "dune-ch-choam": [
+        "dune_choam_module"
+      ],
+      "dune-ch-icons": [
+        "dune_icon_guide"
+      ],
+      "dune-ch-rivals": [
+        "dune_rivals_card",
+        "dune_rivals_vp_schemes"
+      ],
+      "dune-ch-6p": [
+        "dune_6p_components",
+        "dune_6p_allies_boards"
+      ]
+    },
+    "faqRefs": [
+      "dune_icon_guide",
+      "dune_card_anatomy",
+      "dune_combat_battle_icons",
+      "dune_rivals_vp_schemes",
+      "dune_6p_allies_boards"
+    ]
+  },
+  "components": [
+    {
+      "id": "d-comp-board",
+      "name": "Obojstranná hracia doska",
+      "nameCz": "Oboustranný herní plán",
+      "qty": "1×",
+      "cat": "Doska & Špeciálne",
+      "img": "./assets/dune-imperium-uprising/components/board.webp",
+      "setup": "Položte do stredu stola (štandardná strana pre 1–4 hráčov, zadná strana pre 6 hráčov 3v3).",
+      "desc": "Obsahuje políčka 4 Frakcií, Landsraad, CHOAM, mestá a púšť Arrakisu, stupnicu Vplyvu, posádky, Konflikt a Combat track.",
+      "search": "Board Space Guide"
+    },
+    {
+      "id": "d-comp-water",
+      "name": "Voda (Water)",
+      "nameCz": "Voda",
+      "qty": "20×",
+      "cat": "Zdroje & Bank",
+      "img": "./assets/dune-imperium-uprising/components/water.webp",
+      "setup": "Každý hráč začína s 1 Vodou, zvyšok ide do banku.",
+      "desc": "Najvzácnejší zdroj na Arrakise — platí sa za zber korenia (Hagga Basin 1, Deep Desert 3), Research Station (2) a Desert Tactics (1). V tiebreakeri 3. poradie.",
+      "search": "Voda"
+    },
+    {
+      "id": "d-comp-solari",
+      "name": "Solari",
+      "nameCz": "Soláry",
+      "qty": "28× (8×5, 20×1)",
+      "cat": "Zdroje & Bank",
+      "img": "./assets/dune-imperium-uprising/components/solari.webp",
+      "setup": "Všetky idú do spoločného banku (neobmedzený zdroj).",
+      "desc": "Mena Impéria — platí sa najmä v Landsraade (High Council 5, Swordmaster 8/6, Imperial Privilege 3, Gather Support 2). V tiebreakeri 2. poradie.",
+      "search": "Solari"
+    },
+    {
+      "id": "d-comp-spice",
+      "name": "Korenie (Spice)",
+      "nameCz": "Koření",
+      "qty": "27× (7×5, 20×1)",
+      "cat": "Zdroje & Bank",
+      "img": "./assets/dune-imperium-uprising/components/spice.webp",
+      "setup": "Všetko ide do banku. Vo Fáze 4 (Makers) sa kumuluje na prázdnych púštnych políčkach.",
+      "desc": "Kľúčová surovina na Sardaukar (4), Heighliner (5), Shipping (3), Espionage (1) a zmenu na Solari. V tiebreakeri na konci hry rozhoduje ako 1. zdroj!",
+      "search": "Korenie"
+    },
+    {
+      "id": "d-comp-worms",
+      "name": "Piesočné červy (Sandworms)",
+      "nameCz": "Píseční červi",
+      "qty": "8× (4 plast + 4 drevo)",
+      "cat": "Doska & Špeciálne",
+      "img": "./assets/dune-imperium-uprising/components/sandworms.webp",
+      "setup": "Položte do banku vedľa dosky (použite plastové, drevené alebo oboje).",
+      "desc": "Bojová jednotka so silou 3, ktorá ZDVОJNÁSOBUJE odmeny v Konflikte (2×). Nikdy nechodí do posádky, po boji sa vracia do banku. Vyžaduje Maker Hooks a nesmie do lokácie chránenej Shield Wallom.",
+      "search": "Sandworm"
+    },
+    {
+      "id": "d-comp-shield",
+      "name": "Štítový val (Shield Wall)",
+      "nameCz": "Štítový val",
+      "qty": "1×",
+      "cat": "Doska & Špeciálne",
+      "img": "./assets/dune-imperium-uprising/components/shield_wall.webp",
+      "setup": "Položte na vyznačené miesto pod políčkom Spice Refinery (krok A1).",
+      "desc": "Chráni Arrakeen, Spice Refinery a Imperial Basin pred piesočnými červami. Po použití efektu detonácie (napr. v Sietch Tabr) sa natrvalo odstráni do krabice.",
+      "search": "Shield Wall"
+    },
+    {
+      "id": "d-comp-hooks",
+      "name": "Tvůrcovské háky (Maker Hooks)",
+      "nameCz": "Tvůrcovské háky",
+      "qty": "4×",
+      "cat": "Doska & Špeciálne",
+      "img": "./assets/dune-imperium-uprising/components/maker_hooks.webp",
+      "setup": "Položte do banku (krok F2).",
+      "desc": "Získavajú sa v Sietch Tabr (vyžaduje 2 Vplyvu u Fremenov) a kladú sa na posádku hráča. Odomykajú možnosť privolávať piesočné červy.",
+      "search": "Maker Hooks"
+    },
+    {
+      "id": "d-comp-alliance",
+      "name": "Žetóny Aliancií",
+      "nameCz": "Žetony aliancí",
+      "qty": "4×",
+      "cat": "Doska & Špeciálne",
+      "img": "./assets/dune-imperium-uprising/components/alliance_tokens.webp",
+      "setup": "Položte na políčka 4 Vplyvu všetkých 4 Frakcií (krok A2).",
+      "desc": "Získa ich prvý hráč, ktorý dosiahne 4 Vplyvu u danej Frakcie (+1★). Ak ťa súper predbehne vyššie na stupnici, žetón aj 1★ prechádzajú naňho.",
+      "search": "Aliancia"
+    },
+    {
+      "id": "d-comp-fp",
+      "name": "Žetón prvého hráča",
+      "nameCz": "Žeton prvního hráče",
+      "qty": "1×",
+      "cat": "Doska & Špeciálne",
+      "img": "./assets/dune-imperium-uprising/components/first_player.webp",
+      "setup": "Získa ho hráč, ktorého karta Objective obsahuje symbol prvého hráča (krok H).",
+      "desc": "Určuje, kto začína Fázu 2 (Ťahy hráčov) aj poradie hrania Combat Intríg. Na konci každého kola sa posúva v smere hodinových ručičiek.",
+      "search": "First Player"
+    },
+    {
+      "id": "d-comp-feyd",
+      "name": "Žetón Feyda",
+      "nameCz": "Žeton Feyda",
+      "qty": "1×",
+      "cat": "Doska & Špeciálne",
+      "img": "./assets/dune-imperium-uprising/components/feyd_token.webp",
+      "setup": "Používa sa len s lídrom Feyd-Rautha Harkonnen (začína na najľavejšom políčku jeho Training tracku).",
+      "desc": "Postupuje po Training tracku na lídrovi Feyd-Rautha; na konci tracku zostáva natrvalo.",
+      "search": "Feyd-Rautha"
+    },
+    {
+      "id": "d-comp-imperium",
+      "name": "Balíček Impéria (Imperium Deck)",
+      "nameCz": "Balíček Impéria",
+      "qty": "69× (4 pre CHOAM)",
+      "cat": "Karty",
+      "img": "./assets/dune-imperium-uprising/components/imperium_deck.webp",
+      "setup": "Zamiešajte (bez 4 CHOAM kariet, ak nehráte modul) a vyložte 5 kariet do Imperium Row.",
+      "desc": "Karty nakupované počas Reveal ťahu za Persuasion (Přízeň). Nová karta ide do odhadzovacieho balíčka a ponuka 5 kariet sa ihneď doplní.",
+      "search": "Imperium Row"
+    },
+    {
+      "id": "d-comp-reserve",
+      "name": "Karty Rezervy (Reserve)",
+      "nameCz": "Karty rezervy",
+      "qty": "18× (8 + 10)",
+      "cat": "Karty",
+      "img": "./assets/dune-imperium-uprising/components/reserve_cards.webp",
+      "setup": "Položte do 2 kôpok vedľa Imperium Row: Prepare the Way (8) a The Spice Must Flow (10).",
+      "desc": "Vždy dostupné karty na nákup za Persuasion. Ak sú trashed (zničené), nejdú do krabice, ale vracajú sa späť na svoju kôpku v Rezerve!",
+      "search": "Rezerva"
+    },
+    {
+      "id": "d-comp-leaders",
+      "name": "Obojstranní Lídri",
+      "nameCz": "Oboustranní vůdcové",
+      "qty": "9× (1 pre CHOAM)",
+      "cat": "Karty",
+      "img": "./assets/dune-imperium-uprising/components/leaders.webp",
+      "setup": "Každý hráč si vyberie 1 Lídra (pre 1. hru odporúčaný 1 symbol zložitosti; bez Shaddama IV mimo CHOAM).",
+      "desc": "Každý Líder má 2 unikátne schopnosti: ľavú (počas hry) a pravú (aktivovanú kartou Signet Ring).",
+      "search": "Lídri"
+    },
+    {
+      "id": "d-comp-intrigue",
+      "name": "Karty Intríg (Intrigue)",
+      "nameCz": "Karty intrik",
+      "qty": "44× (4 pre CHOAM)",
+      "cat": "Karty",
+      "img": "./assets/dune-imperium-uprising/components/intrigue_cards.webp",
+      "setup": "Zamiešajte (bez 4 CHOAM kariet mimo modulu) a položte lícom nadol vedľa dosky.",
+      "desc": "Držia sa tajne mimo balíčka. 3 typy: Plot (počas vlastného ťahu), Combat (počas Fázy 3), Endgame (na konci hry).",
+      "search": "Intrigy"
+    },
+    {
+      "id": "d-comp-conflict",
+      "name": "Karty Konfliktov",
+      "nameCz": "Karty střetu",
+      "qty": "16× (3×I, 9×II, 4×III)",
+      "cat": "Karty",
+      "img": "./assets/dune-imperium-uprising/components/conflict_cards.webp",
+      "setup": "Vytvorte 10-kartový balíček zospodu: 4× III, 5× II, 1× I (v 6P iba 9 kariet bez I).",
+      "desc": "Každé kolo sa otočí 1 karta — určuje odmeny boja a obsahuje Battle Icon (pár rovnakých ikon dáva víťazovi +1★).",
+      "search": "Battle Icon"
+    },
+    {
+      "id": "d-comp-obj",
+      "name": "Karty Cieľov (Objectives)",
+      "nameCz": "Karty cílů",
+      "qty": "5×",
+      "cat": "Karty",
+      "img": "./assets/dune-imperium-uprising/components/objective_cards.webp",
+      "setup": "Vyberte karty podľa počtu hráčov („1-3P“ alebo „4/6P“) a rozdajte každému po 1 lícom nahor.",
+      "desc": "Určujú prvého hráča a obsahujú počiatočnú Battle Icon, ktorú môžeš spárovať s vyhranou kartou Konfliktu za +1★.",
+      "search": "Objective"
+    },
+    {
+      "id": "d-comp-start",
+      "name": "Štartovací balíček hráča",
+      "nameCz": "Startovní balíček (10 karet)",
+      "qty": "10× / hráč",
+      "cat": "Komponenty hráča",
+      "img": "./assets/dune-imperium-uprising/components/starting_deck.webp",
+      "setup": "Každý hráč si zamieša rovnakých 10 štartovacích kariet (2× Convincing Argument, 2× Dagger, 1× Diplomacy, 2× Dune, 1× Reconnaissance, 1× Seek Allies, 1× Signet Ring).",
+      "desc": "Základ tvojho deck-buildingu. Počas hry ho vylepšuješ nákupom silnejších kariet a trashovaním slabých.",
+      "search": "Deck-building"
+    },
+    {
+      "id": "d-comp-cubes",
+      "name": "Kocky (Frakcie & Vojaci)",
+      "nameCz": "Kostičky (Frakce a jednotky)",
+      "qty": "16× / hráč",
+      "cat": "Komponenty hráča",
+      "img": "./assets/dune-imperium-uprising/components/troop_cubes.webp",
+      "setup": "4 kocky na spodok stupníc Frakcií, 3 kocky (vojaci) do posádky, 9 kociek do zásoby.",
+      "desc": "Každý vojak nasadený v Konflikte má silu 2. Po skončení boja sa vojaci vracajú do ZÁSOBY (nie do posádky!).",
+      "search": "vojaci"
+    },
+    {
+      "id": "d-comp-discs",
+      "name": "Disky (Skóre & Rada)",
+      "nameCz": "Disky (Skóre a Nejvyšší rada)",
+      "qty": "2× / hráč",
+      "cat": "Komponenty hráča",
+      "img": "./assets/dune-imperium-uprising/components/discs.webp",
+      "setup": "1 disk na stupnicu skóre (0★ v 1–3P, 1★ v 4P), 2. disk do zásoby pre kreslo v High Council.",
+      "desc": "Sleduje tvoje víťazné body (10+★ spúšťa koniec hry) a permanentný bonus +2 Persuasion z High Council.",
+      "search": "High Council"
+    },
+    {
+      "id": "d-comp-spies",
+      "name": "Špióni (Spies)",
+      "nameCz": "Špioni",
+      "qty": "3× / hráč",
+      "cat": "Komponenty hráča",
+      "img": "./assets/dune-imperium-uprising/components/spies.webp",
+      "setup": "Všetci 3 začínajú v zásobe hráča.",
+      "desc": "Kladú sa na pozorovateľne. Odvolaním umožňujú Infiltrate (vstup na obsadené políčko) alebo Gather Intelligence (1 karta). So Spy ikonou na karte sa neodvolávajú!",
+      "search": "Špión"
+    },
+    {
+      "id": "d-comp-control",
+      "name": "Žetóny kontroly",
+      "nameCz": "Žetony ovládnutí",
+      "qty": "3× / hráč",
+      "cat": "Komponenty hráča",
+      "img": "./assets/dune-imperium-uprising/components/control_markers.webp",
+      "setup": "Začínajú v zásobe hráča.",
+      "desc": "Po výhre Konfliktu v Arrakeen, Spice Refinery alebo Imperial Basin položíš žetón na vlajku — získavaš bonus vždy, keď tam ktokoľvek pošle Agenta, + 1 obrancu pri ďalšom Konflikte.",
+      "search": "Kontrola"
+    },
+    {
+      "id": "d-comp-agents",
+      "name": "Agenti (2 + Swordmaster)",
+      "nameCz": "Agenti (2 + Mistr meče)",
+      "qty": "3× / hráč",
+      "cat": "Komponenty hráča",
+      "img": "./assets/dune-imperium-uprising/components/agents.webp",
+      "setup": "2 Agenti na Lídra, 3. Agent (Swordmaster) vedľa hernej dosky.",
+      "desc": "Posielajú sa na políčka dosky zahraním karty so zhodnou Agent ikonou. 3. Agenta odomkneš na políčku Swordmaster (8 / 6 Solari).",
+      "search": "Swordmaster"
+    },
+    {
+      "id": "d-comp-combat",
+      "name": "Bojový žetón (Combat marker)",
+      "nameCz": "Žeton bojové síly",
+      "qty": "1× / hráč",
+      "cat": "Komponenty hráča",
+      "img": "./assets/dune-imperium-uprising/components/combat_marker.webp",
+      "setup": "Položte na políčko 0 na Combat tracku (stranou bez +20 nahor).",
+      "desc": "Zobrazuje tvoju celkovú silu v aktuálnom Konflikte (nad 20 ho otoč na stranu +20). Po boji sa resetuje na 0.",
+      "search": "bojová sila"
+    }
+  ],
+  "setupCompMap": {
+    "dune-board": [
+      "d-comp-board",
+      "d-comp-shield",
+      "d-comp-alliance"
+    ],
+    "dune-conflict": [
+      "d-comp-conflict"
+    ],
+    "dune-decks": [
+      "d-comp-imperium",
+      "d-comp-intrigue",
+      "d-comp-reserve"
+    ],
+    "dune-leaders": [
+      "d-comp-leaders",
+      "d-comp-start",
+      "d-comp-water"
+    ],
+    "dune-bank": [
+      "d-comp-solari",
+      "d-comp-spice",
+      "d-comp-worms",
+      "d-comp-hooks"
+    ],
+    "dune-player": [
+      "d-comp-agents",
+      "d-comp-discs",
+      "d-comp-cubes",
+      "d-comp-spies",
+      "d-comp-combat",
+      "d-comp-obj"
+    ]
+  },
+  "walkthrough": {
+    "title": "Sprievodca 1. kolom — Dune: Imperium – Uprising",
+    "subtitle": "Položte hru na stôl a prejdite prvé kolo krok za krokom. Aplikácia sa vetví presne podľa toho, čo hráči na stole spravia.",
+    "startNode": "d-start",
+    "totalPhases": 5,
+    "nodes": {
+      "d-start": {
+        "phase": 1,
+        "badge": "Príprava pred 1. kolom",
+        "title": "Rýchla kontrola pred prvým ťahom",
+        "action": "Skontrolujte, či má každý hráč: Lídra s 2 Agentmi (3. bokom), 10-kartový zamiešaný balíček, 1 Vodu, 3 vojakov v posádke, 3 Špiónov v zásobe a na doske leží Shield Wall + 10-kartový balíček Konfliktov (1× I, 5× II, 4× III).",
+        "tip": "Prvého hráča určuje karta Objective so symbolom First Player markera!",
+        "image": "dune_setup_board",
+        "question": "Koľko hráčov hrá túto partiu?",
+        "choices": [
+          {
+            "label": "3 hráči (štart na 0★)",
+            "sub": "Objectives „1-3P“, v Konflikte sa hrá o 1. a 2. odmenu",
+            "next": "d-p1-3p"
+          },
+          {
+            "label": "4 hráči (štart na 1★)",
+            "sub": "Objectives „4/6P“, každý začína na 1★, v Konflikte 1.–3. odmena",
+            "next": "d-p1-4p"
+          },
+          {
+            "label": "1–2 hráči (Sólo / 2P s Rivalmi)",
+            "sub": "House Hagal balíček, 2 Rivali (1P) alebo 1 Rival (2P)",
+            "next": "d-p1-rivals"
+          },
+          {
+            "label": "6 hráčov (Tímy 3v3)",
+            "sub": "Muad’Dib vs Shaddam IV, 9 Konfliktov, povinný CHOAM",
+            "next": "d-p1-6p"
+          }
+        ]
+      },
+      "d-p1-3p": {
+        "phase": 1,
+        "badge": "Fáza 1 · Začiatok kola (3 hráči)",
+        "title": "Otočte 1. Konflikt a potiahnite 5 kariet",
+        "action": "1. Otočte vrchnú kartu z Konfliktného balíčka (Conflict I) a položte ju vedľa neho.\n2. Každý hráč si potiahne 5 kariet zo svojho 10-kartového balíčka.",
+        "tip": "V 3 hráčoch je 3. odmena na karte Konfliktu neaktívna — použije sa len pri remíze o 2. miesto.",
+        "image": "dune_round_flow",
+        "question": "Máte otočený Konflikt I a 5 kariet na ruke?",
+        "choices": [
+          {
+            "label": "Áno → Začíname Fázu 2 (Ťahy hráčov)",
+            "sub": "Na ťahu je hráč s First Player markerom",
+            "next": "d-p2-hub",
+            "primary": true
+          }
+        ]
+      },
+      "d-p1-4p": {
+        "phase": 1,
+        "badge": "Fáza 1 · Začiatok kola (4 hráči)",
+        "title": "Overte štart na 1★, otočte Konflikt a potiahnite 5 kariet",
+        "action": "1. Skontrolujte, že disky skóre všetkých 4 hráčov stoja na políčku 1★.\n2. Otočte vrchnú kartu Konfliktu (Conflict I).\n3. Každý hráč si potiahne 5 kariet zo svojho balíčka.",
+        "tip": "V 4 hráčoch sú aktívne všetky 3 odmeny na karte Konfliktu (1., 2. aj 3. miesto).",
+        "image": "dune_round_flow",
+        "question": "Máte otočený Konflikt I a 5 kariet na ruke?",
+        "choices": [
+          {
+            "label": "Áno → Začíname Fázu 2 (Ťahy hráčov)",
+            "sub": "Na ťahu je hráč s First Player markerom",
+            "next": "d-p2-hub",
+            "primary": true
+          }
+        ]
+      },
+      "d-p2-hub": {
+        "phase": 2,
+        "badge": "Fáza 2 · Ťah hráča",
+        "title": "Rozhodnutie na ťahu: Ťah Agenta alebo Odhalenie?",
+        "action": "Hráči sa striedajú po jednom ťahu v smere hodinových ručičiek. Aktívny hráč má na výber: buď pošle 1 Agenta na dosku (ak má voľného Agenta a kartu s ikonou), alebo ukončí svoje Agent ťahy a zahrá Ťah Odhalenia (Reveal Turn).",
+        "tip": "Karty bez Agent ikony vľavo (napr. Convincing Argument) sa NEDAJÚ hrať na Agent ťah — odkladajú sa na Reveal Turn!",
+        "image": "dune_card_anatomy",
+        "question": "Čo chce práve aktívny hráč urobiť?",
+        "choices": [
+          {
+            "label": "Poslať Agenta na dosku (Agent Turn)",
+            "sub": "Zahrá 1 kartu s Agent ikonou + pošle 1 Agenta",
+            "next": "d-agent-where",
+            "primary": true
+          },
+          {
+            "label": "Už nemá Agentov → Ťah Odhalenia (Reveal Turn)",
+            "sub": "Odhalí zvyšné karty, nakúpi karty a nastaví silu",
+            "next": "d-reveal"
+          },
+          {
+            "label": "Ťah Rivala (len 1–2 hráči)",
+            "sub": "Otoč vrchnú House Hagal kartu pre automatického súpera",
+            "next": "d-rival-turn"
+          },
+          {
+            "label": "Ťah Veliteľa (len 6 hráčov)",
+            "sub": "Aktivácia Spojenca, Osobná doska, Reinforce / Trade",
+            "next": "d-6p-turn"
+          },
+          {
+            "label": "Všetci hráči už mali Reveal Turn → Fáza 3 (Boj)",
+            "sub": "Prejsť na vyhodnotenie Konfliktu",
+            "next": "d-p3-check"
+          }
+        ]
+      },
+      "d-agent-where": {
+        "phase": 2,
+        "badge": "Fáza 2 · Ťah Agenta",
+        "title": "Zahraj kartu, zaplať náklad a polož Agenta",
+        "action": "1. Polož 1 kartu z ruky lícom nahor pred seba (využíva sa IBA jej horný Agent box, spodný Reveal box sa ignoruje).\n2. Polož 1 Agenta na voľné políčko so zhodnou ikonou.\n3. Ak políčko vyžaduje náklad (voda/korenie/Solari) alebo 2 Vplyvu, musíš ho splniť IHNEĎ.",
+        "tip": "Ak chceš ísť na políčko obsadené súperom, potrebuješ tam pripojeného Špióna (Infiltrate).",
+        "image": "dune_agent_icons",
+        "question": "Na aký typ políčka si poslal Agenta?",
+        "choices": [
+          {
+            "label": "Combat políčko (má skrížené meče ⚔)",
+            "sub": "Môžeš nasadiť vojakov do Konfliktu!",
+            "next": "d-agent-combat"
+          },
+          {
+            "label": "Políčko Frakcie (vľavo na doske)",
+            "sub": "Emperor / Spacing Guild / Bene Gesserit / Fremen",
+            "next": "d-agent-faction"
+          },
+          {
+            "label": "Použil/umiestnil som Špióna (Spy)",
+            "sub": "Pozorovateľňa, Infiltrate alebo Gather Intelligence",
+            "next": "d-agent-spy"
+          },
+          {
+            "label": "Bežné políčko (Landsraad / City / Spice Trade)",
+            "sub": "Zdroje, karta, Swordmaster, High Council...",
+            "next": "d-agent-done"
+          }
+        ]
+      },
+      "d-agent-combat": {
+        "phase": 2,
+        "badge": "Fáza 2 · Nasadenie do Konfliktu",
+        "title": "Vyhodnoť efekty a nasaď jednotky do Konfliktu",
+        "action": "1. Vyhodnoť efekty políčka + Agent boxu karty (+1 Vplyv, ak ide o Frakciu) v ľubovoľnom poradí.\n2. Do svojho kvadrantu v Konflikte môžeš nasadiť VŠETKÝCH vojakov naverbovaných v tomto ťahu PLUS maximálne 2 ďalších zo svojej posádky.\n3. Ak máš ikonu Piesočného červa, ide priamo do Konfliktu (ak máš Maker Hooks a neblokuje ho Shield Wall).",
+        "tip": "Vojaci v posádke (garrison) nebojujú — do sily v Konflikte sa počítajú iba jednotky nasadené v strede!",
+        "image": "dune_shield_wall",
+        "question": "Jednotky nasadené. Ako ďalej?",
+        "choices": [
+          {
+            "label": "Ďalší hráč na ťahu (späť na Fázu 2)",
+            "sub": "Ťah prechádza v smere hodinových ručičiek",
+            "next": "d-p2-hub",
+            "primary": true
+          },
+          {
+            "label": "Všetci už mali Reveal Turn → Fáza 3 (Boj)",
+            "sub": "Prejsť na vyhodnotenie Konfliktu",
+            "next": "d-p3-check"
+          }
+        ]
+      },
+      "d-agent-faction": {
+        "phase": 2,
+        "badge": "Fáza 2 · Stupnica Frakcie",
+        "title": "Posuň kocku o +1 Vplyv u Frakcie",
+        "action": "1. Posuň svoju kocku o 1 políčko HORE na stupnici danej Frakcie.\n2. Vyhodnoť efekty políčka a Agent boxu karty v ľubovoľnom poradí.\n3. Ak si zároveň na Combat políčku (Heighliner, Desert Tactics, Fremkit), môžeš nasadiť vojakov do Konfliktu (novo naverbovaní + max. 2 z posádky).",
+        "tip": "Pri dosiahnutí 2 Vplyvu získaš +1★ a odomkneš špeciálne políčko. Pri 4 Vplyvu berieš bonus a prvý hráč získa Alianciu (+1★)!",
+        "image": "dune_factions_intrigue",
+        "question": "Ťah Agenta hotový. Ako ďalej?",
+        "choices": [
+          {
+            "label": "Ďalší hráč na ťahu (späť na Fázu 2)",
+            "sub": "Ťah prechádza na ďalšieho hráča po ľavici",
+            "next": "d-p2-hub",
+            "primary": true
+          },
+          {
+            "label": "Všetci už mali Reveal Turn → Fáza 3 (Boj)",
+            "sub": "Prejsť na vyhodnotenie Konfliktu",
+            "next": "d-p3-check"
+          }
+        ]
+      },
+      "d-agent-spy": {
+        "phase": 2,
+        "badge": "Fáza 2 · Špióni (Spies)",
+        "title": "Vyhodnotenie Špióna pri ťahu Agenta",
+        "action": "• Nový Špión: polož ho na voľnú pozorovateľňu (ak nemáš v zásobe, môžeš 1 najprv odvolať bez efektu).\n• Infiltrate: odvolal si Špióna, aby si vošiel na obsadené políčko.\n• Gather Intelligence: rozhodni sa HNEĎ po položení Agenta (pred efektmi!), odvolaj pripojeného Špióna a potiahni 1 kartu.\n• Spy ikona na karte: Špión zostáva na doske (neodvolávaš ho!).",
+        "tip": "Jedného a toho istého Špióna NEMÔŽEŠ odvolať naraz na Infiltrate aj Gather Intelligence!",
+        "image": "dune_spies_post",
+        "question": "Efekty ťahu vyhodnotené. Ako ďalej?",
+        "choices": [
+          {
+            "label": "Ďalší hráč na ťahu (späť na Fázu 2)",
+            "sub": "Pokračuje ďalší hráč v smere hodinových ručičiek",
+            "next": "d-p2-hub",
+            "primary": true
+          },
+          {
+            "label": "Všetci už mali Reveal Turn → Fáza 3 (Boj)",
+            "sub": "Prejsť na vyhodnotenie Konfliktu",
+            "next": "d-p3-check"
+          }
+        ]
+      },
+      "d-agent-done": {
+        "phase": 2,
+        "badge": "Fáza 2 · Dokončenie ťahu Agenta",
+        "title": "Vyhodnoť políčko a Agent box karty",
+        "action": "Vyhodnoť všetky efekty políčka, Agent boxu zahranej karty (a prípadne Plot Intrigu, ak ju chceš zahrať) v ľubovoľnom poradí. Karta zostáva pred tebou lícom nahor („In Play“) až do konca tvojho Reveal ťahu.",
+        "tip": "Šípka (→) na karte alebo políčku je voliteľný náklad — môžeš ju zaplatiť maximálne 1× za ťah.",
+        "image": "dune_card_anatomy",
+        "question": "Ťah Agenta hotový. Ako ďalej?",
+        "choices": [
+          {
+            "label": "Ďalší hráč na ťahu (späť na Fázu 2)",
+            "sub": "Ťah prechádza v smere hodinových ručičiek",
+            "next": "d-p2-hub",
+            "primary": true
+          },
+          {
+            "label": "Všetci už mali Reveal Turn → Fáza 3 (Boj)",
+            "sub": "Prejsť na vyhodnotenie Konfliktu",
+            "next": "d-p3-check"
+          }
+        ]
+      },
+      "d-reveal": {
+        "phase": 2,
+        "badge": "Fáza 2 · Ťah Odhalenia (Reveal Turn)",
+        "title": "Odhaľ karty, nakúp za Persuasion a nastav silu",
+        "action": "1. Odhaľ všetky zvyšné karty v ruke (oddelene od kariet z Agent ťahov).\n2. Vyhodnoť ich spodné Reveal boxy v ľubovoľnom poradí.\n3. Za Persuasion kúp karty z Imperium Row alebo Rezervy → idú do tvojho odhadzovacieho balíčka (Row ihneď doplň!). Nevyužité Persuasion prepadá.\n4. Spočítaj silu na Combat tracku: vojak = 2, červ = 3, odhalený meč = 1 (0 jednotiek = 0 sily!).\n5. Clean Up: odhoď všetky svoje karty spred seba (Agent aj Reveal).",
+        "tip": "Po Reveal ťahu sú tvoje ďalšie ťahy v tejto fáze preskočené, kým Reveal neurobia aj ostatní hráči.",
+        "image": "dune_card_anatomy",
+        "question": "Urobili už Reveal Turn VŠETCI hráči?",
+        "choices": [
+          {
+            "label": "Ešte nie — hrá ďalší hráč",
+            "sub": "Späť do Fázy 2 pre zostávajúcich hráčov",
+            "next": "d-p2-hub"
+          },
+          {
+            "label": "Áno, všetci hotovo → Fáza 3: Boj (Combat)",
+            "sub": "Vyhodnotíme aktuálny Konflikt",
+            "next": "d-p3-check",
+            "primary": true
+          }
+        ]
+      },
+      "d-p3-check": {
+        "phase": 3,
+        "badge": "Fáza 3 · Boj (Combat)",
+        "title": "Zapojili sa hráči do 1. Konfliktu?",
+        "action": "Pozrite sa do stredu dosky (Conflict area). Do Fázy 3 sa zapájajú iba hráči, ktorí majú v Konflikte aspoň 1 jednotku (vojaka alebo piesočného červa).",
+        "tip": "Hráč s 0 jednotkami v Konflikte má silu 0 — nemôže hrať Combat Intrigy ani získať žiadnu odmenu.",
+        "image": "dune_combat_battle_icons",
+        "question": "Má aspoň jeden hráč v Konflikte nejakú jednotku?",
+        "choices": [
+          {
+            "label": "Áno → Hráme Combat Intrigy a vyhodnotíme boj",
+            "sub": "Porovnáme sily a rozdáme odmeny",
+            "next": "d-p3-resolve",
+            "primary": true
+          },
+          {
+            "label": "Nikto nebojuje → Preskočiť na Fázu 4 (Makers)",
+            "sub": "Karta Konfliktu zostane bez víťaza",
+            "next": "d-p4-makers"
+          }
+        ]
+      },
+      "d-p3-resolve": {
+        "phase": 3,
+        "badge": "Fáza 3 · Vyhodnotenie boja",
+        "title": "Combat Intrigy, odmeny a upratovanie bojiska",
+        "action": "1. Od prvého hráča v smere hodinových ručičiek môžu bojujúci hráči hrať Combat Intrigy alebo pasovať (končí, keď pasujú všetci po sebe).\n2. Rozdajte odmeny podľa Combat tracku (ak má niekto červa → 2× odmeny okrem Kontroly a Battle Icon!).\n3. Víťaz berie kartu Konfliktu a skontroluje zhodu Battle Icon (pár otočí lícom nadol za +1★!).\n4. Všetci vojaci z Konfliktu idú späť do ZÁSOBY (nie do posádky!), červy do banku a Combat markery na 0.",
+        "tip": "Nastala remíza o 1. miesto? Nikto neberie kartu Konfliktu a všetci remizujúci dostanú 2. odmenu!",
+        "image": "dune_combat_battle_icons",
+        "question": "Boj vyhodnotený a bojisko upratané?",
+        "choices": [
+          {
+            "label": "Áno → Fáza 4: Tvorcovia (Makers)",
+            "sub": "Doplníme bonusové korenie na dosku",
+            "next": "d-p4-makers",
+            "primary": true
+          }
+        ]
+      },
+      "d-p4-makers": {
+        "phase": 4,
+        "badge": "Fáza 4 · Tvorcovia (Makers)",
+        "title": "Pridajte +1 bonusové korenie na prázdne Maker políčka",
+        "action": "Skontrolujte 3 políčka s ikonou Tvorcu (Maker): Deep Desert, Hagga Basin a Imperial Basin. Na každé z nich, kde momentálne NESTOJÍ žiadny Agent, položte +1 bonusové korenie z banku.",
+        "tip": "Bonusové korenie sa v ďalších kolách sčítava, kým si ho niekto neposlaním Agenta nevyzdvihne!",
+        "image": "dune_round_flow",
+        "question": "Bonusové korenie doplnené?",
+        "choices": [
+          {
+            "label": "Áno → Fáza 5: Návrat (Recall)",
+            "sub": "Záverečný krok 1. kola",
+            "next": "d-p5-recall",
+            "primary": true
+          }
+        ]
+      },
+      "d-p5-recall": {
+        "phase": 5,
+        "badge": "Fáza 5 · Návrat (Recall) — Koniec 1. kola!",
+        "title": "1. kolo máte úspešne za sebou!",
+        "action": "1. Kontrola konca hry: má niekto 10+★ alebo došiel balíček Konfliktov? (V 1. kole ešte nie.)\n2. Všetci hráči si vrátia svojich Agentov z dosky späť na svojich Lídrov.\n3. Posuňte First Player marker o jedného hráča v smere hodinových ručičiek.\n4. Začnite 2. kolo otočením novej karty Konfliktu a potiahnutím 5 kariet!",
+        "tip": "Od 2. kola už majte otvorený Rýchly ťahák počas hry a globálne vyhľadávanie (/) pre bleskové overenie ikon alebo remíz.",
+        "image": "dune_icon_guide",
+        "isEnd": true,
+        "choices": [
+          {
+            "label": "Otvoriť Rýchly ťahák pre 2. kolo",
+            "sub": "Prehľad fáz, sily, remíz a hraničných situácií",
+            "actionTab": "play",
+            "primary": true
+          },
+          {
+            "label": "Reštartovať sprievodcu 1. kolom",
+            "sub": "Prejsť znova od začiatku",
+            "restart": true
+          }
+        ]
+      },
+      "d-p1-rivals": {
+        "phase": 1,
+        "badge": "Fáza 1 · Sólo & 2 hráči (Rivals)",
+        "title": "Príprava Rivalov a začiatok 1. kola",
+        "action": "• Sólo (1P): Vyber 2 Rivalov (na 1. hru Swordmaster ≥8), vyber obtiažnosť (Mercenary / Sardaukar / Mentat / Kwisatz Haderach) a z House Hagal balíčka VYBER kartu „Reshuffle (2P)“. Objectives rozdaj náhodne.\n• 2 hráči (2P): Vyber 1 spoločného Rivala (odporúčaný variant Streamlined: Lady Amber alebo Beast Rabban). Daj mu Ornithopter Objective — v 2P Rival NIKDY nemá First Player marker a vždy hrá medzi oboma hráčmi.\n• Otočte Conflict I a každý ľudský hráč si potiahne 5 kariet.",
+        "tip": "Rivali nikdy nehrávajú Reveal Turn — hrajú len Agent ťahy cez House Hagal karty, kým majú voľných Agentov.",
+        "image": "dune_rivals_card",
+        "question": "Pripravené na 1. kolo s Rivalmi?",
+        "choices": [
+          {
+            "label": "Začíname Fázu 2 (Ťahy hráčov & Rivalov)",
+            "sub": "Keď je na rade Rival, klikni na „Ťah Rivala“",
+            "next": "d-p2-hub",
+            "primary": true
+          }
+        ]
+      },
+      "d-p1-6p": {
+        "phase": 1,
+        "badge": "Fáza 1 · Hra 6 hráčov (Tímy 3v3)",
+        "title": "Otočte dosku, 9-kartový Konflikt a povinný CHOAM",
+        "action": "1. Použite druhú stranu dosky (Great Houses & Fringe Worlds). Velitelia (Muad’Dib a Shaddam IV) sedia oproti sebe so svojimi osobnými doskami, Spojenci sa striedajú po tímoch.\n2. Konfliktný balíček má len 9 kariet (ŽIADNE Conflict I — iba 5× II a 4× III). CHOAM modul je povinný.\n3. Velitelia začínajú na 4★ („C“), Spojenci na 1★ („A“). Objectives ťahajú len Spojenci (každý tím musí mať 1 Desert Mouse + 1 Crysknife).\n4. Otočte prvý Conflict II a všetci 6 hráči potiahnu 5 kariet.",
+        "tip": "Velitelia nemajú vlastných vojakov ani kocky na hlavnej doske — v každom ťahu aktivujú jedného svojho Spojenca (podľa šípky na Agent žetóne)!",
+        "image": "dune_6p_components",
+        "question": "Tímy rozostavené a 5 kariet na ruke?",
+        "choices": [
+          {
+            "label": "Začíname Fázu 2 (Ťahy hráčov & Veliteľov)",
+            "sub": "Na ťahu Veliteľa klikni na „Ťah Veliteľa (6P)“",
+            "next": "d-p2-hub",
+            "primary": true
+          }
+        ]
+      },
+      "d-rival-turn": {
+        "phase": 2,
+        "badge": "Fáza 2 · Ťah Rivala (House Hagal)",
+        "title": "Otoč kartu House Hagal a vykonaj ťah Rivala",
+        "action": "1. Otáčaj karty House Hagal, kým nepadne NEOBSADENÉ políčko (ak padne Place Spy, umiestni Špióna a otoč ďalšiu kartu; ak padne Reshuffle, zamiešaj balíček).\n2. Ignoruj bežné náklady a efekty políčka — Rival dostane IBA to, čo je na House Hagal karte.\n3. Na Combat políčku nasadí naverbovaných vojakov + max. 2 z posádky. Na Maker políčku vždy berie bonusové korenie (s Maker Hooks privolá červy, ak môže).\n4. Keď položí 3. Špióna → ihneď odvolá ostatných 2 Špiónov a spustí Scheme!\n5. Ak má zdroje = hodnota Swordmastera → kúpi ho (poradie: Solari → Korenie → Intrigy → Voda). Potom kupuje body: 7 Solari / 7 Korenia / 3 Intrigy / 3 Vody = 1★.",
+        "tip": "V Fáze 3 (Boj) otoč za každého bojujúceho Rivala 1 House Hagal kartu a pripočítaj mu meče z jej spodnej časti!",
+        "image": "dune_rivals_vp_schemes",
+        "question": "Ťah Rivala vyhodnotený. Ako ďalej?",
+        "choices": [
+          {
+            "label": "Ďalší hráč / Rival na ťahu",
+            "sub": "Späť na Fázu 2",
+            "next": "d-p2-hub",
+            "primary": true
+          },
+          {
+            "label": "Všetci hotovo → Fáza 3 (Boj)",
+            "sub": "Nezabudni otočiť Combat bonus kartu pre Rivala!",
+            "next": "d-p3-check"
+          }
+        ]
+      },
+      "d-6p-turn": {
+        "phase": 2,
+        "badge": "Fáza 2 · Ťah Veliteľa (6 hráčov)",
+        "title": "Aktivuj Spojenca a vyhodnoť ťah Veliteľa",
+        "action": "• Na Agent ťahu určuje aktivovaného Spojenca šípka na Agent žetóne (vľavo alebo vpravo; pri Swordmasterovi a Reveal ťahu si Veliteľ vyberá).\n• Aktivovaný Spojenec preberá za Veliteľa: Vplyv na hlavnej doske, verbovanie/nasadzovanie vojakov a meče.\n• Na Osobnej doske Veliteľa (Fremen / Emperor) dávajú políčka 1 a 3 Vplyvu odmenu CELÉMU TÍMU! Na 2 a 4 Vplyvu berie ★ a Alianciu Veliteľ.\n• Swordmaster v 6P: Agent je jednorazový, ale hráč získa trvalý Swordmaster Bonus žetón (+2 meče každý Reveal ťah!).",
+        "tip": "Súkromná komunikácia v tíme (šepkanie, správy, ukazovanie kariet) sa neodporúča — všetko riešte nahlas pri stole!",
+        "image": "dune_6p_allies_boards",
+        "question": "Ťah Veliteľa hotový. Ako ďalej?",
+        "choices": [
+          {
+            "label": "Ďalší hráč na ťahu",
+            "sub": "Späť na Fázu 2",
+            "next": "d-p2-hub",
+            "primary": true
+          },
+          {
+            "label": "Všetci hotovo → Fáza 3 (Boj)",
+            "sub": "Spojenci v remíze si môžu prepustiť lepšiu odmenu!",
+            "next": "d-p3-check"
+          }
+        ]
+      }
+    }
+  },
+  "boardMap": {
+    "imageEn": "./assets/dune-imperium-uprising/en/dune_board_full.webp",
+    "imageCz": "./assets/dune-imperium-uprising/cz/dune_board_full_cz.webp",
+    "spaces": [
+      {
+        "id": "sardaukar",
+        "x": 19,
+        "y": 12,
+        "name": "Sardaukar",
+        "nameCz": "Sardaukar",
+        "icon": "Emperor",
+        "group": "Frakcia",
+        "cost": "4 Korenie (3 v 6P)",
+        "req": "",
+        "combat": false,
+        "maker": false,
+        "control": false,
+        "effect": "+1 Vplyv (Emperor), potiahni 1 kartu Intríg a naverbuj 4 vojakov."
+      },
+      {
+        "id": "dutiful-service",
+        "x": 19,
+        "y": 22,
+        "name": "Dutiful Service",
+        "nameCz": "Svědomitá služba",
+        "icon": "Emperor",
+        "group": "Frakcia",
+        "cost": "Zadarmo",
+        "req": "",
+        "combat": false,
+        "maker": false,
+        "control": false,
+        "effect": "+1 Vplyv (Emperor). S CHOAM modulom vezmi 1 vyložený kontrakt; bez CHOAM (alebo ak došli) získaš 2 Solari."
+      },
+      {
+        "id": "heighliner",
+        "x": 19,
+        "y": 36,
+        "name": "Heighliner",
+        "nameCz": "Maxitrajler",
+        "icon": "Spacing Guild",
+        "group": "Frakcia",
+        "cost": "5 Korenie",
+        "req": "",
+        "combat": true,
+        "maker": false,
+        "control": false,
+        "effect": "+1 Vplyv (Spacing Guild) a naverbuj 5 vojakov. Bojové pole: môžeš ich nasadiť do Konfliktu + max. 2 z posádky!"
+      },
+      {
+        "id": "deliver-supplies",
+        "x": 19,
+        "y": 46,
+        "name": "Deliver Supplies",
+        "nameCz": "Dodání zásob",
+        "icon": "Spacing Guild",
+        "group": "Frakcia",
+        "cost": "Zadarmo",
+        "req": "",
+        "combat": false,
+        "maker": false,
+        "control": false,
+        "effect": "+1 Vplyv (Spacing Guild) a získaš 1 Vodu."
+      },
+      {
+        "id": "espionage",
+        "x": 19,
+        "y": 61,
+        "name": "Espionage",
+        "nameCz": "Špionáž",
+        "icon": "Bene Gesserit",
+        "group": "Frakcia",
+        "cost": "1 Korenie",
+        "req": "",
+        "combat": false,
+        "maker": false,
+        "control": false,
+        "effect": "+1 Vplyv (Bene Gesserit), potiahni 1 kartu a umiestni 1 Špióna na voľnú pozorovateľňu."
+      },
+      {
+        "id": "secrets",
+        "x": 19,
+        "y": 71,
+        "name": "Secrets",
+        "nameCz": "Tajemství",
+        "icon": "Bene Gesserit",
+        "group": "Frakcia",
+        "cost": "Zadarmo",
+        "req": "",
+        "combat": false,
+        "maker": false,
+        "control": false,
+        "effect": "+1 Vplyv (Bene Gesserit), potiahni 1 kartu Intríg a ukradni 1 náhodnú Intrigu každému súperovi, ktorý má 4+ Intrigy."
+      },
+      {
+        "id": "desert-tactics",
+        "x": 19,
+        "y": 85,
+        "name": "Desert Tactics",
+        "nameCz": "Pouštní taktika",
+        "icon": "Fremen",
+        "group": "Frakcia",
+        "cost": "1 Voda",
+        "req": "",
+        "combat": true,
+        "maker": false,
+        "control": false,
+        "effect": "+1 Vplyv (Fremen), naverbuj 1 vojaka a môžeš zničiť (trash) 1 kartu. Bojové pole!"
+      },
+      {
+        "id": "fremkit",
+        "x": 19,
+        "y": 95,
+        "name": "Fremkit",
+        "nameCz": "Fremeta",
+        "icon": "Fremen",
+        "group": "Frakcia",
+        "cost": "Zadarmo",
+        "req": "",
+        "combat": true,
+        "maker": false,
+        "control": false,
+        "effect": "+1 Vplyv (Fremen) a potiahni 1 kartu. Bojové pole (môžeš nasadiť max. 2 vojakov z posádky)!"
+      },
+      {
+        "id": "high-council",
+        "x": 36,
+        "y": 8,
+        "name": "High Council",
+        "nameCz": "Nejvyšší rada",
+        "icon": "Landsraad",
+        "group": "Landsraad",
+        "cost": "5 Solari",
+        "req": "",
+        "combat": false,
+        "maker": false,
+        "control": false,
+        "effect": "1. raz: polož disk na voľné kreslo v Rade → do konca hry +2 Persuasion každý Reveal ťah! Každý ďalší raz: +2 Korenie, 1 Intriga a 3 vojaci."
+      },
+      {
+        "id": "imperial-privilege",
+        "x": 36,
+        "y": 18,
+        "name": "Imperial Privilege",
+        "nameCz": "Imperiální výsady",
+        "icon": "Landsraad",
+        "group": "Landsraad",
+        "cost": "3 Solari",
+        "req": "2 Vplyvu (Emperor)",
+        "combat": false,
+        "maker": false,
+        "control": false,
+        "effect": "Môžeš odhodiť Intrigu a potiahnuť novú Intrigu. Povolej späť (Recall) 1 svojho INÉHO Agenta z dosky a potiahni 1 kartu."
+      },
+      {
+        "id": "swordmaster",
+        "x": 55,
+        "y": 18,
+        "name": "Swordmaster",
+        "nameCz": "Mistr meče",
+        "icon": "Landsraad",
+        "group": "Landsraad",
+        "cost": "8 Solari (prvý) / 6 Solari (ostatní)",
+        "req": "Max. 1× za hru",
+        "combat": false,
+        "maker": false,
+        "control": false,
+        "effect": "Získaš svojho 3. Agenta (Swordmastera) natrvalo (už v tomto kole). V 6-hráčovej hre je Agent jednorazový + trvalý bonus +2 meče na Reveal!"
+      },
+      {
+        "id": "assembly-hall",
+        "x": 70,
+        "y": 8,
+        "name": "Assembly Hall",
+        "nameCz": "Sněmovní síň",
+        "icon": "Landsraad",
+        "group": "Landsraad",
+        "cost": "Zadarmo",
+        "req": "",
+        "combat": false,
+        "maker": false,
+        "control": false,
+        "effect": "Potiahni 1 kartu Intríg. Počas svojho Reveal ťahu v tomto kole získaš +1 Persuasion."
+      },
+      {
+        "id": "gather-support",
+        "x": 70,
+        "y": 18,
+        "name": "Gather Support",
+        "nameCz": "Povolání záloh",
+        "icon": "Landsraad",
+        "group": "Landsraad",
+        "cost": "0 alebo 2 Solari",
+        "req": "",
+        "combat": false,
+        "maker": false,
+        "control": false,
+        "effect": "Naverbuj 2 vojakov. Ak zaplatíš 2 Solari, získaš navyše 1 Vodu."
+      },
+      {
+        "id": "shipping",
+        "x": 88,
+        "y": 8,
+        "name": "Shipping",
+        "nameCz": "Přeprava",
+        "icon": "Spice Trade",
+        "group": "CHOAM",
+        "cost": "3 Korenie",
+        "req": "2 Vplyvu (Spacing Guild)",
+        "combat": false,
+        "maker": false,
+        "control": false,
+        "effect": "Získaš 5 Solari a +1 Vplyv u ľubovoľnej Frakcie."
+      },
+      {
+        "id": "accept-contract",
+        "x": 88,
+        "y": 18,
+        "name": "Accept Contract",
+        "nameCz": "Přijetí smlouvy",
+        "icon": "Spice Trade",
+        "group": "CHOAM",
+        "cost": "Zadarmo",
+        "req": "",
+        "combat": false,
+        "maker": false,
+        "control": false,
+        "effect": "Potiahni 1 kartu. S CHOAM modulom vezmi 1 vyložený kontrakt; bez CHOAM (alebo ak došli) získaš 2 Solari."
+      },
+      {
+        "id": "research-station",
+        "x": 45,
+        "y": 38,
+        "name": "Research Station",
+        "nameCz": "Výzkumná stanice",
+        "icon": "City",
+        "group": "Arrakis",
+        "cost": "2 Voda",
+        "req": "",
+        "combat": true,
+        "maker": false,
+        "control": false,
+        "effect": "Naverbuj 2 vojakov a potiahni 2 karty. Bojové pole (má pripojené 2 pozorovateľne Špiónov)!"
+      },
+      {
+        "id": "spice-refinery",
+        "x": 66,
+        "y": 36,
+        "name": "Spice Refinery",
+        "nameCz": "Továrna na koření",
+        "icon": "City",
+        "group": "Arrakis",
+        "cost": "0 alebo 1 Korenie",
+        "req": "",
+        "combat": true,
+        "maker": false,
+        "control": true,
+        "effect": "Získaš 2 Solari (alebo 4 Solari, ak zaplatíš 1 Korenie). Majiteľ kontroly dostane 1 Solari. Chránené Shield Wallom."
+      },
+      {
+        "id": "arrakeen",
+        "x": 81,
+        "y": 34,
+        "name": "Arrakeen",
+        "nameCz": "Arrakén",
+        "icon": "City",
+        "group": "Arrakis",
+        "cost": "Zadarmo",
+        "req": "",
+        "combat": true,
+        "maker": false,
+        "control": true,
+        "effect": "Naverbuj 1 vojaka a potiahni 1 kartu. Majiteľ kontroly dostane 1 Solari. Chránené Shield Wallom."
+      },
+      {
+        "id": "sietch-tabr",
+        "x": 35,
+        "y": 51,
+        "name": "Sietch Tabr",
+        "nameCz": "Síč Tabr",
+        "icon": "City",
+        "group": "Arrakis",
+        "cost": "Zadarmo",
+        "req": "2 Vplyvu (Fremen)",
+        "combat": true,
+        "maker": false,
+        "control": false,
+        "effect": "Vyber buď: [Maker Hooks + 1 vojak + 1 Voda] ALEBO [1 Voda + môžeš zničiť Shield Wall]. Bojové pole!"
+      },
+      {
+        "id": "imperial-basin",
+        "x": 78,
+        "y": 50,
+        "name": "Imperial Basin",
+        "nameCz": "Imperiální pánev",
+        "icon": "Spice Trade",
+        "group": "Arrakis",
+        "cost": "Zadarmo",
+        "req": "",
+        "combat": true,
+        "maker": true,
+        "control": true,
+        "effect": "Získaš 1 Korenie + všetko bonusové korenie z Maker ikony. Majiteľ kontroly dostane 1 Korenie. Chránené Shield Wallom."
+      },
+      {
+        "id": "hagga-basin",
+        "x": 55,
+        "y": 55,
+        "name": "Hagga Basin",
+        "nameCz": "Pánev Hagga",
+        "icon": "Spice Trade",
+        "group": "Arrakis",
+        "cost": "1 Voda",
+        "req": "",
+        "combat": true,
+        "maker": true,
+        "control": false,
+        "effect": "Získaš všetko bonusové korenie + vyber buď: [+2 Korenie] ALEBO [s Maker Hooks: privolaj 1 Piesočného červa do Konfliktu]. Bojové pole!"
+      },
+      {
+        "id": "deep-desert",
+        "x": 38,
+        "y": 62,
+        "name": "Deep Desert",
+        "nameCz": "Hluboko v poušti",
+        "icon": "Spice Trade",
+        "group": "Arrakis",
+        "cost": "3 Voda",
+        "req": "",
+        "combat": true,
+        "maker": true,
+        "control": false,
+        "effect": "Získaš všetko bonusové korenie + vyber buď: [+4 Korenie] ALEBO [s Maker Hooks: privolaj 2 Piesočné červy do Konfliktu]. Bojové pole!"
+      }
+    ]
+  }
+}

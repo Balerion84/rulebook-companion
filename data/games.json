@@ -1,0 +1,12 @@
+[
+  {
+    "id": "dune-imperium-uprising",
+    "title": "Dune: Imperium – Uprising",
+    "file": "./data/dune-imperium-uprising.json"
+  },
+  {
+    "id": "king-of-tokyo",
+    "title": "King of Tokyo",
+    "file": "./data/king-of-tokyo.json"
+  }
+]

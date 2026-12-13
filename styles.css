@@ -1,0 +1,139 @@
+:root {
+  --background: #f8fafc;
+  --content: #ffffff;
+  --card: #ffffff;
+  --sidebar: #f1f5f9;
+  --border: #cbd5e1;
+  --card-border: #e2e8f0;
+  --foreground: #0f172a;
+  --muted-foreground: #475569;
+  --placeholder: #94a3b8;
+  --primary: #d97706;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #1e293b;
+  --accent: #f59e0b;
+  --link: #0284c7;
+  --success: #16a34a;
+  --warning: #d97706;
+  --error: #dc2626;
+}
+
+[data-theme="dark"] {
+  --background: #0b1120;
+  --content: #0f172a;
+  --card: #111827;
+  --sidebar: #0f172a;
+  --border: #273449;
+  --card-border: #1f2937;
+  --foreground: #f1f5f9;
+  --muted-foreground: #94a3b8;
+  --placeholder: #64748b;
+  --primary: #f59e0b;
+  --primary-foreground: #0b1120;
+  --secondary: #1e293b;
+  --secondary-foreground: #e2e8f0;
+  --accent: #fbbf24;
+  --link: #38bdf8;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --error: #ef4444;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@keyframes diePop {
+  0% { transform: scale(0.88) rotate(-8deg); opacity: 0.6; }
+  60% { transform: scale(1.06) rotate(3deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.die-animate { animation: diePop 240ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-slide { animation: fadeSlide 180ms ease-out; }
+
+mark.search-hl {
+  background-color: color-mix(in srgb, var(--warning) 30%, transparent);
+  color: var(--foreground);
+  padding: 0 2px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+.tab-btn[aria-selected="true"],
+.game-switch-btn[data-active="true"] {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+
+.die-card {
+  transition: transform 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+.die-card:hover { transform: translateY(-2px); }
+.die-card[data-kept="true"] {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 28%, transparent);
+}
+
+.zone-btn[data-active="true"] {
+  border-color: var(--primary);
+  background-color: color-mix(in srgb, var(--primary) 12%, var(--card));
+}
+
+.pill-btn[data-active="true"] {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+
+/* Interactive Board Map Hotspot Pins */
+.board-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  border: 2px solid #ffffff;
+  background: rgba(15, 23, 42, 0.85);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  transition: transform 140ms ease, background-color 140ms ease, opacity 140ms ease;
+  z-index: 10;
+}
+.board-pin:hover {
+  transform: translate(-50%, -50%) scale(1.22);
+  z-index: 20;
+}
+.board-pin[data-combat="true"] {
+  background: rgba(220, 38, 38, 0.9);
+}
+.board-pin[data-active="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  transform: translate(-50%, -50%) scale(1.3);
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.45), 0 4px 12px rgba(0, 0, 0, 0.6);
+  z-index: 25;
+}
+.board-pin[data-dim="true"] {
+  opacity: 0.22;
+}
+@media (max-width: 640px) {
+  .board-pin {
+    width: 24px;
+    height: 24px;
+    font-size: 10px;
+  }
+}
