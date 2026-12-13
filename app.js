@@ -362,6 +362,7 @@ function selectGame(gameId) {
   const found = gamesLibrary.find(g => g.id === gameId);
   if (!found) return;
   currentGame = found;
+  document.documentElement.setAttribute("data-skin", currentGame.skin || "dune");
   setupMode = (currentGame.setupModes && currentGame.setupModes[0]) ? currentGame.setupModes[0].id : "default";
   activeZone = Object.keys(currentGame.zones || {})[0] || "";
   activeScenarioId = (currentGame.scenarios && currentGame.scenarios[0]) ? currentGame.scenarios[0].id : "";
@@ -689,8 +690,73 @@ function dieFaceMarkup(face) {
   }
 }
 
+const ccFireSim = { fp: 6, attCmd: 1, elev: 0, hind: 0, attRoll: 7, morale: 7, defCmd: 0, cover: 2, defRoll: 7, moving: false };
+
 function renderSimulator(animate = false) {
   const box = document.getElementById("simulatorContainer");
+  if (currentGame.simulatorType === "cc-fire") {
+    const effFp = ccFireSim.fp + ccFireSim.attCmd + ccFireSim.elev - ccFireSim.hind;
+    const attackTotal = effFp + ccFireSim.attRoll;
+    const defenseTotal = ccFireSim.morale + ccFireSim.defCmd + ccFireSim.cover + ccFireSim.defRoll;
+    let verdict = "Bez efektu (Attack < Defense)";
+    let verdictCls = "text-[var(--muted-foreground)]";
+    if (effFp <= 0) {
+      verdict = "Streľba zakázaná (Hindrance znížil FP na ≤0!)";
+      verdictCls = "text-[var(--warning)]";
+    } else if (attackTotal > defenseTotal) {
+      verdict = "BREAK! Cieľ sa zlomí (ak už bol Broken → ELIMINOVANÝ!)";
+      verdictCls = "text-[var(--error)]";
+    } else if (attackTotal === defenseTotal) {
+      verdict = ccFireSim.moving ? "REMÍZA pri pohybe (Op Fire) → BREAK!" : "REMÍZA → SUPPRESSED!";
+      verdictCls = ccFireSim.moving ? "text-[var(--error)]" : "text-[var(--warning)]";
+    }
+    box.innerHTML = `
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--card-border)] pb-3">
+        <div>
+          <h2 class="text-base font-bold">2. Simulátor Streľby (Fire Attack vs Defense)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Vyskúšaj si vzorec <code>FP + Command ±1 − Hindrance + 2k6</code> vs <code>Morálka + Command + Cover + 2k6</code>.</p>
+        </div>
+        <button id="ccRollBothBtn" type="button" class="self-start sm:self-auto text-xs font-semibold px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">Otočiť 2k6 Fate hody</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+        <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <div class="font-bold text-sm text-[var(--error)]">Útočník (Attack Total = ${attackTotal})</div>
+          <div class="grid grid-cols-2 gap-2">
+            ${[["fp", "FP (Firepower)", 1, 16], ["attCmd", "Veliteľ Command", 0, 4], ["hind", "Max. Hindrance", 0, 6], ["attRoll", "Fate hod (2k6)", 2, 12]].map(([k, lbl, mn, mx]) => `
+              <label class="flex items-center justify-between p-2 rounded bg-[var(--secondary)] border border-[var(--border)]">
+                <span>${lbl}</span>
+                <input type="number" min="${mn}" max="${mx}" value="${ccFireSim[k]}" data-cc-sim="${k}" class="w-12 text-right font-mono font-bold bg-[var(--card)] border border-[var(--border)] rounded px-1 py-0.5" />
+              </label>
+            `).join("")}
+          </div>
+          <label class="inline-flex items-center gap-2 pt-1 cursor-pointer"><input id="ccMovingCb" type="checkbox" ${ccFireSim.moving ? "checked" : ""} class="accent-[var(--primary)]" /> Cieľ sa práve hýbe (Op Fire — remíza = Break!)</label>
+        </div>
+        <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <div class="font-bold text-sm text-[var(--success)]">Obranca (Defense Total = ${defenseTotal})</div>
+          <div class="grid grid-cols-2 gap-2">
+            ${[["morale", "Morálka", 3, 10], ["defCmd", "Veliteľ Command", 0, 4], ["cover", "Najlepší Cover", -1, 5], ["defRoll", "Defense hod (2k6)", 2, 12]].map(([k, lbl, mn, mx]) => `
+              <label class="flex items-center justify-between p-2 rounded bg-[var(--secondary)] border border-[var(--border)]">
+                <span>${lbl}</span>
+                <input type="number" min="${mn}" max="${mx}" value="${ccFireSim[k]}" data-cc-sim="${k}" class="w-12 text-right font-mono font-bold bg-[var(--card)] border border-[var(--border)] rounded px-1 py-0.5" />
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      </div>
+      <div class="rounded-lg bg-[var(--secondary)] border border-[var(--border)] p-4 flex flex-wrap items-center justify-between gap-2">
+        <span class="font-mono text-sm">Attack <strong>${attackTotal}</strong> vs Defense <strong>${defenseTotal}</strong></span>
+        <span class="text-sm sm:text-base font-bold ${verdictCls}">${verdict}</span>
+      </div>
+    `;
+    box.querySelectorAll("[data-cc-sim]").forEach(inp => inp.addEventListener("change", () => { ccFireSim[inp.dataset.ccSim] = Number(inp.value) || 0; renderSimulator(false); }));
+    box.querySelector("#ccMovingCb").addEventListener("change", e => { ccFireSim.moving = e.target.checked; renderSimulator(false); });
+    box.querySelector("#ccRollBothBtn").addEventListener("click", () => {
+      ccFireSim.attRoll = Math.floor(Math.random() * 6) + Math.floor(Math.random() * 6) + 2;
+      ccFireSim.defRoll = Math.floor(Math.random() * 6) + Math.floor(Math.random() * 6) + 2;
+      renderSimulator(false);
+    });
+    return;
+  }
   if (currentGame.simulatorType === "dune-combat") {
     const wormBlockedByWall = duneSim.protectedLocation && duneSim.shieldWallUp;
     const effectiveWorms = wormBlockedByWall ? 0 : duneSim.worms;
@@ -1046,13 +1112,118 @@ document.getElementById("compFilterInput").addEventListener("input", renderCompo
 // ============================================================================
 // TAB 4: LIVE COMPANION TOOLS + QUICK PLAY CHEAT SHEET
 // ============================================================================
+const ccTracker = {
+  time: 0,
+  suddenDeath: 8,
+  vp: 0, // positive = Axis, negative = Allies
+  initiative: "Axis",
+  axisCas: 0,
+  axisSurrender: 6,
+  alliesCas: 0,
+  alliesSurrender: 6,
+  lastTimeNote: ""
+};
+
 function renderCompanionTool() {
   const root = document.getElementById("companionToolRoot");
-  if (currentGame.id === "dune-imperium-uprising") {
+  if (currentGame.id === "combat-commander") {
+    renderCcTacticalTracker(root);
+  } else if (currentGame.id === "dune-imperium-uprising") {
     renderDuneRivalTool(root);
   } else {
     renderKotTableTracker(root);
   }
+}
+
+function renderCcTacticalTracker(root) {
+  const sdActive = ccTracker.time >= ccTracker.suddenDeath;
+  const vpLeader = ccTracker.vp > 0 ? `Os (Axis) +${ccTracker.vp}` : ccTracker.vp < 0 ? `Spojenci (Allies) +${Math.abs(ccTracker.vp)}` : `Remíza 0 (vyhráva ${ccTracker.initiative})`;
+
+  root.innerHTML = `
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--card-border)] pb-3">
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Živá pomôcka pri stole · Track Display</div>
+        <h2 class="text-base font-bold">Taktický Tracker: Čas (Time!), Sudden Death, VP &amp; Iniciatíva</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">Sleduj Time Track, automatickú kontrolu Sudden Death, preťahovanie VP a držiteľa karty Iniciatívy.</p>
+      </div>
+      <button id="ccResetTrackBtn" type="button" class="self-start sm:self-auto text-xs font-medium px-3 py-1.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)] cursor-pointer">Nový scenár</button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+      <!-- Time & Sudden Death -->
+      <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-sm">Time Track</span>
+          <span class="font-mono font-black text-base ${sdActive ? 'text-[var(--error)]' : 'text-[var(--primary)]'}">Čas: ${ccTracker.time} (SD: ${ccTracker.suddenDeath})</span>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button id="ccTimeAdvBtn" type="button" class="flex-1 text-xs font-semibold px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">+1 Time! (6 krokov)</button>
+          <button id="ccSdMinusBtn" type="button" class="px-2 py-1 rounded bg-[var(--secondary)] border border-[var(--border)] cursor-pointer" title="Znížiť Sudden Death">SD−</button>
+          <button id="ccSdPlusBtn" type="button" class="px-2 py-1 rounded bg-[var(--secondary)] border border-[var(--border)] cursor-pointer" title="Zvýšiť Sudden Death">SD+</button>
+        </div>
+        ${sdActive ? `<div class="p-2 rounded bg-[var(--error)]/15 border border-[var(--error)]/40 font-semibold">Sudden Death AKTÍVNY! Hod &lt; ${ccTracker.time} ukončí hru!</div>` : ""}
+        ${ccTracker.lastTimeNote ? `<div class="p-2 rounded bg-[var(--secondary)] border border-[var(--border)] leading-relaxed">${escapeHtml(ccTracker.lastTimeNote)}</div>` : ""}
+      </div>
+
+      <!-- VP Tug-of-War & Initiative -->
+      <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-sm">VP &amp; Iniciatíva</span>
+          <span class="font-mono font-bold text-[var(--warning)]">${vpLeader}</span>
+        </div>
+        <div class="flex items-center justify-between gap-1.5">
+          <button id="ccVpAlliesBtn" type="button" class="flex-1 py-1.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--primary)] font-semibold cursor-pointer">← Allies +1 VP</button>
+          <button id="ccVpAxisBtn" type="button" class="flex-1 py-1.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--primary)] font-semibold cursor-pointer">Axis +1 VP →</button>
+        </div>
+        <div class="flex items-center justify-between p-2 rounded-lg bg-[var(--secondary)] border border-[var(--border)]">
+          <span>Iniciatíva: <strong>${ccTracker.initiative}</strong></span>
+          <button id="ccPassInitBtn" type="button" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">Podať (Reroll)</button>
+        </div>
+      </div>
+
+      <!-- Casualty / Surrender Track -->
+      <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5">
+        <div class="font-bold text-sm">Straty (Casualty / Surrender)</div>
+        ${[["axis", "Os (Axis)", "axisCas", "axisSurrender"], ["allies", "Spojenci (Allies)", "alliesCas", "alliesSurrender"]].map(([id, lbl, ck, sk]) => `
+          <div class="flex items-center justify-between p-2 rounded-lg border ${ccTracker[ck] >= ccTracker[sk] ? 'bg-[var(--error)]/15 border-[var(--error)]' : 'bg-[var(--secondary)] border-[var(--border)]'}">
+            <span><strong>${lbl}:</strong> ${ccTracker[ck]} / ${ccTracker[sk]}${ccTracker[ck] >= ccTracker[sk] ? " (SURRENDER!)" : ""}</span>
+            <div class="flex gap-1">
+              <button type="button" data-cc-cas="${ck}:-1" class="w-6 h-6 rounded bg-[var(--card)] border border-[var(--border)] cursor-pointer">−</button>
+              <button type="button" data-cc-cas="${ck}:1" class="w-6 h-6 rounded bg-[var(--card)] border border-[var(--border)] cursor-pointer">+</button>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `;
+
+  root.querySelector("#ccResetTrackBtn").addEventListener("click", () => {
+    Object.assign(ccTracker, { time: 0, suddenDeath: 8, vp: 0, initiative: "Axis", axisCas: 0, alliesCas: 0, lastTimeNote: "" });
+    renderCcTacticalTracker(root);
+  });
+  root.querySelector("#ccTimeAdvBtn").addEventListener("click", () => {
+    ccTracker.time++;
+    let note = `Čas posunutý na ${ccTracker.time}: 1) Zamiešaj balíček · 2) `;
+    if (ccTracker.time >= ccTracker.suddenDeath) {
+      const sdRoll = Math.floor(Math.random() * 6) + Math.floor(Math.random() * 6) + 2;
+      note += `SD hod = ${sdRoll} (${sdRoll < ccTracker.time ? "KONIEC HRY!" : "hra pokračuje"}) · `;
+    } else {
+      note += "SD ešte neaktívny · ";
+    }
+    note += "3) Obranca +1 VP · 4) Zmaž 1 Smoke · 5) Posily · 6) Dig In.";
+    ccTracker.lastTimeNote = note;
+    renderCcTacticalTracker(root);
+  });
+  root.querySelector("#ccSdMinusBtn").addEventListener("click", () => { ccTracker.suddenDeath = Math.max(1, ccTracker.suddenDeath - 1); renderCcTacticalTracker(root); });
+  root.querySelector("#ccSdPlusBtn").addEventListener("click", () => { ccTracker.suddenDeath = Math.min(15, ccTracker.suddenDeath + 1); renderCcTacticalTracker(root); });
+  root.querySelector("#ccVpAlliesBtn").addEventListener("click", () => { ccTracker.vp--; renderCcTacticalTracker(root); });
+  root.querySelector("#ccVpAxisBtn").addEventListener("click", () => { ccTracker.vp++; renderCcTacticalTracker(root); });
+  root.querySelector("#ccPassInitBtn").addEventListener("click", () => { ccTracker.initiative = ccTracker.initiative === "Axis" ? "Allies" : "Axis"; renderCcTacticalTracker(root); });
+  root.querySelectorAll("[data-cc-cas]").forEach(btn => btn.addEventListener("click", () => {
+    const [k, d] = btn.dataset.ccCas.split(":");
+    ccTracker[k] = Math.max(0, ccTracker[k] + Number(d));
+    renderCcTacticalTracker(root);
+  }));
 }
 
 function drawHouseHagalCard() {

@@ -1,0 +1,930 @@
+{
+  "id": "combat-commander",
+  "skin": "cc",
+  "title": "Combat Commander: Europe",
+  "shortTitle": "Combat Commander",
+  "subtitle": "Chad Jensen · GMT Games (Rulebook v1.1)",
+  "meta": "2 hráči · 120–180 min · 12+",
+  "source": "CC_Rulebook_v1.1-1.pdf (24 str.) + Rules Summary v2.3",
+  "simulatorType": "cc-fire",
+  "cover": "./assets/combat-commander/en/cc_cover.webp",
+  "searchPlaceholder": "Hľadaj pravidlo, rozkaz, terén alebo pojem (napr. LOS, Op Fire, Melee, Time!, Sniper!, Rout, Stacking)...",
+  "quickChips": [
+    {
+      "label": "Die Triggers (Time/Event/Sniper)",
+      "query": "Trigger"
+    },
+    {
+      "label": "Fire & Op Fire",
+      "query": "Op Fire"
+    },
+    {
+      "label": "Melee (Boj zblízka)",
+      "query": "Melee"
+    },
+    {
+      "label": "Rout & Recover",
+      "query": "Rout"
+    },
+    {
+      "label": "LOS & Hindrance",
+      "query": "LOS"
+    },
+    {
+      "label": "Limity kariet & Discard",
+      "query": "Discard"
+    },
+    {
+      "label": "Stacking (7 vojakov)",
+      "query": "Stacking"
+    }
+  ],
+  "goal": {
+    "eyebrow": "Taktická 2. svetová vojna · Kartami riadený boj",
+    "title": "Ovládni ciele, eliminuj nepriateľa alebo preži do Sudden Death",
+    "desc": "Hráči sa striedajú v ťahoch hraním Rozkazov (Orders) a Akcií (Actions) z balíčka Fate kariet. Hra končí jedným zo 4 spôsobov:",
+    "badges": [
+      {
+        "value": "VP",
+        "label": "Najviac VP pri<br/>Sudden Death / Exit"
+      },
+      {
+        "value": "KO",
+        "label": "Surrender nepriateľa<br/>alebo 0 jednotiek na mape"
+      }
+    ]
+  },
+  "setupModes": [
+    {
+      "id": "standard",
+      "label": "Štandardný scenár (2 hráči)",
+      "notice": "<strong>Posture & Ruka:</strong> Attacker = <strong>6 kariet</strong>, Recon = <strong>5 kariet</strong>, Defender = <strong>4 karty</strong>. Karta Iniciatívy sa NIKDY nepočíta do limitu ruky!"
+    },
+    {
+      "id": "nations",
+      "label": "Limity zahadzovania (Národy)",
+      "notice": "<strong>Max. počet zahodených kariet pri Pass:</strong> Nemecko = <strong>6</strong> · USA = <strong>5</strong> · Británia = <strong>4</strong> · ZSSR = <strong>3</strong> · Taliansko = <strong>2</strong> · Francúzsko = <strong>1</strong>."
+    }
+  ],
+  "setupSteps": [
+    {
+      "id": "cc-map",
+      "title": "Výber scenára, mapy a orientácie",
+      "detail": "Vyberte scenár z Playbooku, rozložte príslušnú mapu (orientácia podľa kompasu) a pripravte Track Display vedľa mapy."
+    },
+    {
+      "id": "cc-tracks",
+      "title": "Track Display: Čas, Sudden Death, VP a Surrender",
+      "detail": "Položte Time marker na štartovné políčko, Sudden Death marker, VP marker, Surrender markery na Casualty Track a OB Stats žetóny oboch strán."
+    },
+    {
+      "id": "cc-objectives",
+      "title": "Ciele (Objectives 1–5) — Otvorené a Tajné",
+      "detail": "Položte vyžrebované Objective žetóny do Objective Boxu: Otvorené (Open) do stredu, Tajné (Hidden) lícom nadol k vlastníkovi."
+    },
+    {
+      "id": "cc-units",
+      "title": "Rozostavenie jednotiek, zbraní a opevnení",
+      "detail": "Rozostavte jednotky (Squads, Teams, Leaders), zbrane (Weapons), Rádiá (do Artillery Boxov) a opevnenia podľa Order of Battle (OB). Max. 7 siluet vojakov na 1 hex!"
+    },
+    {
+      "id": "cc-decks",
+      "title": "72-kartové Fate balíčky a ruka podľa Posture",
+      "detail": "Každý hráč zamieša svoj 72-kartový balíček národa a potiahne karty podľa Posture: Attacker 6, Recon 5, Defender 4."
+    },
+    {
+      "id": "cc-init",
+      "title": "Karta Iniciatívy a prvý ťah",
+      "detail": "Odovzdajte kartu Iniciatívy hráčovi určenému scenárom (slúži na vynútenie prehodenia a láme všetky remízy). Začína hráč určený scenárom."
+    }
+  ],
+  "setupCompMap": {
+    "cc-tracks": [
+      "cc-comp-vp",
+      "cc-comp-surrender",
+      "cc-comp-ob"
+    ],
+    "cc-units": [
+      "cc-comp-leader",
+      "cc-comp-healthy",
+      "cc-comp-broken"
+    ],
+    "cc-decks": [
+      "cc-comp-fate"
+    ],
+    "cc-init": [
+      "cc-comp-attack"
+    ]
+  },
+  "zonesTitle": "3. Kľúčové mechaniky Combat Commander",
+  "zonesDesc": "Klikni na mechaniku pre presné pravidlá z Rulebooku v1.1.",
+  "zones": {
+    "fate-triggers": {
+      "title": "Fate karty & 4 Die Triggers",
+      "badge": "Pravidlá 1.0–1.9",
+      "shortDesc": "Žiadne kocky! Všetko (Rozkazy, Akcie, hody 2k6, Eventy, Sniper) ide z balíčka.",
+      "points": [
+        "Z ruky hráš IBA hornú časť karty (Order vo svojom ťahu, Action kedykoľvek). Spodná časť (Event, Random Hex, 2k6 hod) sa číta IBA z vrchu ťahacieho balíčka!",
+        "4 Die Triggers (červený rámik pri hode): Event!, Jammed!, Sniper!, Time!. Trigger okamžite pozastaví hru a vyhodnotí sa CELÝ skôr, než sa aplikuje samotný výsledok hodu!",
+        "Zlaté pravidlo: Hod vykonaný POČAS riešenia triggeru NIKDY nemôže spustiť ďalší trigger!",
+        "Karta Iniciatívy: Kedykoľvek ju môžeš podať súperovi a vynútiť prehodenie akéhokoľvek hodu (zruší aj jeho trigger!). Podávanie je neobmedzené."
+      ]
+    },
+    "orders-actions": {
+      "title": "Rozkazy (Orders) & Akcie (Actions)",
+      "badge": "Pravidlá 5 & O14–O23",
+      "shortDesc": "Aktívny hráč hrá Rozkazy alebo Pass (Discard). Neaktívny reaguje Akciami.",
+      "points": [
+        "Vo svojom ťahu môžeš buď zahrať 1+ Rozkazov (do svojho OB limitu), ALEBO zahlásiť Pass a zahodiť 0 až N kariet (podľa limitu národa: DE 6, US 5, UK 4, RU 3, IT 2, FR 1).",
+        "Jednotka (alebo hráč pri Recover/Rout) môže byť aktivovaná len 1× za ťah (výnimka: Hrdinovia). Rozkaz sa musí dokončiť celý pred ďalším.",
+        "Neaktívny hráč vždy hrá svoje Akcie ako PRVÝ, ak chcú hrať Akcie obaja naraz.",
+        "Op Fire (Order/Action: Fire): jediná Akcia, ktorá aktivuje jednotky! Preruší súperov Move pri každom vstupe do nového hexu (max. 1 Op Fire na 1 výdaj MP; Ordnance nemôže Op Fire)."
+      ]
+    },
+    "fire-melee": {
+      "title": "Streľba (Fire), Boj zblízka (Melee) & Delostrelectvo",
+      "badge": "Pravidlá O16, O18, O20",
+      "shortDesc": "Attack vs Defense (Break / Suppress), Fire Group a eliminácia v Melee.",
+      "points": [
+        "Streľba (Fire): Attack = FP + Veliteľ ±1 prevýšenie − najväčší Hindrance + 2k6. Defense (pre každú jednotku v cieli) = Morálka + Veliteľ + najlepší Cover + 2k6.",
+        "Výsledok streľby: Attack > Defense = Break (zlomená jednotka pri druhom Breaku zomiera!). Attack = Defense = Suppress (ak sa cieľ hýbe, tak Break!). Attack < Defense = bez efektu.",
+        "Fire Group: susediace strieľajúce jednotky/zbrane tvoria reťazec — použiješ FP 1 kusu + 1 za každý ďalší kus (Ordnance sa nemôže zapojiť do Fire Group!).",
+        "Melee (po Advance do nepriateľského hexu): najprv Ambush akcie (neaktívny prvý), potom súčet FP všetkých jednotiek (BEZ zbraní!) +1 za každé orámované FP + 2k6. Nižší súčet je KOMPLETNE eliminovaný (remíza = obe strany eliminované, okrem Bunkra/Pillboxu!)."
+      ]
+    },
+    "morale-time": {
+      "title": "Recover, Rout, Čas (Time!) & Koniec hry",
+      "badge": "Pravidlá 6, 7, O22, O23",
+      "shortDesc": "6 krokov posunu Času, Sudden Death, ústup a víťazné body.",
+      "points": [
+        "Recover (aktivuje hráča 1×/ťah): najprv odstráň všetky žetóny Suppressed; potom za každú Broken jednotku hoď: Roll < (Morálka+Veliteľ+Cover) = Rally; Roll = = Suppress; Roll > = nič.",
+        "Rout (aktivuje hráča 1×/ťah, aj na súpera!): pre každú Broken jednotku hoď Retreat Roll. Ak Roll > (Morálka+Veliteľ+Cover), ustúpi o rozdiel hexov smerom k vlastnej hrane (ignoruje MP, Op Fire aj drôt; míny útočia; vstup na nepriateľa/útes/mimo mapy = eliminácia!).",
+        "Posun Času (Time! trigger alebo vyčerpanie balíčka) — 6 krokov v poradí: 1) Zamiešaj balíček, 2) Sudden Death hod (ak Time ≥ SD a hod < Time → KONIEC HRY!), 3) Obranca +1 VP, 4) Odstráň 1 Smoke, 5) Príchod posíl z políčka Time, 6) Obaja môžu hrať Dig In.",
+        "VP za elimináciu / dobrovoľný odchod: Squad = 2 VP, Team = 1 VP, Leader = 1 + Command VP, Hero = 0 VP."
+      ]
+    }
+  },
+  "quickTurn": {
+    "title": "Priebeh ťahu (Sequence of Play)",
+    "note": "Aktívny hráč vykoná ťah, doberie karty podľa Posture, ťah prechádza na súpera",
+    "steps": [
+      {
+        "tag": "MOŽNOSŤ A",
+        "title": "Zahraj Rozkazy (Orders)",
+        "desc": "Zahraj 1+ Rozkazov (do limitu OB). Každý dokonči pred ďalším. Súper môže reagovať Akciami (Op Fire pri Move)."
+      },
+      {
+        "tag": "MOŽNOSŤ B",
+        "title": "Pass & Discard",
+        "desc": "Namiesto Rozkazov zahoď 0 až N kariet podľa limitu svojho národa (DE 6, US 5, UK 4, RU 3, IT 2, FR 1)."
+      },
+      {
+        "tag": "KROK 3",
+        "title": "Dober do limitu ruky",
+        "desc": "Dober Fate karty do limitu Posture: Attacker 6 · Recon 5 · Defender 4. (Vyčerpanie balíčka = Time!)"
+      },
+      {
+        "tag": "KROK 4",
+        "title": "Koniec aktivácií & Stacking",
+        "desc": "Skontroluj Stacking (max. 7 vojakov/hex; 1 bezplatný Deploy pred elimináciou) a odovzdaj ťah súperovi."
+      }
+    ]
+  },
+  "quickCards": [
+    {
+      "title": "Vzorec Streľby, Melee, Recover & Rout",
+      "items": [
+        {
+          "badge": "FIRE",
+          "badgeClass": "text-[var(--error)]",
+          "title": "Streľba (Attack vs Defense)",
+          "text": "<strong>Attack:</strong> FP + Veliteľ ±1 prevýšenie − max. Hindrance + 2k6. <strong>Defense:</strong> Morálka + Veliteľ + max. Cover + 2k6. <strong>&gt; Break · = Suppress (Break pri pohybe!) · &lt; nič.</strong>"
+        },
+        {
+          "badge": "MELEE",
+          "badgeClass": "text-[var(--warning)]",
+          "title": "Boj zblízka (bez zbraní!)",
+          "text": "Súčet FP jednotiek +1 za orámované FP + 2k6 (neaktívny hádže 1.). Nižší súčet zomiera celý; remíza = obe strany (Bunker/Pillbox zachráni obrancu)."
+        },
+        {
+          "badge": "RECOVER",
+          "badgeClass": "text-[var(--success)]",
+          "title": "Zotavenie (1× za ťah)",
+          "text": "Zmaž všetky <strong>Suppressed</strong>. Za Broken: hod &lt; Morálka+Veliteľ+Cover = <strong>Rally</strong>; = = Suppress."
+        },
+        {
+          "badge": "ROUT",
+          "badgeClass": "text-[var(--primary)]",
+          "title": "Ústup (1× za ťah)",
+          "text": "Za Broken: hod &gt; Morálka+Veliteľ+Cover → ustúpi o rozdiel hexov k vlastnej hrane (bez Op Fire a drôtu; míny platia!)."
+        }
+      ]
+    },
+    {
+      "title": "6 krokov Time!, LOS & Limity",
+      "items": [
+        {
+          "badge": "TIME!",
+          "badgeClass": "text-[var(--error)]",
+          "title": "Posun Času (v presnom poradí)",
+          "text": "1. Zamiešaj balíček · 2. Sudden Death hod (hod &lt; Time = koniec!) · 3. Obranca +1 VP · 4. Zmaž 1 Smoke · 5. Posily · 6. Dig In."
+        },
+        {
+          "badge": "LOS",
+          "badgeClass": "text-[var(--primary)]",
+          "title": "Výhľad & Hindrance",
+          "text": "LOS je vždy vzájomný. Jednotky neblokujú LOS. Hindrance sa <strong>nesčítava</strong> — platí len najväčší (okrem Smoke/Blaze v celom hexe)."
+        },
+        {
+          "badge": "STACK",
+          "badgeClass": "text-[var(--warning)]",
+          "title": "Stacking & Velitelia",
+          "text": "Max. <strong>7 siluet vojakov/hex</strong> (kontrola na konci ťahu). Veliteľ v rovnakom hexe pridáva Command k FP, Range, Move aj Morálke družstiev/tímov aj bez aktivácie!"
+        },
+        {
+          "badge": "VP",
+          "badgeClass": "text-[var(--success)]",
+          "title": "Hodnota jednotiek (VP)",
+          "text": "<strong>Squad = 2 VP</strong> · <strong>Team = 1 VP</strong> · <strong>Leader = 1 + Command VP</strong> · <strong>Hero = 0 VP</strong>."
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cc-sc-trigger-order",
+      "label": "Pri Rout alebo Fire hode padol Event! / Sniper! / Time! — čo sa rieši prvé?",
+      "verdict": "VŽDY najprv vyrieš CELÝ Die Trigger, až potom výsledok samotného hodu!",
+      "detail": "Pravidlo 1.9.1: Hod síce zamkne výsledok, ale ten sa aplikuje až PO úplnom dokončení triggeru. Príklad z pravidiel: Broken jednotka s Morálkou 6 hodí na Rout „7-Event!“. Najprv sa vyhodnotí Event — aj keby ju Event „Medic“ vyliečil (Rally), aj tak musí vykonať čakajúci ústup o 1 hex (už ako nezlomená)!",
+      "ref": "Rulebook v1.1 — Str. 4 (1.9.1 Die Triggers)"
+    },
+    {
+      "id": "cc-sc-jammed",
+      "label": "Pri streľbe so zbraňou padol trigger Jammed! — zruší sa tento útok?",
+      "verdict": "NIE — zbraň sa zlomí (Break), ale aktuálny útok sa normálne dohrá!",
+      "detail": "Pravidlo 1.9.1.2 (v modrom texte v1.1): Jammed! sa spustí iba pri Fire Attack Roll (nie pri Targeting ani Artillery!). Všetky strieľajúce zbrane sa otočia na Broken, ale prebiehajúci útok sa NEZRUŠUJE a normálne pokračuje.",
+      "ref": "Rulebook v1.1 — Str. 3–4 (Example B & 1.9.1.2)"
+    },
+    {
+      "id": "cc-sc-opfire-advance",
+      "label": "Súper použil rozkaz Advance do môjho hexu — môžem hrať Op Fire?",
+      "verdict": "NIE — proti rozkazu Advance sa Op Fire nesmie hrať!",
+      "detail": "Rozkaz Advance posúva jednotky o 1 susedný hex ignorujúc MP, terén aj Op Fire. Ak vstúpi do hexu s nepriateľom, okamžite nasleduje Melee (kde najprv hráš Ambush akcie ako neaktívny hráč).",
+      "ref": "Rulebook v1.1 — O16 Advance · Summary v2.3"
+    },
+    {
+      "id": "cc-sc-tie-fire",
+      "label": "Pri streľbe vyšla remíza (Attack Total = Defense Total)!",
+      "verdict": "Cieľ je Suppressed — ale ak sa práve hýbal (Op Fire pri Move), je rovno Broken!",
+      "detail": "Štandardne remíza znamená Suppress. Ak však jednotka dostala zásah počas pohybu (Move Order / Op Fire), remíza ju okamžite zlomí (Break) namiesto Suppress!",
+      "ref": "Rulebook v1.1 — O20 Fire · Summary v2.3"
+    },
+    {
+      "id": "cc-sc-melee-tie",
+      "label": "Remíza v Melee (boji zblízka) — kto prežije?",
+      "verdict": "Obe strany sú KOMPLETNE eliminované — okrem obrancu v Bunkri alebo Pillboxe!",
+      "detail": "V Melee sa nepoužívajú zbrane (len FP jednotiek +1 za orámované FP + 2k6). Pri remíze zomierajú všetci v hexe, ibaže jedna strana začala Melee v Bunkri/Pillboxe — vtedy je táto strana zachránená.",
+      "ref": "Rulebook v1.1 — O16.4 Melee Procedure"
+    },
+    {
+      "id": "cc-sc-broken-weapon",
+      "label": "Kedy sa pokúšame opraviť pokazené (Broken) zbrane?",
+      "verdict": "Vždy, keď sa vygeneruje Random Hex (pri Sniper! alebo Event!)!",
+      "detail": "Číslo na Random Hex (vľavo dole na Fate karte) slúži zároveň na kontrolu opravy/eliminácie všetkých Broken zbraní na mape (pravidlo 11.4).",
+      "ref": "Rulebook v1.1 — Str. 3 (1.8 Random Hexes) & 11.4"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Hráč hodil pri streľbe s guľometom výsledok s červeným rámikom „Jammed!“. Čo sa stane s aktuálnym útokom?",
+      "options": [
+        "Útok sa okamžite zruší",
+        "Guľomet sa zlomí (Broken), ale aktuálny útok sa normálne vyhodnotí",
+        "Zničí sa aj jednotka"
+      ],
+      "correct": 1,
+      "explain": "Rulebook v1.1 (str. 3–4): Jammed! zlomí všetky strieľajúce zbrane, ale prebiehajúci Fire Attack sa normálne dokončí."
+    },
+    {
+      "q": "Počas vyhodnocovania triggeru (napr. Sudden Death pri Time!) otočíš kartu, ktorá má na sebe ďalší červený trigger „Event!“. Čo urobíš?",
+      "options": [
+        "Spustíš aj Event! trigger",
+        "Ignoruješ ho — hod počas riešenia triggeru nikdy nespúšťa ďalší trigger",
+        "Zamiešaš balíček"
+      ],
+      "correct": 1,
+      "explain": "Pravidlo 1.9.1: Akýkoľvek hod vykonaný počas riešenia Die Triggeru ignoruje všetky triggery (Jammed!, Event!, Sniper!, Time!)."
+    },
+    {
+      "q": "Súper použil rozkaz Advance a vstúpil do susedného hexu. Môžeš naňho vystreliť cez Op Fire?",
+      "options": [
+        "Áno, vždy keď sa jednotka pohne",
+        "Nie, Op Fire platí iba proti rozkazu Move, nikdy proti Advance"
+      ],
+      "correct": 1,
+      "explain": "Advance ignoruje MP, terén aj Op Fire (pravidlo O16). Proti Advance do tvojho hexu môžeš hrať len Ambush v následnom Melee."
+    },
+    {
+      "q": "Koľko maximálne siluet vojakov môže stáť na konci ťahu v jednom hexe (Stacking)?",
+      "options": [
+        "4 vojaci",
+        "7 vojakov (kontrola na konci každého ťahu)",
+        "Neobmedzene"
+      ],
+      "correct": 1,
+      "explain": "Pravidlo 8: Max. 7 siluet vojakov na hex (Squad = 4, Team = 2, Leader = 1). Pred elimináciou prebytku smieš spraviť 1 bezplatný Deploy."
+    },
+    {
+      "q": "V Melee (boji zblízka) nastala presná remíza súčtov v otvorenom teréne. Čo sa stane?",
+      "options": [
+        "Útočník sa vráti späť",
+        "Obe strany v hexe sú kompletne eliminované",
+        "Vyhráva hráč s Iniciatívou"
+      ],
+      "correct": 1,
+      "explain": "V Melee pri remíze zomierajú OBE strany, pokiaľ jedna nezačala Melee v Bunkri alebo Pillboxe."
+    }
+  ],
+  "chapters": [
+    {
+      "id": "cc-ch-fate",
+      "title": "1. Fate karty, Ruka, Iniciatíva a Die Triggers",
+      "page": "Str. 2–4",
+      "tags": [
+        "fate",
+        "hand size",
+        "posture",
+        "iniciatíva",
+        "trigger",
+        "event",
+        "jammed",
+        "sniper",
+        "time",
+        "random hex"
+      ],
+      "blocks": [
+        {
+          "heading": "Veľkosť ruky (Posture) & Znalosť kariet",
+          "text": "Každý národ má vlastný 72-kartový Fate balíček. Veľkosť ruky určuje Posture: Attacker = 6 kariet, Recon = 5 kariet, Defender = 4 karty. Karta Iniciatívy a ťaháky sa nepočítajú do limitu ruky. Odhadzovací balíček je verejný, ruka a ťahací balíček sú tajné."
+        },
+        {
+          "heading": "Hody 2k6 a 4 Die Triggers",
+          "text": "V hre sa nehádžu fyzické kocky — vždy otočíš vrchnú kartu svojho balíčka a spočítaš 2 kocky vpravo dole (výnimka: Targeting Roll pre Ordnance/Artillery kocky NÁSOBÍ!).\n• 4 Triggery v červenom rámiku: Event! (otoč ďalšiu kartu a vykonaj Event), Jammed! (zlom strieľajúce zbrane pri Fire Attack, útok pokračuje), Sniper! (otoč ďalšiu kartu pre Random Hex a vyber 1 jednotku v ňom alebo vedľa na Break), Time! (posuň Time marker — 6 krokov).\n• Trigger sa vždy vyrieši CELÝ pred aplikáciou výsledku hodu. Hod počas triggeru NIKDY nespustí ďalší trigger!"
+        },
+        {
+          "heading": "Karta Iniciatívy (Rule 9)",
+          "text": "Kedykoľvek počas hry môžeš podať kartu Iniciatívy súperovi a vynútiť prehodenie akéhokoľvek hodu (čím zrušíš aj jeho trigger!). Podávanie je neobmedzené. Karta Iniciatívy zároveň rozhoduje všetky remízy na konci hry."
+        }
+      ]
+    },
+    {
+      "id": "cc-ch-units",
+      "title": "2. Jednotky, Štatistiky, Velitelia a Broken stav",
+      "page": "Str. 4–5",
+      "tags": [
+        "jednotky",
+        "squad",
+        "team",
+        "leader",
+        "hero",
+        "morale",
+        "command",
+        "broken",
+        "vp"
+      ],
+      "blocks": [
+        {
+          "heading": "Typy jednotiek a 5 štatistík",
+          "text": "Počet siluet na žetóne: 1 = Leader (Veliteľ), 2 = Team (5 mužov), 4 = Squad (10 mužov). Štatistiky: vpravo hore Morálka; dole zľava Firepower (FP), Range, Movement (MP). Velitelia majú vpravo v šesťuholníku Command.\n• Orámované štatistiky (Boxed): orámované FP pridáva +1 v Melee; ostatné odomykajú špeciálne Akcie.\n• Broken (zlomená jednotka): červený pás hore a biela Morálka. Nemôže strieľať zo zbraní; ak sa zlomí druhýkrát, je ELIMINOVANÁ!"
+        },
+        {
+          "heading": "Velitelia (Leaders — Rule 3.3)",
+          "text": "• Command Radius: aktivovaný Veliteľ môže aktivovať ľubovoľné priateľské ne-veliteľské jednotky do vzdialenosti svojho Command (0 = rovnaký hex, 1 = susedné, 2 = do 2 hexov aj cez nepriateľa).\n• Bonus v rovnakom hexe: Veliteľ automaticky pridáva svoj Command k FP, Range, Movement aj Morálke všetkých priateľských Squadov a Teamov (a ne-ordnance zbraní) v tom istom hexe — AJ KEĎ NIE JE AKTIVOVANÝ! (Velitelia sa navzájom neposilňujú.)"
+        }
+      ]
+    },
+    {
+      "id": "cc-ch-seq",
+      "title": "3. Priebeh ťahu, Čas (Time!), Víťazstvo a Stacking",
+      "page": "Str. 6–8",
+      "tags": [
+        "sequence of play",
+        "pass",
+        "discard",
+        "time",
+        "sudden death",
+        "victory",
+        "vp",
+        "stacking"
+      ],
+      "blocks": [
+        {
+          "heading": "Sequence of Play & Limity zahadzovania",
+          "text": "Aktívny hráč buď zahrá 1+ Rozkazov (do limitu OB), ALEBO pasuje a zahodí 0 až N kariet podľa národa: Nemecko 6, USA 5, Británia 4, ZSSR 3, Taliansko 2, Francúzsko 1. Potom doberie do limitu Posture. Ak obaja chcú hrať Akcie súčasne, NEAKTÍVNY hráč hrá vždy prvý."
+        },
+        {
+          "heading": "Posun Času (Time!) — 6 povinných krokov",
+          "text": "Keď padne Time! alebo dôjde ťahací balíček, posuň Time marker o 1 a vykonaj: 1) Spúšťajúci hráč zamieša celý balíček s odhadzovacím; 2) Ak Time ≥ Sudden Death, urobí SD hod (hod < Time = OKAMŽITÝ KONIEC HRY); 3) Obranca získa +1 VP; 4) Spúšťajúci hráč odstráni 1 Smoke z mapy; 5) Prichádzajú posily z políčka Time; 6) Obaja môžu hrať Dig In Akcie."
+        },
+        {
+          "heading": "Víťazné podmienky & Stacking",
+          "text": "Hra končí pri: Surrender (eliminovaná jednotka na Surrender políčku), posledná jednotka na mape zničená, posledná jednotka dobrovoľne odíde z mapy, alebo úspešný Sudden Death hod.\n• VP za jednotky: Squad = 2 VP, Team = 1 VP, Leader = 1 + Command VP, Hero = 0 VP.\n• Stacking (kontrola na konci ťahu): max. 7 siluet vojakov/hex (1 bezplatný Deploy pred elimináciou), 1 Suppressed/Veteran/Weapon na jednotku, 1 Blaze/Fortification/Smoke na hex."
+        }
+      ]
+    },
+    {
+      "id": "cc-ch-los-weapons",
+      "title": "4. Výhľad (LOS), Zbrane (Weapons) a Terén",
+      "page": "Str. 8–10 & 20–23",
+      "tags": [
+        "los",
+        "hindrance",
+        "weapons",
+        "ordnance",
+        "terrain",
+        "cover",
+        "mines",
+        "wire",
+        "smoke",
+        "blaze"
+      ],
+      "blocks": [
+        {
+          "heading": "Line of Sight (LOS) & Hindrance",
+          "text": "LOS je vždy vzájomný; prekážky v začiatočnom ani cieľovom hexe neblokujú ani neznižujú LOS (okrem Smoke/Blaze, ktoré pôsobia v celom hexe). Jednotky nikdy neblokujú LOS. Hindrance NIE JE kumulatívny — znižuje FP a Targeting Roll iba o jedinú najväčšiu hodnotu po ceste (ak FP klesne na ≤0, streľba nie je možná)."
+        },
+        {
+          "heading": "Zbrane (Weapons) & Ordnance",
+          "text": "Zbraň sa aktivuje spolu so svojou zdravou, nesuppressnutou jednotkou. Presun zbrane na inú jednotku v rovnakom hexe stojí 1 MP počas Move. Ordnance zbrane (biely pásik na štatistikách — napr. mínomet) musia najprv uspieť v Targeting Rolle (násobenie 2k6 > vzdialenosť + Hindrance), nemôžu do Fire Group, nemôžu Op Fire a nedostávajú bonus Veliteľa!"
+        },
+        {
+          "heading": "Rýchly prehľad terénu (Move / Cover / LOS)",
+          "text": "• Open: 1 / 0 / 0 · Road: 1 (+1 MP bonus pri vstupe!) / -1 / 0 · Building: 2 / 3 / blokuje · Woods: 2 / 2 (Airburst +2!) / blokuje · Brush: 2 / 1 / Hindrance 3 · Orchard: 1 / 1 / Hindrance 2 · Gully: 2 / 1 / len susedný alebo z kopca · Hedge/Wall: +1 MP / +1 alebo +2 Cover / blokuje mimo cieľa · Mines: útočia na každého pri vstupe/odchode (aj pri Retreat!) · Wire: vezme všetky zvyšné MP pri vstupe/odchode (ignorované pri Retreat)."
+        }
+      ]
+    },
+    {
+      "id": "cc-ch-orders",
+      "title": "5. Všetky Rozkazy (Orders O15–O23) a Op Fire",
+      "page": "Str. 10–17",
+      "tags": [
+        "orders",
+        "fire",
+        "move",
+        "advance",
+        "melee",
+        "recover",
+        "rout",
+        "artillery",
+        "op fire"
+      ],
+      "blocks": [
+        {
+          "heading": "Fire (O20) & Op Fire (A33)",
+          "text": "Attack = FP (+1 za každý ďalší kus vo Fire Group) + Command ±1 prevýšenie − max. Hindrance + 2k6. Defense = Morálka + Command + max. Cover + 2k6. > = Break; = = Suppress (pri pohybe Break!); < = nič.\n• Op Fire: neaktívny hráč preruší Move po vstupe do nového hexu (max. 1 Op Fire na 1 výdaj MP). Aktivované Op Fire jednotky môžu strieľať opakovane počas CELÉHO tohto Move rozkazu."
+        },
+        {
+          "heading": "Move (O21) & Advance (O16 + Melee)",
+          "text": "• Move: platí MP a terén, skupina sa hýbe podľa najnižšieho MP, vyvoláva Op Fire, nemôže vstúpiť na nepriateľa ani útes.\n• Advance: 1 susedný hex, ignoruje MP, terén aj Op Fire, môže vstúpiť na nepriateľa → Melee (FP jednotiek bez zbraní +1 za orámované FP + 2k6; nižší zomiera; remíza = obe strany okrem Bunkra/Pillboxu)."
+        },
+        {
+          "heading": "Artillery Request (O18), Artillery Denied (O17), Recover (O22) & Rout (O23)",
+          "text": "• Artillery Request: buď opraví Broken Radio, alebo Fire For Effect (neaktivovaný Veliteľ v LOS položí Spotting Round → Targeting Roll násobením 2k6 → posun podľa kompasu → zásah cieľa + 6 susedných hexov; Smoke alebo Artillery Impact Roll).\n• Artillery Denied: zlomí (alebo eliminuje už zlomené) súperovo Radio (nikoho neaktivuje).\n• Recover (1×/ťah): zmaž Suppressed, potom Rally hody za Broken (hod < Morálka+Command+Cover = Rally).\n• Rout (1×/ťah): Retreat hody za Broken (hod > Morálka+Command+Cover = ústup o rozdiel hexov k vlastnej hrane)."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "id": "cc-faq-golden",
+      "category": "Základné pravidlá",
+      "badge": "Pravidlo 1.0",
+      "q": "Karta odporuje pravidlu v príručke — čo platí?",
+      "a": "Zlaté pravidlo (1.0): Efekt karty má vždy prednosť pred základným pravidlom. Motto Combat Commander znie: „Pravidlo znamená presne to, čo hovorí — nič si nedomýšľajte.“",
+      "keywords": [
+        "golden rule",
+        "karta",
+        "konflikt"
+      ]
+    },
+    {
+      "id": "cc-faq-triggers",
+      "category": "Die Triggers",
+      "badge": "Pravidlo 1.9.1",
+      "q": "Môže hod počas riešenia Event!, Sniper! alebo Time! spustiť ďalší trigger?",
+      "a": "NIE! Akýkoľvek hod vykonaný počas riešenia triggeru (vrátane Sudden Death hodu alebo Melee pri Infiltration) ignoruje všetky červené rámiky (Event!, Jammed!, Sniper!, Time!).",
+      "keywords": [
+        "trigger",
+        "reťazenie",
+        "sudden death",
+        "event",
+        "sniper",
+        "time"
+      ]
+    },
+    {
+      "id": "cc-faq-jammed",
+      "category": "Streľba & Zbrane",
+      "badge": "Pravidlo 1.9.1.2",
+      "q": "Zruší trigger Jammed! práve prebiehajúci Fire Attack?",
+      "a": "NIE! Všetky strieľajúce zbrane sa síce zlomia (Broken), ale samotný útok sa normálne dohrá. Jammed! navyše neplatí pre Rádiá, Míny ani Targeting Roll.",
+      "keywords": [
+        "jammed",
+        "zbraň",
+        "radio",
+        "fire attack"
+      ]
+    },
+    {
+      "id": "cc-faq-ordnance",
+      "category": "Streľba & Zbrane",
+      "badge": "Pravidlo O20.2",
+      "q": "Čím sa líšia Ordnance zbrane (biely pásik na štatistikách)?",
+      "a": "Ordnance (napr. mínomety, protitankové delá) musia najprv uspieť v Targeting Rolle (2k6 sa NÁSOBIA > vzdialenosť + Hindrance), NEMÔŽU byť súčasťou Fire Group, NEMÔŽU robiť Op Fire a Veliteľ v rovnakom hexe im NEPRIDÁVA svoj Command!",
+      "keywords": [
+        "ordnance",
+        "biely pásik",
+        "targeting",
+        "mínomet",
+        "fire group"
+      ]
+    },
+    {
+      "id": "cc-faq-leader-passive",
+      "category": "Jednotky & Velitelia",
+      "badge": "Pravidlo 3.3",
+      "q": "Musí byť Veliteľ aktivovaný, aby pridal svoj Command jednotkám v rovnakom hexe?",
+      "a": "NIE! Veliteľ pridáva svoj Command k FP, Range, Movement aj Morálke všetkých priateľských Squadov, Teamov a ne-ordnance zbraní v rovnakom hexe automaticky — aj bez aktivácie (a bonus dvoch Veliteľov v hexe sa sčítava). Na iných Veliteľov však nepôsobí.",
+      "keywords": [
+        "veliteľ",
+        "leader",
+        "command",
+        "bonus",
+        "pasívny"
+      ]
+    },
+    {
+      "id": "cc-faq-opfire-moving",
+      "category": "Streľba & Zbrane",
+      "badge": "Pravidlo O20 & A33",
+      "q": "Čo sa stane pri remíze (Attack = Defense), ak strieľam cez Op Fire na pohybujúcu sa jednotku?",
+      "a": "Namiesto bežného Suppress sa pohybujúca jednotka okamžite ZLOMÍ (Break)! Rovnako nezabudni, že jednotky aktivované pre Op Fire môžu strieľať opakovane počas celého jedného Move rozkazu (max. 1× na každý vstup do nového hexu).",
+      "keywords": [
+        "op fire",
+        "remíza",
+        "suppress",
+        "break",
+        "move"
+      ]
+    },
+    {
+      "id": "cc-faq-hindrance",
+      "category": "LOS & Terén",
+      "badge": "Pravidlo 10.3",
+      "q": "Sčítava sa Hindrance z viacerých hexov alebo Cover z viacerých prvkov?",
+      "a": "NIE! Ani Hindrance, ani Cover NIE SÚ kumulatívne — vždy sa použije iba jedna najväčšia hodnota. Navyše prekážka v začiatočnom alebo cieľovom hexe neblokuje LOS (okrem Smoke a Blaze, ktoré pôsobia v celom hexe).",
+      "keywords": [
+        "hindrance",
+        "cover",
+        "kumulatívne",
+        "los",
+        "smoke"
+      ]
+    },
+    {
+      "id": "cc-faq-retreat",
+      "category": "Morálka & Čas",
+      "badge": "Pravidlo O23",
+      "q": "Čo ignoruje ustupujúca jednotka pri Rout a čo ju zabije?",
+      "a": "Ustupujúca jednotka ignoruje MP, náklady terénu, Op Fire aj drôt (Wire) — ale MÍNY na ňu útočia normálne! Okamžite je eliminovaná, ak musí ustúpiť na nepriateľa, cez útes (Cliff), do nepriechodného terénu alebo mimo vlastnej hrany mapy.",
+      "keywords": [
+        "rout",
+        "retreat",
+        "ústup",
+        "míny",
+        "wire",
+        "cliff"
+      ]
+    }
+  ],
+  "imagesEn": {
+    "cc_fate_card": {
+      "title": "Anatómia Fate karty",
+      "caption": "Order (hore), Action (stred), Event, Random Hex (vľavo dole) a 2k6 hod s Triggerom (vpravo dole) (str. 3)",
+      "src": "./assets/combat-commander/en/cc_fate_card.webp"
+    },
+    "cc_die_triggers": {
+      "title": "Random Hex & Die Roll Triggers",
+      "caption": "Ukážka Random Hex (A2) a červeného rámika Jammed! na hode 2k6 (str. 3)",
+      "src": "./assets/combat-commander/en/cc_die_triggers.webp"
+    },
+    "cc_unit_anatomy": {
+      "title": "Anatómia jednotky (Stats)",
+      "caption": "Meno, Morálka, Command (Velitelia), Firepower (FP), Range, Movement a počet siluet (str. 4)",
+      "src": "./assets/combat-commander/en/cc_unit_anatomy.webp"
+    },
+    "cc_broken_units": {
+      "title": "Orámované štatistiky & Broken stav",
+      "caption": "Zdravá jednotka s orámovanými štatistikami vs zlomená (červený pás + biela Morálka) (str. 5)",
+      "src": "./assets/combat-commander/en/cc_broken_units.webp"
+    },
+    "cc_track_markers": {
+      "title": "Track Display žetóny",
+      "caption": "Attack Total, Surrender marker (Casualty Track) a OB Stats žetóny (str. 5)",
+      "src": "./assets/combat-commander/en/cc_track_markers.webp"
+    },
+    "cc_weapons_los": {
+      "title": "Výhľad (LOS) a Zbrane (Weapons)",
+      "caption": "Pravidlá LOS, Hindrance a štatistiky zbraní vrátane Ordnance (str. 9)",
+      "src": "./assets/combat-commander/en/cc_weapons_los.webp"
+    }
+  },
+  "imagesCz": {},
+  "mediaMap": {
+    "setup": "cc_track_markers",
+    "zones": {
+      "fate-triggers": "cc_fate_card",
+      "orders-actions": "cc_die_triggers",
+      "fire-melee": "cc_weapons_los",
+      "morale-time": "cc_broken_units"
+    },
+    "quickVisuals": [
+      "cc_fate_card",
+      "cc_unit_anatomy",
+      "cc_broken_units",
+      "cc_weapons_los"
+    ],
+    "chapters": {
+      "cc-ch-fate": [
+        "cc_fate_card",
+        "cc_die_triggers"
+      ],
+      "cc-ch-units": [
+        "cc_unit_anatomy",
+        "cc_broken_units"
+      ],
+      "cc-ch-seq": [
+        "cc_track_markers"
+      ],
+      "cc-ch-los-weapons": [
+        "cc_weapons_los"
+      ],
+      "cc-ch-orders": [
+        "cc_fate_card"
+      ]
+    },
+    "faqRefs": [
+      "cc_fate_card",
+      "cc_unit_anatomy",
+      "cc_weapons_los"
+    ]
+  },
+  "components": [
+    {
+      "id": "cc-comp-fate",
+      "name": "Fate karty (72 / národ)",
+      "qty": "220×",
+      "cat": "Karty",
+      "img": "./assets/combat-commander/components/fate_card.webp",
+      "setup": "Zamiešajte 72-kartový balíček národa a potiahnite podľa Posture (6 / 5 / 4).",
+      "desc": "Srdce hry: z ruky sa hrá Order alebo Action; z vrchu balíčka sa čítajú 2k6 hody, Die Triggers, Eventy aj Random Hex.",
+      "search": "Fate"
+    },
+    {
+      "id": "cc-comp-leader",
+      "name": "Veliteľ (Leader)",
+      "qty": "1 silueta",
+      "cat": "Jednotky",
+      "img": "./assets/combat-commander/components/leader_unit.webp",
+      "setup": "Rozostavte podľa OB scenára.",
+      "desc": "Aktivuje priateľské jednotky v Command Radiuse a pridáva svoj Command k FP, Range, Move a Morálke družstiev v rovnakom hexe aj bez aktivácie! Hodnota: 1 + Command VP.",
+      "search": "Veliteľ"
+    },
+    {
+      "id": "cc-comp-healthy",
+      "name": "Zdravá jednotka (Squad / Team)",
+      "qty": "4 / 2 siluety",
+      "cat": "Jednotky",
+      "img": "./assets/combat-commander/components/squad_healthy.webp",
+      "setup": "Začína stranou bez červeného pásu nahor (max. 7 siluet/hex).",
+      "desc": "Squad = 2 VP (4 siluety), Team = 1 VP (2 siluety). Orámované FP pridáva +1 v Melee.",
+      "search": "Stacking"
+    },
+    {
+      "id": "cc-comp-broken",
+      "name": "Zlomená jednotka (Broken)",
+      "qty": "Rubová strana",
+      "cat": "Jednotky",
+      "img": "./assets/combat-commander/components/squad_broken.webp",
+      "setup": "Jednotka sa otočí na túto stranu pri Breaku.",
+      "desc": "Červený pás hore a biela Morálka. Nemôže strieľať zo zbraní; pri druhom Breaku je eliminovaná! Zotavuje sa cez Recover, ustupuje cez Rout.",
+      "search": "Rout"
+    },
+    {
+      "id": "cc-comp-vp",
+      "name": "VP Marker (+20)",
+      "qty": "1×",
+      "cat": "Track Display",
+      "img": "./assets/combat-commander/components/vp_marker.webp",
+      "setup": "Položte na štartovné políčko VP Tracku podľa scenára.",
+      "desc": "Posúva sa ako preťahovanie lanom k hráčovi, ktorý získava VP za eliminácie, ciele a úniky z mapy (rubová strana +20 VP).",
+      "search": "VP"
+    },
+    {
+      "id": "cc-comp-attack",
+      "name": "Attack Total Marker",
+      "qty": "1×",
+      "cat": "Track Display",
+      "img": "./assets/combat-commander/components/attack_total.webp",
+      "setup": "Položte vedľa Track Display.",
+      "desc": "Pomôcka na zapamätanie aktuálnej sily Fire / Artillery / Melee útoku, ak ho prerušia Die Triggers.",
+      "search": "Fire"
+    },
+    {
+      "id": "cc-comp-surrender",
+      "name": "Surrender Marker",
+      "qty": "2×",
+      "cat": "Track Display",
+      "img": "./assets/combat-commander/components/surrender_marker.webp",
+      "setup": "Položte na Casualty Track podľa čísla uvedeného v scenári.",
+      "desc": "Ak je hráč nútený položiť eliminovanú jednotku na svoj Surrender marker, okamžite prehráva hru!",
+      "search": "Surrender"
+    },
+    {
+      "id": "cc-comp-ob",
+      "name": "OB Stats žetóny",
+      "qty": "3×",
+      "cat": "Track Display",
+      "img": "./assets/combat-commander/components/ob_stats.webp",
+      "setup": "Položte na OB Display vľavo dole na Track Display.",
+      "desc": "Označujú kvalitu síl národa (Elite / Line / Green) a maximálny počet Rozkazov (Orders), ktoré môže hráč zahrať v 1 ťahu.",
+      "search": "Orders"
+    }
+  ],
+  "walkthrough": {
+    "title": "Sprievodca 1. ťahom — Combat Commander: Europe",
+    "subtitle": "Rozložte scenár a odohrajte prvé ťahy krok za krokom vrátane Rozkazov, Op Fire, Die Triggers a Time! posunu.",
+    "startNode": "cc-wt-start",
+    "totalPhases": 4,
+    "nodes": {
+      "cc-wt-start": {
+        "phase": 1,
+        "badge": "Kontrola pred 1. ťahom",
+        "title": "Overte ruku (Posture), Iniciatívu a ciele",
+        "action": "1. Skontrolujte počet Fate kariet v ruke: Attacker = 6, Recon = 5, Defender = 4.\n2. Karta Iniciatívy leží u určeného hráča (nepočíta sa do limitu ruky).\n3. Všetky jednotky stoja zdravou stranou nahor (max. 7 siluet/hex).",
+        "tip": "Z ruky hráte IBA hornú časť karty (Order alebo Action). Spodná časť (Event, Random Hex, 2k6) sa číta IBA pri otáčaní vrchnej karty balíčka!",
+        "image": "cc_fate_card",
+        "question": "Aktívny hráč začína 1. ťah. Čo chce urobiť?",
+        "choices": [
+          {
+            "label": "Zahrať Rozkaz (Order) z ruky",
+            "sub": "Fire, Move, Advance, Recover, Rout alebo Artillery",
+            "next": "cc-wt-order",
+            "primary": true
+          },
+          {
+            "label": "Pass & zahodiť nechcené karty",
+            "sub": "Do limitu národa (DE 6, US 5, UK 4, RU 3, IT 2, FR 1)",
+            "next": "cc-wt-end"
+          }
+        ]
+      },
+      "cc-wt-order": {
+        "phase": 2,
+        "badge": "Fáza Rozkazu (Order)",
+        "title": "Ktorý Rozkaz hrá aktívny hráč?",
+        "action": "Odhoď zahranú kartu lícom nahor a označ VŠETKY jednotky, ktoré aktivuješ (1 jednotka, alebo Veliteľ + priateľské jednotky v jeho Command Radiuse). Každá jednotka môže byť aktivovaná iba 1× za ťah!",
+        "tip": "Veliteľ v rovnakom hexe pridáva svoj Command k FP, Range, Move aj Morálke družstiev a tímov automaticky — aj keby nebol aktivovaný.",
+        "image": "cc_unit_anatomy",
+        "question": "Aký typ Rozkazu vyhodnocujete?",
+        "choices": [
+          {
+            "label": "Fire (Streľba)",
+            "sub": "Over LOS & Range, potom Attack vs Defense",
+            "next": "cc-wt-fire"
+          },
+          {
+            "label": "Move (Pohyb — pozor na Op Fire!)",
+            "sub": "Výdaj MP podľa terénu, súper môže prerušiť Op Fire",
+            "next": "cc-wt-move"
+          },
+          {
+            "label": "Advance (Postup o 1 hex → prípadne Melee)",
+            "sub": "Ignoruje MP, terén aj Op Fire!",
+            "next": "cc-wt-advance"
+          },
+          {
+            "label": "Recover / Rout / Artillery",
+            "sub": "Zotavenie, ústup zlomených alebo delostrelectvo",
+            "next": "cc-wt-other"
+          }
+        ]
+      },
+      "cc-wt-fire": {
+        "phase": 2,
+        "badge": "Rozkaz: Fire (Streľba)",
+        "title": "Spočítaj Attack Total vs Defense Total",
+        "action": "1. Over LOS (vzájomný) a Range. Ordnance (biely pásik) najprv hádže Targeting Roll (násobenie 2k6 > vzdialenosť + Hindrance).\n2. Attack Total = FP (+1 za každý ďalší kus vo Fire Group) + Command ±1 prevýšenie − najväčší Hindrance + 2k6 z balíčka.\n3. Obranca hádže Defense Total pre každú jednotku v cieli = Morálka + Command + najlepší Cover + 2k6.\n4. Výsledok: Attack > Defense = Break · Attack = Defense = Suppress · Attack < Defense = nič.",
+        "tip": "Padol červený rámik (Event!, Jammed!, Sniper!, Time!)? Okamžite POZASTAV útok, vyrieš CELÝ trigger (hody v ňom nespúšťajú ďalšie triggery) a až potom dokonči útok! Jammed! zlomí zbraň, ale útok nezruší!",
+        "image": "cc_weapons_los",
+        "question": "Chce aktívny hráč zahrať ďalší Rozkaz (ak má OB limit)?",
+        "choices": [
+          {
+            "label": "Áno, ďalší Rozkaz v tomto ťahu",
+            "sub": "Len s ešte neaktivovanými jednotkami",
+            "next": "cc-wt-order"
+          },
+          {
+            "label": "Nie → Koniec ťahu & dobranie kariet",
+            "sub": "Dober do limitu Posture",
+            "next": "cc-wt-end",
+            "primary": true
+          }
+        ]
+      },
+      "cc-wt-move": {
+        "phase": 2,
+        "badge": "Rozkaz: Move (Pohyb)",
+        "title": "Posúvaj jednotky po hexoch — súper môže hrať Op Fire",
+        "action": "1. Aktivované jednotky míňajú MP podľa terénu (vstup na Road pridá +1 MP!). Presun zbrane v rovnakom hexe stojí 1 MP.\n2. Po KAŽDOM vstupe do nového hexu má neaktívny hráč právo ako prvý zahrať Akciu (najmä Op Fire — max. 1 Op Fire na 1 výdaj MP).\n3. Ak pri Op Fire padne remíza (Attack = Defense), pohybujúca sa jednotka je rovno BROKEN (nie len Suppressed)!",
+        "tip": "Jednotky aktivované pre Op Fire môžu strieľať opakovane počas CELÉHO tohto Move rozkazu!",
+        "image": "cc_die_triggers",
+        "question": "Pohyb dokončený. Ako ďalej?",
+        "choices": [
+          {
+            "label": "Zahrať ďalší Rozkaz (ak dovoľuje OB)",
+            "sub": "S inými neaktivovanými jednotkami",
+            "next": "cc-wt-order"
+          },
+          {
+            "label": "Koniec ťahu & dobranie kariet",
+            "sub": "Dober do limitu Posture",
+            "next": "cc-wt-end",
+            "primary": true
+          }
+        ]
+      },
+      "cc-wt-advance": {
+        "phase": 2,
+        "badge": "Rozkaz: Advance & Melee",
+        "title": "Postup o 1 hex (bez Op Fire) → prípadné Melee",
+        "action": "1. Aktivované jednotky vstúpia do 1 susedného hexu — ignorujú MP, náklady terénu aj Op Fire.\n2. Ak vstúpili do hexu s nepriateľom, nasleduje MELEE:\n   • Najprv hrajú Ambush Akcie (neaktívny hráč prvý).\n   • Obaja spočítajú FP jednotiek (BEZ zbraní!) +1 za každé orámované FP + 2k6 (neaktívny hádže prvý).\n   • Nižší súčet je kompletne eliminovaný! Remíza = zomierajú obe strany (okrem Bunkra/Pillboxu).",
+        "tip": "Nezabudni pripísať VP za eliminované jednotky (Squad = 2, Team = 1, Leader = 1 + Command) a položiť ich na Casualty Track!",
+        "image": "cc_broken_units",
+        "question": "Advance / Melee dokončené. Ako ďalej?",
+        "choices": [
+          {
+            "label": "Zahrať ďalší Rozkaz",
+            "sub": "Ak máš OB limit",
+            "next": "cc-wt-order"
+          },
+          {
+            "label": "Koniec ťahu & dobranie kariet",
+            "sub": "Dober do limitu Posture",
+            "next": "cc-wt-end",
+            "primary": true
+          }
+        ]
+      },
+      "cc-wt-other": {
+        "phase": 2,
+        "badge": "Recover / Rout / Artillery",
+        "title": "Vyhodnotenie špeciálneho Rozkazu",
+        "action": "• Recover (1×/ťah): zmaž všetky Suppressed, potom za Broken hoď: hod < Morálka+Command+Cover = Rally.\n• Rout (1×/ťah): za Broken hoď Retreat Roll; ak hod > Morálka+Command+Cover → ustúpi o rozdiel hexov k vlastnej hrane.\n• Artillery Request: oprav Radio ALEBO Fire for Effect (Veliteľ v LOS → Spotting Round → Targeting Roll násobením 2k6 → drift kompasom → zásah 7 hexov).",
+        "tip": "Počas celého ťahu pamätaj na kartu Iniciatívy — kedykoľvek ju môžeš podať súperovi a vynútiť prehodenie kľúčového hodu!",
+        "image": "cc_track_markers",
+        "question": "Rozkaz dokončený. Ako ďalej?",
+        "choices": [
+          {
+            "label": "Koniec ťahu & dobranie kariet",
+            "sub": "Dober do limitu Posture",
+            "next": "cc-wt-end",
+            "primary": true
+          }
+        ]
+      },
+      "cc-wt-end": {
+        "phase": 4,
+        "badge": "Koniec ťahu & Kontrola Stacking",
+        "title": "Dober karty, skontroluj Stacking a odovzdaj ťah!",
+        "action": "1. Dober Fate karty do limitu svojho Posture (Attacker 6 / Recon 5 / Defender 4). Ak ti dôjde balíček → okamžite vykonaj 6 krokov Time!.\n2. Skontroluj Stacking (max. 7 siluet vojakov v 1 hexe; 1 bezplatný Deploy pred elimináciou).\n3. Všetky aktivácie končia — na ťahu je súper!",
+        "tip": "Pre ďalšie ťahy si prepni na „Počas hry & Pomôcky“, kde máš živý Tracker Času (6 krokov Time!), VP, Sudden Death aj Iniciatívy.",
+        "image": "cc_track_markers",
+        "isEnd": true,
+        "choices": [
+          {
+            "label": "Otvoriť Počas hry & Taktický Tracker",
+            "sub": "Čas, Sudden Death, VP, Iniciatíva & rýchle vzorce",
+            "actionTab": "play",
+            "primary": true
+          },
+          {
+            "label": "Reštartovať sprievodcu",
+            "sub": "Prejsť ťah znova",
+            "restart": true
+          }
+        ]
+      }
+    }
+  }
+}

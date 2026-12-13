@@ -1,5 +1,10 @@
 [
   {
+    "id": "combat-commander",
+    "title": "Combat Commander: Europe",
+    "file": "./data/combat-commander.json"
+  },
+  {
     "id": "dune-imperium-uprising",
     "title": "Dune: Imperium – Uprising",
     "file": "./data/dune-imperium-uprising.json"
