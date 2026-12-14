@@ -1170,68 +1170,199 @@ function renderSimulator(animate = false) {
   }
 }
 
-function renderZones() {
-  document.getElementById("zonesSectionTitle").textContent = localizeText(currentGame.zonesTitle || "3. Kľúčové mechaniky");
-  document.getElementById("zonesSectionDesc").textContent = localizeText(currentGame.zonesDesc || "");
-  const keys = Object.keys(currentGame.zones || {});
-  if (!currentGame.zones[activeZone] && keys.length) activeZone = keys[0];
+// ============================================================================
+// STEP-BY-STEP ILLUSTRATED COMPLETE RULES COURSE (Dized-style)
+// ============================================================================
+const COURSE_STORE_KEY = "rb_course_state_v1";
+let courseStateByGame = {};
+try { courseStateByGame = JSON.parse(localStorage.getItem(COURSE_STORE_KEY) || "{}"); } catch { courseStateByGame = {}; }
 
-  const grid = document.getElementById("zoneButtonsGrid");
-  grid.innerHTML = keys.map(k => {
-    const z = currentGame.zones[k];
-    return `<button type="button" data-zone="${escapeHtml(k)}" data-active="${k === activeZone}" class="zone-btn text-left p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] transition cursor-pointer space-y-1"><div class="font-bold text-sm">${escapeHtml(localizeText(z.title))}</div><p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(localizeText(z.shortDesc || ""))}</p></button>`;
-  }).join("");
-  grid.querySelectorAll("[data-zone]").forEach(btn => btn.addEventListener("click", () => { activeZone = btn.dataset.zone; renderZones(); }));
-
-  const z = currentGame.zones[activeZone];
-  if (!z) return;
-  const zoneImgKey = ((currentGame.mediaMap || {}).zones || {})[activeZone];
-  const panel = document.getElementById("zoneDetailPanel");
-  panel.innerHTML = `
-    <div class="grid grid-cols-1 ${zoneImgKey ? 'md:grid-cols-12' : ''} gap-4 items-start">
-      <div class="${zoneImgKey ? 'md:col-span-7' : ''} space-y-2">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="font-bold text-sm sm:text-base">${escapeHtml(localizeText(z.title))}</h3>
-          <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)]">${escapeHtml(localizeText(z.badge))}</span>
-        </div>
-        <ul class="space-y-1.5 text-xs sm:text-sm text-[var(--foreground)] list-disc pl-5 pt-1">${z.points.map(p => `<li>${linkifyGlossary(localizeText(p))}</li>`).join("")}</ul>
-      </div>
-      ${zoneImgKey ? `<div class="md:col-span-5">${figureCardHtml(zoneImgKey, false)}</div>` : ""}
-    </div>
-  `;
-  bindZoomButtons(panel);
+function saveCourseState() {
+  try { localStorage.setItem(COURSE_STORE_KEY, JSON.stringify(courseStateByGame)); } catch {}
 }
 
-function renderQuiz() {
-  const container = document.getElementById("quizContainer");
-  const items = currentGame.quiz || [];
-  const answers = getQuizMap();
-  let score = 0;
-  container.innerHTML = items.map((item, qi) => {
-    const chosen = answers[qi];
-    const answered = chosen !== undefined;
-    const isCorrect = answered && chosen === item.correct;
-    if (isCorrect) score++;
+function getCourseState() {
+  if (!courseStateByGame[currentGame.id]) {
+    courseStateByGame[currentGame.id] = { idx: 0, done: [] };
+  }
+  return courseStateByGame[currentGame.id];
+}
+
+function buildRulesCourseSteps() {
+  const chapters = currentGame.chapters || [];
+  const chMedia = (currentGame.mediaMap || {}).chapters || {};
+  const fallbackImgs = (currentGame.mediaMap || {}).quickVisuals || [];
+  const steps = [];
+  chapters.forEach((ch, cIdx) => {
+    const imgs = (chMedia[ch.id] && chMedia[ch.id].length) ? chMedia[ch.id] : (fallbackImgs.length ? [fallbackImgs[cIdx % fallbackImgs.length]] : []);
+    (ch.blocks || []).forEach((b, bIdx) => {
+      const imgKey = imgs.length ? imgs[bIdx % imgs.length] : null;
+      steps.push({
+        id: `${ch.id}__${bIdx}`,
+        chapterIdx: cIdx,
+        chapterId: ch.id,
+        chapterTitle: ch.title,
+        page: ch.page,
+        heading: b.heading,
+        text: b.text,
+        imgKey
+      });
+    });
+  });
+  return steps;
+}
+
+function findStepGlossaryChips(rawText) {
+  if (!glossaryRegex || !rawText) return [];
+  const seen = new Set();
+  const chips = [];
+  const matches = String(rawText).match(glossaryRegex) || [];
+  for (const m of matches) {
+    const gid = glossaryTermToId.get(m.toLowerCase());
+    if (!gid || seen.has(gid)) continue;
+    const entry = glossaryById.get(gid);
+    if (!entry) continue;
+    const exactImg = (currentLang === "cz" && entry.imgCz) ? entry.imgCz : entry.img;
+    if (!exactImg) continue;
+    seen.add(gid);
+    chips.push({ gid, title: localizeText(entry.title), en: entry.en, img: exactImg });
+    if (chips.length >= 6) break;
+  }
+  return chips;
+}
+
+function renderRulesCourse() {
+  const root = document.getElementById("rulesCourseRoot");
+  if (!root) return;
+  const steps = buildRulesCourseSteps();
+  if (!steps.length) {
+    root.innerHTML = "";
+    return;
+  }
+
+  const st = getCourseState();
+  if (st.idx < 0 || st.idx >= steps.length) st.idx = 0;
+  const doneSet = new Set(st.done || []);
+  const step = steps[st.idx];
+  const isDone = doneSet.has(step.id);
+  const isLast = st.idx === steps.length - 1;
+  const pct = Math.round((doneSet.size / steps.length) * 100);
+  const hasImg = step.imgKey && getImageObj(step.imgKey);
+  const localizedText = localizeText(step.text);
+  const chips = findStepGlossaryChips(localizedText);
+
+  // Build chapter jump pills with completion status
+  const chapters = currentGame.chapters || [];
+  const chPills = chapters.map((ch, cIdx) => {
+    const chSteps = steps.filter(s => s.chapterIdx === cIdx);
+    const firstIdx = steps.findIndex(s => s.chapterIdx === cIdx);
+    const allChDone = chSteps.length > 0 && chSteps.every(s => doneSet.has(s.id));
+    const isActiveCh = step.chapterIdx === cIdx;
+    const shortTitle = localizeText(ch.title).replace(/^\d+\.\s*/, "");
     return `
-      <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-2">
-        <div class="text-xs sm:text-sm font-semibold">${qi + 1}. ${escapeHtml(localizeText(item.q))}</div>
-        <div class="flex flex-col gap-1.5">
-          ${item.options.map((opt, oi) => {
-            let cls = "bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]";
-            if (answered) {
-              if (oi === item.correct) cls = "bg-[var(--success)]/15 border-[var(--success)] font-medium";
-              else if (oi === chosen) cls = "bg-[var(--error)]/15 border-[var(--error)]";
-            }
-            return `<button type="button" data-qi="${qi}" data-oi="${oi}" class="text-left text-xs px-3 py-2 rounded-lg border transition cursor-pointer ${cls}">${escapeHtml(localizeText(opt))}</button>`;
-          }).join("")}
-        </div>
-        ${answered ? `<div class="text-xs p-2.5 rounded-md ${isCorrect ? 'bg-[var(--success)]/10' : 'bg-[var(--warning)]/10'}"><strong>${isCorrect ? "Správne!" : "Pozor:"}</strong> ${linkifyGlossary(localizeText(item.explain))}</div>` : ""}
-      </div>
+      <button type="button" data-course-jump="${firstIdx}" data-active="${isActiveCh}" class="pill-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-full border transition cursor-pointer whitespace-nowrap ${isActiveCh ? '' : allChDone ? 'bg-[var(--success)]/12 border-[var(--success)]/40 text-[var(--foreground)]' : 'bg-[var(--background)] border-[var(--border)] hover:border-[var(--primary)]'}">
+        <span>${allChDone ? "✓" : `${cIdx + 1}.`}</span>
+        <span>${escapeHtml(shortTitle)}</span>
+      </button>
     `;
   }).join("");
-  document.getElementById("quizScoreBadge").textContent = `${score} / ${items.length} správne`;
-  container.querySelectorAll("button[data-qi]").forEach(btn => {
-    btn.addEventListener("click", () => { answers[Number(btn.dataset.qi)] = Number(btn.dataset.oi); renderQuiz(); });
+
+  root.innerHTML = `
+    <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-[var(--card-border)] pb-3">
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Krok za krokom · Kompletné pravidlá s ilustráciami</div>
+          <h2 class="text-base sm:text-lg font-bold">Interaktívny kurz pravidiel (${steps.length} krokov)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Prejdi si celé pravidlá postupne krok za krokom. Každé podčiarknuté slovo otvorí detail s obrázkom a EN názvom.</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-[var(--secondary)] border border-[var(--border)]">${doneSet.size} / ${steps.length} zvládnuté</span>
+          ${doneSet.size > 0 || st.idx > 0 ? `<button id="courseResetBtn" type="button" class="text-xs font-medium px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">Od začiatku</button>` : ""}
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="flex items-center gap-3">
+        <div class="flex-1 h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+          <div class="h-full bg-[var(--primary)] transition-all duration-300" style="width: ${Math.max(pct, Math.round(((st.idx + 1) / steps.length) * 100))}%"></div>
+        </div>
+        <span class="text-xs font-mono text-[var(--muted-foreground)] shrink-0">Krok ${st.idx + 1} / ${steps.length}</span>
+      </div>
+
+      <!-- Chapter Jump Stepper -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+        ${chPills}
+      </div>
+
+      <!-- Active Illustrated Lesson Card -->
+      <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-4 sm:p-5 space-y-4 fade-slide">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--primary)]/15 text-[var(--primary)]">${escapeHtml(localizeText(step.chapterTitle))}</span>
+              <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)]">${escapeHtml(step.page)}</span>
+            </div>
+            <h3 class="text-base sm:text-xl font-bold">${escapeHtml(localizeText(step.heading))}</h3>
+          </div>
+          ${isDone ? `<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--success)]/15 text-[var(--success)] border border-[var(--success)]/40">✓ Zvládnuté</span>` : ""}
+        </div>
+
+        <div class="grid grid-cols-1 ${hasImg ? 'md:grid-cols-12' : ''} gap-4 items-start">
+          <div class="${hasImg ? 'md:col-span-7' : ''} space-y-3">
+            <p class="text-xs sm:text-sm text-[var(--foreground)] whitespace-pre-line leading-relaxed">${linkifyGlossary(localizedText)}</p>
+            ${chips.length ? `
+              <div class="pt-2 border-t border-[var(--card-border)] space-y-1.5">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Komponenty &amp; pojmy v tomto kroku (klikni pre detail)</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${chips.map(c => `
+                    <button type="button" class="glossary-link !inline-flex items-center gap-1.5 !pr-2.5 !pl-1 !py-1 !rounded-lg !border !border-[var(--border)] !bg-[var(--card)] hover:!border-[var(--primary)] text-xs !no-underline" data-glossary-id="${escapeHtml(c.gid)}">
+                      <img src="${escapeHtml(c.img)}" alt="" class="w-6 h-6 object-contain rounded bg-[var(--secondary)] p-0.5 shrink-0" />
+                      <span class="font-semibold">${escapeHtml(c.title)}</span>
+                      ${c.en && c.en.toLowerCase() !== c.title.toLowerCase() ? `<span class="text-[10px] font-mono text-[var(--muted-foreground)]">(${escapeHtml(c.en)})</span>` : ""}
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+            ` : ""}
+          </div>
+          ${hasImg ? `<div class="md:col-span-5">${figureCardHtml(step.imgKey, false)}</div>` : ""}
+        </div>
+
+        <!-- Step Navigation Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--card-border)]">
+          <button id="coursePrevBtn" type="button" ${st.idx === 0 ? "disabled" : ""} class="text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg bg-[var(--secondary)] border border-[var(--border)] transition ${st.idx === 0 ? 'opacity-40 cursor-not-allowed' : 'hover:border-[var(--primary)] cursor-pointer'}">← Predchádzajúci krok</button>
+          <div class="flex flex-wrap items-center gap-2">
+            ${!isLast ? `
+              <button id="courseNextBtn" type="button" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">Zvládnuté &amp; Ďalší krok →</button>
+            ` : `
+              <button id="courseFinishBtn" type="button" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg bg-[var(--success)] text-white hover:opacity-90 transition cursor-pointer">✓ Dokončiť &amp; Spustiť 1. kolo →</button>
+            `}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  bindZoomButtons(root);
+  const resetBtn = root.querySelector("#courseResetBtn");
+  if (resetBtn) resetBtn.addEventListener("click", () => { st.idx = 0; st.done = []; saveCourseState(); renderRulesCourse(); });
+  root.querySelectorAll("[data-course-jump]").forEach(btn => {
+    btn.addEventListener("click", () => { st.idx = Number(btn.dataset.courseJump); saveCourseState(); renderRulesCourse(); });
+  });
+  const prevBtn = root.querySelector("#coursePrevBtn");
+  if (prevBtn) prevBtn.addEventListener("click", () => { if (st.idx > 0) { st.idx--; saveCourseState(); renderRulesCourse(); } });
+  const nextBtn = root.querySelector("#courseNextBtn");
+  if (nextBtn) nextBtn.addEventListener("click", () => {
+    if (!doneSet.has(step.id)) { doneSet.add(step.id); st.done = Array.from(doneSet); }
+    if (st.idx < steps.length - 1) st.idx++;
+    saveCourseState();
+    renderRulesCourse();
+  });
+  const finBtn = root.querySelector("#courseFinishBtn");
+  if (finBtn) finBtn.addEventListener("click", () => {
+    if (!doneSet.has(step.id)) { doneSet.add(step.id); st.done = Array.from(doneSet); }
+    saveCourseState();
+    switchTab("walkthrough");
   });
 }
 
@@ -2357,11 +2488,10 @@ function initAll() {
   renderHeaderAndSwitcher();
   renderWalkthrough();
   renderGoalBanner();
+  renderRulesCourse();
   renderSetup();
   renderSetupFigure();
   renderSimulator(false);
-  renderZones();
-  renderQuiz();
   renderBoardMap();
   renderComponentsGallery();
   renderCompanionTool();

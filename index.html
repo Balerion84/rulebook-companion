@@ -114,10 +114,13 @@
     <section id="panel-learn" class="hidden space-y-5 fade-slide">
       <div id="goalBanner" class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5"></div>
 
+      <!-- Step-by-Step Illustrated Complete Rules Course (Dized-style) -->
+      <div id="rulesCourseRoot" class="space-y-4"></div>
+
       <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--card-border)] pb-3">
           <div>
-            <h2 class="text-base font-bold">1. Interaktívna príprava hry (Setup)</h2>
+            <h2 class="text-base font-bold">Interaktívna príprava hry (Setup)</h2>
             <p class="text-xs text-[var(--muted-foreground)]">Vyber variant/počet hráčov a odklikaj prípravu priamo pri stole.</p>
           </div>
           <div id="setupModeButtons" class="flex flex-wrap items-center gap-1.5 bg-[var(--secondary)] p-1 rounded-lg border border-[var(--border)] self-start sm:self-auto"></div>
@@ -134,26 +137,6 @@
       </div>
 
       <div id="simulatorContainer" class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-4"></div>
-
-      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-4">
-        <div class="border-b border-[var(--card-border)] pb-3">
-          <h2 id="zonesSectionTitle" class="text-base font-bold">3. Kľúčové mechaniky</h2>
-          <p id="zonesSectionDesc" class="text-xs text-[var(--muted-foreground)]"></p>
-        </div>
-        <div id="zoneButtonsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
-        <div id="zoneDetailPanel" class="rounded-lg bg-[var(--secondary)] border border-[var(--border)] p-4 text-sm space-y-3"></div>
-      </div>
-
-      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-4">
-        <div class="flex items-center justify-between border-b border-[var(--card-border)] pb-3">
-          <div>
-            <h2 class="text-base font-bold">4. Rýchly test pravidiel (5 najčastejších chýb)</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Over si za 1 minútu, či ťa počas hry neprekvapí žiadna záludnosť.</p>
-          </div>
-          <span id="quizScoreBadge" class="text-xs font-mono px-2.5 py-1 rounded-full bg-[var(--secondary)] border border-[var(--border)]">0 / 5</span>
-        </div>
-        <div id="quizContainer" class="space-y-3"></div>
-      </div>
     </section>
 
     <!-- TAB: INTERACTIVE BOARD MAP -->
@@ -328,6 +311,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=6" defer></script>
+  <script src="./app.js?v=7" defer></script>
 </body>
 </html>
