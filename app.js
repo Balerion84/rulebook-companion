@@ -501,6 +501,16 @@ function escapeRegex(str) {
   return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+function openDirectLightbox(src, title, caption = "") {
+  if (!src) return;
+  document.getElementById("lightboxTitle").textContent = title || "";
+  document.getElementById("lightboxCaption").textContent = caption || "";
+  const el = document.getElementById("lightboxImg");
+  el.src = src;
+  el.alt = title || "";
+  document.getElementById("imageLightbox").classList.remove("hidden");
+}
+
 function buildGlossaryIndex() {
   glossaryById = new Map();
   glossaryTermToId = new Map();
@@ -534,6 +544,8 @@ function buildGlossaryIndex() {
         ref: s.group || "Herný plán",
         terms,
         summary: `Náklad: ${s.cost || "Zadarmo"}${s.req ? ` · Podmienka: ${s.req}` : ""}\nEfekt: ${s.effect}`,
+        img: `./assets/${currentGame.id}/spaces_en/${s.id}.webp`,
+        imgCz: `./assets/${currentGame.id}/spaces_cz/${s.id}.webp`,
         spaceId: s.id
       });
     });
@@ -606,11 +618,22 @@ function openGlossaryModal(gid) {
     enEl.classList.add("hidden");
   }
 
-  // Media preview (Component thumbnail or Rulebook diagram)
+  // Media preview: 1) Exact cutout (entry.img / imgCz) -> 2) Component thumbnail -> 3) Diagram
   const mediaEl = document.getElementById("glossModalMedia");
   const compObj = entry.compId ? (currentGame.components || []).find(c => c.id === entry.compId) : null;
   const imgObj = entry.imgKey ? getImageObj(entry.imgKey) : null;
-  if (compObj && compObj.img) {
+  const exactImg = (currentLang === "cz" && entry.imgCz) ? entry.imgCz : entry.img;
+  if (exactImg) {
+    const label = entry.en ? `${localizeText(entry.title)} (EN: ${entry.en})` : localizeText(entry.title);
+    mediaEl.innerHTML = `
+      <button type="button" id="glossExactZoomBtn" class="group relative w-full rounded-xl overflow-hidden bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer flex items-center justify-center p-2.5 min-h-[120px] max-h-52">
+        <img src="${escapeHtml(exactImg)}" alt="${escapeHtml(label)}" class="max-h-44 max-w-full object-contain rounded-lg transition-transform duration-200 group-hover:scale-[1.03]" />
+        <span class="absolute bottom-2 right-2 text-[11px] px-2 py-0.5 rounded-md bg-black/75 text-white">${escapeHtml(t("zoom"))}</span>
+      </button>
+    `;
+    mediaEl.querySelector("#glossExactZoomBtn").addEventListener("click", () => openDirectLightbox(exactImg, label, `${entry.type || ""}${entry.ref ? ` · ${entry.ref}` : ""}`));
+    mediaEl.classList.remove("hidden");
+  } else if (compObj && compObj.img) {
     mediaEl.innerHTML = `
       <div class="flex items-center gap-3 p-2.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)]">
         <img src="${escapeHtml(compObj.img)}" alt="${escapeHtml(compObj.name)}" class="w-20 h-16 object-contain rounded-lg bg-[var(--background)] p-1 shrink-0" />

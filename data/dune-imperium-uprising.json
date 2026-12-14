@@ -2471,7 +2471,8 @@
       ],
       "summary": "Kým stojí Shield Wall, Piesočné červy NEMÔŽU vstúpiť do chránených lokácií (Arrakeen, Spice Refinery, Imperial Basin). Zničíš ho kartou Family Atomics alebo poľom Test Station!",
       "imgKey": "dune_shield_wall",
-      "chapterId": "dune-ch-combat"
+      "chapterId": "dune-ch-combat",
+      "img": "./assets/dune-imperium-uprising/components/shield_wall.webp"
     },
     {
       "id": "dune-worms",
@@ -2492,7 +2493,8 @@
       ],
       "summary": "Každý červ má bojovú silu 3 a ZDVОJNÁSOBUJE (2×) všetky tvoje odmeny z Konfliktu! Na ich privolanie potrebuješ Maker Hooks (z poľa Sietch Tabr). Po Konflikte sa vracajú do zásoby.",
       "imgKey": "dune_combat_battle_icons",
-      "chapterId": "dune-ch-combat"
+      "chapterId": "dune-ch-combat",
+      "img": "./assets/dune-imperium-uprising/components/sandworms.webp"
     },
     {
       "id": "dune-spies",
@@ -2513,7 +2515,8 @@
       ],
       "summary": "Umiestňujú sa na prázdne kruhy (stanovištia) medzi poliami. Odvolaním vlastného Špióna môžeš: 1) Vstúpiť na obsadené pole (Infiltrate), ALEBO 2) Potiahnuť 1 kartu pri návšteve priľahlého poľa.",
       "imgKey": "dune_spies_post",
-      "chapterId": "dune-ch-spies"
+      "chapterId": "dune-ch-spies",
+      "img": "./assets/dune-imperium-uprising/components/spies.webp"
     },
     {
       "id": "dune-contracts",
@@ -2548,7 +2551,9 @@
       ],
       "summary": "Získava sa na poli Swordmaster za 8 Solari. Natrvalo ti odomkne 3. Agenta na každé zostávajúce kolo hry!",
       "spaceId": "swordmaster",
-      "chapterId": "dune-ch-agent"
+      "chapterId": "dune-ch-agent",
+      "img": "./assets/dune-imperium-uprising/spaces_en/swordmaster.webp",
+      "imgCz": "./assets/dune-imperium-uprising/spaces_cz/swordmaster.webp"
     },
     {
       "id": "dune-high-council",
@@ -2564,7 +2569,9 @@
       ],
       "summary": "Za 5 Solari získaš kreslo vo Vysokej rade — natrvalo +2 Presvedčivosti (Persuasion) v každej Reveal fáze!",
       "spaceId": "high-council",
-      "chapterId": "dune-ch-agent"
+      "chapterId": "dune-ch-agent",
+      "img": "./assets/dune-imperium-uprising/spaces_en/high-council.webp",
+      "imgCz": "./assets/dune-imperium-uprising/spaces_cz/high-council.webp"
     },
     {
       "id": "dune-hagal",
@@ -2602,7 +2609,8 @@
       ],
       "summary": "Tajné karty rozdelené na Plot (počas ťahu), Combat (v boji) a Endgame (na konci hry). Môžu zvrátiť Konflikt aj poradie bodov!",
       "imgKey": "dune_factions_intrigue",
-      "chapterId": "dune-ch-concepts"
+      "chapterId": "dune-ch-concepts",
+      "img": "./assets/dune-imperium-uprising/components/intrigue_cards.webp"
     },
     {
       "id": "dune-alliance",
@@ -2621,7 +2629,8 @@
       ],
       "summary": "Na 2. poli frakcie získaš 1★ (o ktorý prídeš pri poklese pod 2). Na 4. poli získaš Žeton aliancie (+1★), ktorý ti môže súper prebrať, ak ťa predbehne!",
       "imgKey": "dune_factions_intrigue",
-      "chapterId": "dune-ch-concepts"
+      "chapterId": "dune-ch-concepts",
+      "img": "./assets/dune-imperium-uprising/components/alliance_tokens.webp"
     }
   ]
 }

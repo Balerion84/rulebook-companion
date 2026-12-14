@@ -1058,7 +1058,8 @@
       ],
       "summary": "Určuje limit ruky Fate kariet: Attacker = 6 kariet, Recon = 5 kariet, Defender = 4 karty. Karta Iniciatívy sa NIKDY nepočíta do limitu ruky.",
       "imgKey": "cc_fate_card",
-      "chapterId": "cc-ch-fate"
+      "chapterId": "cc-ch-fate",
+      "img": "./assets/combat-commander/components/fate_card.webp"
     },
     {
       "id": "cc-initiative",
@@ -1073,7 +1074,8 @@
       ],
       "summary": "Držiteľ karty vyhráva všetky remízy (napr. VP = 0). Kedykoľvek ju môžeš odovzdať súperovi, aby si vynútil prehodenie jedného Fate hodu (svojho alebo súperovho)!",
       "compId": "cc-comp-attack",
-      "chapterId": "cc-ch-fate"
+      "chapterId": "cc-ch-fate",
+      "img": "./assets/combat-commander/components/attack_total.webp"
     },
     {
       "id": "cc-stacking",
@@ -1087,7 +1089,8 @@
       ],
       "summary": "Na 1 hexe môže byť max. 7 siluet vojakov (Squad = 3, Team = 2, Leader = 1). Pri prekročení na konci ťahu máš 1 bezplatný Deploy do susedného hexu, zvyšok sa eliminuje!",
       "compId": "cc-comp-healthy",
-      "chapterId": "cc-ch-units"
+      "chapterId": "cc-ch-units",
+      "img": "./assets/combat-commander/components/squad_healthy.webp"
     },
     {
       "id": "cc-broken",
@@ -1102,7 +1105,8 @@
       "summary": "Suppressed = znížená efektivita, zmizne pri Recover. Broken = otočený žetón na slabšiu stranu, nemôže útočiť a ďalší Break ju ELIMINUJE (pridá stratu na Casualty Track).",
       "imgKey": "cc_broken_units",
       "compId": "cc-comp-broken",
-      "chapterId": "cc-ch-units"
+      "chapterId": "cc-ch-units",
+      "img": "./assets/combat-commander/components/squad_broken.webp"
     },
     {
       "id": "cc-surrender",
@@ -1116,7 +1120,8 @@
       ],
       "summary": "Každá eliminovaná jednotka posúva ukazovateľ strát. Keď straty dosiahnu žetón Surrender, strana sa okamžite vzdáva a prehráva scenár!",
       "compId": "cc-comp-surrender",
-      "chapterId": "cc-ch-seq"
+      "chapterId": "cc-ch-seq",
+      "img": "./assets/combat-commander/components/surrender_marker.webp"
     }
   ]
 }

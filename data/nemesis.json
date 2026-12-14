@@ -1188,7 +1188,8 @@
       ],
       "summary": "Akcia miestnosti: Tajne skontroluj kartu Súradníc ALEBO nastav Cieľ (A–D). Cieľ sa nedá zmeniť, ak už niekto hibernuje alebo je v Kokpite votrelec. Nedá sa tu hľadať.",
       "compId": "nem-comp-board",
-      "chapterId": "nem-ch-rooms"
+      "chapterId": "nem-ch-rooms",
+      "img": "./assets/nemesis/glossary/cockpit.webp"
     },
     {
       "id": "hibernatorium",
@@ -1204,7 +1205,8 @@
       ],
       "summary": "Štartovná miestnosť posádky. Akcia miestnosti (len na modrých poliach Času 8–1 a bez votrelca): hoď na Hluk — ak nepríde votrelec, bezpečne hibernuješ do konca hry. Kým niekto hibernuje, nedá sa zmeniť Cieľ ani zapnúť Autodeštrukcia.",
       "compId": "nem-comp-board",
-      "chapterId": "nem-ch-rooms"
+      "chapterId": "nem-ch-rooms",
+      "img": "./assets/nemesis/glossary/hibernatorium.webp"
     },
     {
       "id": "engines",
@@ -1224,7 +1226,8 @@
       ],
       "summary": "Akcia miestnosti: tajne pozri vrchný žetón motora (Working / Damaged). Oprava/sabotáž vyžaduje akciu Oprava alebo Náradie (funguje aj pri Poruche v miestnosti!). Na prežitie hyperskoku musia fungovať aspoň 2 z 3 Motorov.",
       "compId": "nem-comp-engines-pods",
-      "chapterId": "nem-ch-rooms"
+      "chapterId": "nem-ch-rooms",
+      "img": "./assets/nemesis/glossary/engines.webp"
     },
     {
       "id": "armory",
@@ -1239,7 +1242,8 @@
       ],
       "summary": "Akcia miestnosti: Pridaj 2 žetóny nábojov do 1 svojej Energetickej zbrane (max. do jej kapacity). Nedobíja klasické strelné zbrane!",
       "compId": "nem-comp-rooms",
-      "chapterId": "nem-ch-rooms"
+      "chapterId": "nem-ch-rooms",
+      "img": "./assets/nemesis/glossary/armory.webp"
     },
     {
       "id": "comms-room",
@@ -1255,7 +1259,8 @@
       ],
       "summary": "Akcia miestnosti (Send a Signal): Polož stavový žetón na pole Signálu na svojej doske postavy. Vyžadované pre niektoré tajné ciele.",
       "compId": "nem-comp-rooms",
-      "chapterId": "nem-ch-rooms"
+      "chapterId": "nem-ch-rooms",
+      "img": "./assets/nemesis/glossary/comms-room.webp"
     },
     {
       "id": "emergency-room",
@@ -1270,7 +1275,8 @@
       ],
       "summary": "Akcia miestnosti: Ošetri (Dress) všetky svoje Ťažké zranenia ALEBO Vylieč (Heal) 1 ošetrené Ťažké zranenie ALEBO vylieč všetky Ľahké zranenia.",
       "compId": "nem-comp-rooms",
-      "chapterId": "nem-ch-rooms"
+      "chapterId": "nem-ch-rooms",
+      "img": "./assets/nemesis/glossary/emergency-room.webp"
     },
     {
       "id": "evacuation-section",
@@ -1286,7 +1292,8 @@
       ],
       "summary": "Akcia miestnosti: Ak je v tejto sekcii odomknutý Záchranný modul s voľným miestom (a v miestnosti nie je votrelec), hoď na Hluk. Ak nepríde votrelec, nastúp do modulu (môžeš hneď odštartovať alebo čakať).",
       "compId": "nem-comp-engines-pods",
-      "chapterId": "nem-ch-rooms"
+      "chapterId": "nem-ch-rooms",
+      "img": "./assets/nemesis/glossary/evacuation-section.webp"
     },
     {
       "id": "fire-control",
@@ -1301,7 +1308,8 @@
       ],
       "summary": "Akcia miestnosti: Vyber ľubovoľnú 1 miestnosť na lodi — odstráň z nej žetón Ohňa (ak tam je) a VŠETCI votrelci v nej okamžite utečú náhodným smerom (1 karta Udalosti za každého)! Funguje aj v miestnosti bez ohňa.",
       "compId": "nem-comp-rooms",
-      "chapterId": "nem-ch-rooms"
+      "chapterId": "nem-ch-rooms",
+      "img": "./assets/nemesis/glossary/fire-control.webp"
     },
     {
       "id": "generator",
@@ -1317,7 +1325,8 @@
       ],
       "summary": "Akcia miestnosti: Spusti alebo zastav Sekvenciu Autodeštrukcie (polož žetón na zelené pole 6). Nedá sa spustiť, ak už niekto hibernuje; na žltých poliach (3–1) sa už nedá zastaviť.",
       "compId": "nem-comp-rooms",
-      "chapterId": "nem-ch-rooms"
+      "chapterId": "nem-ch-rooms",
+      "img": "./assets/nemesis/glossary/generator.webp"
     },
     {
       "id": "laboratory",
@@ -1333,7 +1342,8 @@
       ],
       "summary": "Akcia miestnosti: Ak je v miestnosti Objekt (Mŕtvola postavy, Mršina votrelca alebo Vajce), odhaľ príslušnú kartu Slabiny votrelca na Doske votrelcov. Objekt sa po výskume nezahadzuje.",
       "compId": "nem-comp-rooms",
-      "chapterId": "nem-ch-rooms"
+      "chapterId": "nem-ch-rooms",
+      "img": "./assets/nemesis/glossary/laboratory.webp"
     },
     {
       "id": "nest",
@@ -1349,7 +1359,8 @@
       ],
       "summary": "Akcia miestnosti: Vezmi 1 Vajce z Dosky votrelcov (Ťažký predmet) a hoď na Hluk. Nedá sa tu hľadať ani položiť Porucha. Keď v Hniezde nezostanú žiadne Vajcia, je zničené! Ničenie Vajec bojom zblízka nedáva Kontamináciu, ale vyžaduje hod na Hluk.",
       "compId": "nem-comp-rooms",
-      "chapterId": "nem-ch-rooms"
+      "chapterId": "nem-ch-rooms",
+      "img": "./assets/nemesis/glossary/nest.webp"
     },
     {
       "id": "storage",
@@ -1364,7 +1375,8 @@
       ],
       "summary": "Akcia miestnosti: Potiahni 2 karty z balíčka predmetov ľubovoľnej farby (Červený, Žltý alebo Zelený). 1 si nechaj, druhú daj na spodok balíčka.",
       "compId": "nem-comp-rooms",
-      "chapterId": "nem-ch-rooms"
+      "chapterId": "nem-ch-rooms",
+      "img": "./assets/nemesis/glossary/storage.webp"
     },
     {
       "id": "surgery",
@@ -1381,7 +1393,8 @@
       ],
       "summary": "Akcia miestnosti: Naskenuj VŠETKY svoje karty Kontaminácie (ruka, balíček, odhadzovací) a ODSTRÁŇ všetky INFECTED aj Larvu na doske! Potom utrpíš 1 Ľahké zranenie, zamiešaš všetky karty do balíčka a okamžite dáš Pass.",
       "compId": "nem-comp-rooms",
-      "chapterId": "nem-ch-rooms"
+      "chapterId": "nem-ch-rooms",
+      "img": "./assets/nemesis/glossary/surgery.webp"
     },
     {
       "id": "airlock-control",
@@ -1396,7 +1409,8 @@
       ],
       "summary": "Akcia miestnosti: Vyber ľubovoľnú inú Žltú miestnosť bez zničených dverí — automaticky zavri všetky jej dvere a polož žetón Airlock. Ak ostanú všetky dvere zavreté na konci Fázy hráčov, všetko dnu (postavy, votrelci aj Oheň) zomrie/zmizne!",
       "compId": "nem-comp-rooms",
-      "chapterId": "nem-ch-rooms"
+      "chapterId": "nem-ch-rooms",
+      "img": "./assets/nemesis/glossary/airlock-control.webp"
     },
     {
       "id": "cabins",
@@ -1413,7 +1427,8 @@
       ],
       "summary": "Pasívna schopnosť miestnosti (Catch a Breath): Ak začínaš nové kolo v Kajutách bez votrelca a bez Poruchy, doberieš si 1 dodatočnú akčnú kartu (do 6 namiesto 5).",
       "compId": "nem-comp-rooms",
-      "chapterId": "nem-ch-rooms"
+      "chapterId": "nem-ch-rooms",
+      "img": "./assets/nemesis/glossary/cabins.webp"
     },
     {
       "id": "canteen",
@@ -1428,7 +1443,8 @@
       ],
       "summary": "Akcia miestnosti: Vylieč 1 Ľahké zranenie. Navyše môžeš naskenovať všetky karty Kontaminácie v ruke a odstrániť neinfikované (INFECTED ostáva a dá ti Larvu!).",
       "compId": "nem-comp-rooms",
-      "chapterId": "nem-ch-rooms"
+      "chapterId": "nem-ch-rooms",
+      "img": "./assets/nemesis/glossary/canteen.webp"
     },
     {
       "id": "command-center",
@@ -1443,7 +1459,8 @@
       ],
       "summary": "Akcia miestnosti: Vyber ľubovoľnú 1 miestnosť na lodi a otvor alebo zavri ľubovoľné dvere v chodbách k nej pripojených.",
       "compId": "nem-comp-rooms",
-      "chapterId": "nem-ch-rooms"
+      "chapterId": "nem-ch-rooms",
+      "img": "./assets/nemesis/glossary/command-center.webp"
     },
     {
       "id": "engine-control",
@@ -1457,7 +1474,8 @@
       ],
       "summary": "Akcia miestnosti: Tajne skontroluj stav všetkých 3 Motorov (funguje aj pri Poruche v strojovniach). Nedá sa tu meniť stav motorov.",
       "compId": "nem-comp-rooms",
-      "chapterId": "nem-ch-rooms"
+      "chapterId": "nem-ch-rooms",
+      "img": "./assets/nemesis/glossary/engine-control.webp"
     },
     {
       "id": "hatch-control",
@@ -1472,7 +1490,8 @@
       ],
       "summary": "Akcia miestnosti: Zamkni alebo odomkni 1 Záchranný modul (otoč jeho žetón na stranu Locked / Unlocked).",
       "compId": "nem-comp-rooms",
-      "chapterId": "nem-ch-rooms"
+      "chapterId": "nem-ch-rooms",
+      "img": "./assets/nemesis/glossary/hatch-control.webp"
     },
     {
       "id": "monitoring-room",
@@ -1487,7 +1506,8 @@
       ],
       "summary": "Akcia miestnosti: Tajne sa pozri na 1 nepreskúmanú miestnosť a jej žetón Prieskumu. Nemusíš ostatným povedať pravdu.",
       "compId": "nem-comp-rooms",
-      "chapterId": "nem-ch-rooms"
+      "chapterId": "nem-ch-rooms",
+      "img": "./assets/nemesis/glossary/monitoring-room.webp"
     },
     {
       "id": "slime-room",
@@ -1502,7 +1522,8 @@
       ],
       "summary": "Pasívny efekt: Keď vstúpiš do tejto miestnosti, automaticky dostaneš žetón Slizu (Slime). Nedá sa tu hľadať ani položiť Porucha.",
       "compId": "nem-comp-rooms",
-      "chapterId": "nem-ch-rooms"
+      "chapterId": "nem-ch-rooms",
+      "img": "./assets/nemesis/glossary/slime-room.webp"
     },
     {
       "id": "shower-room",
@@ -1517,7 +1538,8 @@
       ],
       "summary": "Akcia miestnosti: Zmy zo seba žetón Slizu (Slime). Navyše môžeš naskenovať karty Kontaminácie v ruke a odstrániť neinfikované. Sprchy NEHASIA Oheň v miestnosti!",
       "compId": "nem-comp-rooms",
-      "chapterId": "nem-ch-rooms"
+      "chapterId": "nem-ch-rooms",
+      "img": "./assets/nemesis/glossary/shower-room.webp"
     },
     {
       "id": "intruder-bag",
@@ -1535,7 +1557,8 @@
       ],
       "summary": "Obsahuje žetóny votrelcov na ťahanie pri Encounteri a vo Fáze udalostí (Krok 8 — Vývoj vaku). Štart: 1 Blank, 4 Larvy, 1 Plazivec, 1 Kráľovná + (3 + počet hráčov) Dospelých.",
       "compId": "nem-comp-scanner-bag",
-      "chapterId": "nem-ch-flow"
+      "chapterId": "nem-ch-flow",
+      "img": "./assets/nemesis/glossary/intruder-bag.webp"
     },
     {
       "id": "noise-roll",
@@ -1554,7 +1577,8 @@
       ],
       "summary": "Hádžeš d10 LEN pri vstupe do PRÁZDNEJ miestnosti (bez hráča a votrelca). 1–4 = polož Hluk do danej chodby (ak tam už je → Encounter!). Danger = prídu susední votrelci alebo Hluk do všetkých prázdnych chodieb. Ticho (X) = nič (so Slizom = Danger!).",
       "imgKey": "nem_noise_roll",
-      "chapterId": "nem-ch-noise"
+      "chapterId": "nem-ch-noise",
+      "img": "./assets/nemesis/glossary/noise-roll.webp"
     },
     {
       "id": "danger",
@@ -1586,7 +1610,8 @@
       ],
       "summary": "Postavy nimi nemôžu chodiť (len Mechanik / Plány). Majú 1 spoločné pole Hluku pre celú loď! Ak do nich vstúpi votrelec, zahoď jeho zranenia, odstráň figúrku a vráť žetón do Vaku.",
       "imgKey": "nem_noise_roll",
-      "chapterId": "nem-ch-noise"
+      "chapterId": "nem-ch-noise",
+      "img": "./assets/nemesis/glossary/tech-corridors.webp"
     },
     {
       "id": "encounter",
@@ -1628,7 +1653,8 @@
       "summary": "Idú na odhadzovací balíček, neplatia ceny akcií, ale počítajú sa proti Prekvapivému útoku. Červená fólia Skenera odhaľuje text INFECTED. Pri INFECTED (mimo Operácie/Protijedu) dostaneš Larvu na dosku; na konci hry pri INFECTED ťaháš 4 karty z celého balíčka!",
       "compId": "nem-comp-action-contam",
       "imgKey": "nem_combat_wounds",
-      "chapterId": "nem-ch-wounds"
+      "chapterId": "nem-ch-wounds",
+      "img": "./assets/nemesis/glossary/contamination.webp"
     },
     {
       "id": "larva",
@@ -1645,7 +1671,8 @@
       ],
       "summary": "Zomrie po 1 zranení. Pri útoku Larvy sa NEŤAHÁ karta Útoku — namiesto toho platí INFEST: Larva vlezie na tvoju dosku postavy a dostaneš 1 kartu Kontaminácie! Ak už Larvu máš a naskenuješ ďalšie INFECTED → smrť + Plazivec.",
       "compId": "nem-comp-intruders",
-      "chapterId": "nem-ch-combat"
+      "chapterId": "nem-ch-combat",
+      "img": "./assets/nemesis/glossary/larva.webp"
     },
     {
       "id": "creeper",
@@ -1661,7 +1688,8 @@
       ],
       "summary": "Kontrola smrti: 1 karta Útoku votrelca. Vo Vývoji vaku sa Plazivec vyradí a nahradí 1 Ploditeľom (Breeder).",
       "compId": "nem-comp-intruders",
-      "chapterId": "nem-ch-combat"
+      "chapterId": "nem-ch-combat",
+      "img": "./assets/nemesis/glossary/creeper.webp"
     },
     {
       "id": "adult",
@@ -1678,7 +1706,8 @@
       ],
       "summary": "Najbežnejší votrelec (8 figúrok). Kontrola smrti: 1 karta Útoku. Vo Vývoji vaku: všetci hráči mimo boja hádžu na Hluk a žetón sa vráti do Vaku.",
       "compId": "nem-comp-intruders",
-      "chapterId": "nem-ch-combat"
+      "chapterId": "nem-ch-combat",
+      "img": "./assets/nemesis/glossary/adult.webp"
     },
     {
       "id": "breeder",
@@ -1694,7 +1723,8 @@
       ],
       "summary": "Silný votrelec! Pri kontrole smrti ťaháš 2 karty Útoku a sčítavaš ikony krvi (utečie, ak je šípka na ktorejkoľvek z nich). Vo Vývoji vaku: všetci mimo boja hádžu na Hluk.",
       "compId": "nem-comp-intruders",
-      "chapterId": "nem-ch-combat"
+      "chapterId": "nem-ch-combat",
+      "img": "./assets/nemesis/glossary/breeder.webp"
     },
     {
       "id": "queen",
@@ -1710,7 +1740,8 @@
       ],
       "summary": "Najsilnejší votrelec (2 karty Útoku pri kontrole smrti!). Vo Vývoji vaku: ak je niekto v Hniezde → Encounter s Kráľovnou, inak +1 Vajce na Dosku votrelcov.",
       "compId": "nem-comp-intruders",
-      "chapterId": "nem-ch-combat"
+      "chapterId": "nem-ch-combat",
+      "img": "./assets/nemesis/glossary/queen.webp"
     },
     {
       "id": "blank-token",
@@ -1725,7 +1756,8 @@
       ],
       "summary": "Pri Encounteri: polož Hluk do všetkých chodieb pri miestnosti (ak bol posledný, pridaj 1 Dospelého) a vráť ho. Vo Vývoji vaku (Krok 8): VŽDY pridaj 1 Dospelého do Vaku a Blank vráť!",
       "compId": "nem-comp-intruder-tokens",
-      "chapterId": "nem-ch-flow"
+      "chapterId": "nem-ch-flow",
+      "img": "./assets/nemesis/glossary/blank-token.webp"
     },
     {
       "id": "fire-marker",
@@ -1744,7 +1776,8 @@
       ],
       "summary": "Koniec ťahu postavy v Ohni = 1 Ľahké zranenie. Vo Fáze udalostí dostane 1 zranenie každý votrelec v Ohni (+ zničí 1 Vajce). Ak treba položiť 9. Oheň (zásoba 8 ks je prázdna) → LOĎ VYBUCHNE!",
       "compId": "nem-comp-markers",
-      "chapterId": "nem-ch-markers"
+      "chapterId": "nem-ch-markers",
+      "img": "./assets/nemesis/glossary/fire-marker.webp"
     },
     {
       "id": "malfunction",
@@ -1761,7 +1794,8 @@
       ],
       "summary": "Zablokuje Akciu miestnosti a Počítač (Hľadanie funguje; stav Motorov neovplyvňuje!). Nemôže ísť do Hniezda ani Miestnosti so slizom. Ak treba položiť 9. Poruchu → LOĎ STRATÍ INTEGRITU A VYBUCHNE!",
       "compId": "nem-comp-markers",
-      "chapterId": "nem-ch-markers"
+      "chapterId": "nem-ch-markers",
+      "img": "./assets/nemesis/glossary/malfunction.webp"
     },
     {
       "id": "slime-marker",
@@ -1776,7 +1810,8 @@
       ],
       "summary": "Kým máš na doske žetón Slizu, každé Ticho (X) na kocke Hluku aj žetóne Prieskumu sa mení na DANGER! Zbavíš sa ho v Sprchách (Shower Room) alebo kartou Oblečenie (Clothes).",
       "compId": "nem-comp-markers",
-      "chapterId": "nem-ch-markers"
+      "chapterId": "nem-ch-markers",
+      "img": "./assets/nemesis/glossary/slime-marker.webp"
     },
     {
       "id": "doors",
@@ -1794,7 +1829,8 @@
       ],
       "summary": "Stojaci žetón = Zavreté (blokujú pohyb postáv, granáty aj votrelcov — votrelec sa nepohne a dvere zničí; NEBLOKUJÚ Hluk!). Ležiaci žetón = Zničené (priechodné navždy).",
       "compId": "nem-comp-markers",
-      "chapterId": "nem-ch-markers"
+      "chapterId": "nem-ch-markers",
+      "img": "./assets/nemesis/glossary/doors.webp"
     },
     {
       "id": "escape-pods",
@@ -1812,7 +1848,8 @@
       ],
       "summary": "Štartujú ZAMKNUTÉ (1–2P: 2 ks, 3–4P: 3 ks, 5P: 4 ks). Automaticky sa odomknú pri 1. smrti postavy alebo na žltom poli Autodeštrukcie. Každý odvezie až 2 postavy (ako keby doleteli na Zem).",
       "compId": "nem-comp-engines-pods",
-      "chapterId": "nem-ch-rooms"
+      "chapterId": "nem-ch-rooms",
+      "img": "./assets/nemesis/glossary/escape-pods.webp"
     },
     {
       "id": "self-destruct",
@@ -1828,7 +1865,8 @@
       ],
       "summary": "Spúšťa/zastavuje sa v Generátore (pole 6→0). Posúva sa každú Fázu udalostí spolu s Časom. Na žltých poliach (3–1) sa už NEDÁ zastaviť a odomknú sa všetky Záchranné moduly. Na lebke (0) loď vybuchne!",
       "imgKey": "nem_setup_board",
-      "chapterId": "nem-ch-rooms"
+      "chapterId": "nem-ch-rooms",
+      "img": "./assets/nemesis/glossary/self-destruct.webp"
     },
     {
       "id": "serious-wound",
@@ -1847,7 +1885,8 @@
       ],
       "summary": "3. Ľahké zranenie sa mení na 1 Ťažké zranenie (karta s negatívnym efektom). Ošetrenie (Dress) zruší efekt, ale rana sa stále počíta. Pri 3 Ťažkých zraneniach ťa akékoľvek ďalšie (aj Ľahké!) okamžite zabije.",
       "compId": "nem-comp-items-events",
-      "chapterId": "nem-ch-wounds"
+      "chapterId": "nem-ch-wounds",
+      "img": "./assets/nemesis/glossary/serious-wound.webp"
     },
     {
       "id": "melee-attack",
@@ -1894,7 +1933,8 @@
       ],
       "summary": "Tajná karta pri Kokpite určuje, ktoré písmeno (A–D) vedie na Zem (Earth) alebo Mars. Na štarte je ukazovateľ na B. Na konci hry musia hibernované postavy letieť na Zem (inak zomrú).",
       "compId": "nem-comp-board",
-      "chapterId": "nem-ch-endgame"
+      "chapterId": "nem-ch-endgame",
+      "img": "./assets/nemesis/glossary/coordinates.webp"
     },
     {
       "id": "weaknesses",
@@ -1911,7 +1951,8 @@
       ],
       "summary": "3 tajné karty na Doske votrelcov (pre Mŕtvolu, Vajce a Mršinu). Odhalíš ich výskumom príslušného Objektu v Laboratóriu — ich efekt platí pre celú posádku!",
       "compId": "nem-comp-scanner-bag",
-      "chapterId": "nem-ch-wounds"
+      "chapterId": "nem-ch-wounds",
+      "img": "./assets/nemesis/glossary/weaknesses.webp"
     },
     {
       "id": "crafting",

@@ -1187,7 +1187,8 @@
       ],
       "summary": "Vstup = +1★. Štart tvojho ďalšieho ťahu v Tokiu = +2★! Kým si v Tokiu, útočíš na VŠETKÝCH mimo Tokia, ale NEMÔŽEŠ sa liečiť kockami ♥!",
       "imgKey": "kot_tokyo_control",
-      "chapterId": "ch-tokyo"
+      "chapterId": "ch-tokyo",
+      "img": "./assets/king-of-tokyo/components/tokyo_board.webp"
     },
     {
       "id": "kot-tokyo-bay",
@@ -1200,7 +1201,8 @@
       ],
       "summary": "Otvorené LEN keď žije 5 alebo 6 príšer! Funguje rovnako ako Tokyo City (+1★ vstup, +2★ štart, bez liečenia ♥). Ak počet živých príšer klesne na 4, príšera v Bay ho musí okamžite opustiť.",
       "imgKey": "kot_tokyo_control",
-      "chapterId": "ch-tokyo"
+      "chapterId": "ch-tokyo",
+      "img": "./assets/king-of-tokyo/components/tokyo_board.webp"
     },
     {
       "id": "kot-yield",
@@ -1233,7 +1235,8 @@
       ],
       "summary": "Kupujú sa za Energiu ⚡ (za 2⚡ môžeš vymeniť celú ponuku 3 kariet). Keep (trvalé) ostávajú pred tebou; Discard (jednorazové) sa vyhodnotia ihneď a zahodia.",
       "imgKey": "kot_card_anatomy",
-      "chapterId": "ch-cards"
+      "chapterId": "ch-cards",
+      "img": "./assets/king-of-tokyo/components/power_cards.webp"
     },
     {
       "id": "kot-dice",
@@ -1251,7 +1254,8 @@
       ],
       "summary": "Máš 1 hod + 2 prehodenia (ľubovoľný počet kociek). Trojica čísel = hodnota čísla v ★ (+1★ za každú ďalšiu zhodnú kocku). ⚡ = +1 Energia, 🐾 = útok, ♥ = +1 život (len mimo Tokia, max. 10♥).",
       "imgKey": "kot_dice_effects",
-      "chapterId": "ch-dice"
+      "chapterId": "ch-dice",
+      "img": "./assets/king-of-tokyo/components/black_dice.webp"
     }
   ]
 }
