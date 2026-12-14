@@ -1,0 +1,876 @@
+{
+  "id": "nemesis",
+  "skin": "nemesis",
+  "title": "Nemesis",
+  "shortTitle": "Nemesis",
+  "subtitle": "Adam Kwapiński · Awaken Realms / Rebel",
+  "meta": "1–5 hráčov · 90–180 min · 12+",
+  "source": "Nemesis Official Rulebook (28 str., Awaken Realms)",
+  "simulatorType": "nem-noise-combat",
+  "cover": "./assets/nemesis/en/nem_cover.webp",
+  "searchPlaceholder": "Hľadaj pravidlo, miestnosť alebo pojem (napr. Hluk, Encounter, Kontaminácia, Vak, Oheň, Motory, Hibernácia, Larva)...",
+  "quickChips": [
+    { "label": "Hluk & Danger", "query": "Hluk" },
+    { "label": "Encounter & Prekvapenie", "query": "Encounter" },
+    { "label": "Boj & Zranenia", "query": "Streľba" },
+    { "label": "Kontaminácia & Skener", "query": "Kontaminácia" },
+    { "label": "Vývoj vaku (Bag Dev)", "query": "Vak" },
+    { "label": "Oheň & Porucha (8 ks)", "query": "Oheň" },
+    { "label": "Motory & Súradnice", "query": "Motory" },
+    { "label": "Záchranné moduly", "query": "modul" },
+    { "label": "Solo & Coop režim", "query": "Coop" }
+  ],
+  "goal": {
+    "eyebrow": "Semi-kooperatívny sci-fi horor · Preži a splň tajný cieľ",
+    "title": "Preži let na Zem (alebo unikni v module) a splň svoj tajný cieľ",
+    "desc": "Posádka sa prebúdza z hibernácie na lodi zamorenej votrelcami. Hra môže mať 0, jedného aj viacerých víťazov — každý potrebuje splniť 2 podmienky:",
+    "badges": [
+      { "value": "1.", "label": "Splniť tajný cieľ<br/>(Osobný / Korporátny)" },
+      { "value": "2.", "label": "Prežiť let na Zem<br/>(Hibernácia / Modul)" }
+    ]
+  },
+  "setupModes": [
+    {
+      "id": "1-2p",
+      "label": "1–2 hráči",
+      "notice": "<strong>1–2 hráči:</strong> <strong>2 Záchranné moduly</strong> (1 v sekcii A, 1 v sekcii B, zamknuté). <strong>Vak votrelcov:</strong> 1 Prázdny, 4 Larvy, 1 Plazivec, 1 Kráľovná + <strong>4 Dospelí</strong> (1P) / <strong>5 Dospelých</strong> (2P). <strong>Vajcia:</strong> 5 ks. (V Solo zníž počet predmetov v miestnosti na polovicu zaokrúhlene nahor!)"
+    },
+    {
+      "id": "3-4p",
+      "label": "3–4 hráči",
+      "notice": "<strong>3–4 hráči:</strong> <strong>3 Záchranné moduly</strong> (striedavo sekcia A / B, zamknuté). <strong>Vak votrelcov:</strong> 1 Prázdny, 4 Larvy, 1 Plazivec, 1 Kráľovná + <strong>6 Dospelých</strong> (3P) / <strong>7 Dospelých</strong> (4P). <strong>Vajcia:</strong> 5 ks."
+    },
+    {
+      "id": "5p",
+      "label": "5 hráčov",
+      "notice": "<strong>5 hráčov:</strong> <strong>4 Záchranné moduly</strong> (2 v sekcii A, 2 v sekcii B, zamknuté). <strong>Vak votrelcov:</strong> 1 Prázdny, 4 Larvy, 1 Plazivec, 1 Kráľovná + <strong>8 Dospelých</strong> (3 + 5). <strong>Vajcia:</strong> 5 ks."
+    },
+    {
+      "id": "coop",
+      "label": "Solo / Plne kooperatívny",
+      "notice": "<strong>Solo & Coop:</strong> Použi špeciálny balíček <strong>Solo/Coop cieľov</strong> namiesto osobných/korporátnych. V Coop dostane každý 1 cieľ (všetci musia splniť ciele a aspoň 1 prežiť; v Solo ťahať 2 a pri 1. stretnutí vybrať 1). Pri 1. smrti môže vyradený hráč hrať za <strong>Votrelca</strong> (voliteľný mód)."
+    }
+  ],
+  "setupSteps": [
+    {
+      "id": "nem-board",
+      "title": "Rozlož plán lode a zamiešaj miestnosti „1“ a „2“",
+      "detail": "Polož základnú stranu plánu (červené šípky vľavo hore). Náhodne rozlož 11 základných miestností „1“ na polia „1“ a 5 náhodných dodatočných miestností „2“ (z 9) na polia „2“ lícom nadol. Na každú miestnosť polož 1 náhodný žetón Prieskumu (lícom nadol)."
+    },
+    {
+      "id": "nem-cockpit-engines",
+      "title": "Súradnice, Cieľ (B) a Motory #1, #2, #3",
+      "detail": "Vylož 1 náhodnú kartu Súradníc lícom nadol ku Kokpitu a biely ukazovateľ na pozíciu B. Ku každému z 3 Motorov polož 2 žetóny (1 Funkčný + 1 Poškodený) náhodne lícom nadol na seba — stav motora určuje vždy VRCHNÝ žetón!"
+    },
+    {
+      "id": "nem-pods-time",
+      "title": "Záchranné moduly (zamknuté) a Stupnica času",
+      "detail": "Podľa počtu hráčov (1–2P: 2 ks, 3–4P: 3 ks, 5P: 4 ks) vylož Záchranné moduly stranou LOCKED striedavo do sekcie A a B. Zelený ukazovateľ Času polož na prvé (zelené) políčko stupnice (15). Modrú mŕtvolu polož do Hibernatória."
+    },
+    {
+      "id": "nem-intruder-board",
+      "title": "Doska votrelcov, 3 Slabiny a 5 Vajec",
+      "detail": "Na Dosku votrelcov polož 5 žetónov Vajec a 3 náhodné karty Slabín votrelcov lícom nadol (k Mŕtvole, Vajcu a Mršine). Priprav figúrky votrelcov a všetky žetóny (Hluk, Oheň, Porucha, Dvere, Zranenia/Náboje, Stavové)."
+    },
+    {
+      "id": "nem-bag",
+      "title": "Naplň Vak votrelcov (Intruder Bag)",
+      "detail": "Vlož do vaku: 1 Prázdny (Blank), 4 Larvy, 1 Plazivca (Creeper), 1 Kráľovnú (Queen) a 3 Dospelých + 1 Dospelého za každého hráča (napr. v 4 hráčoch = 7 Dospelých). Zvyšné žetóny odlož bokom ako zásobu."
+    },
+    {
+      "id": "nem-decks",
+      "title": "Priprav balíčky kariet a Skener",
+      "detail": "Zamiešaj balíčky: Červené (vojenské), Žlté (technické) a Zelené (lekárske) predmety; Modré (vyrobené) polož lícom nahor. Zamiešaj Udalosti (Event), Útoky votrelcov, Ťažké zranenia a Kontamináciu (vedľa nej polož červený Skener)."
+    },
+    {
+      "id": "nem-crew",
+      "title": "Draft postáv, štartovné zbrane a ciele",
+      "detail": "Rozdaj Pomocné karty (poradie 1–5; hráč 1 dostane žetón 1. hráča). V poradí si každý vyberie 1 z 2 náhodných postáv, vezme jej dosku, 10 akčných kariet, štartovnú zbraň (s plným zásobníkom nábojov), 2 karty úlohových predmetov a figúrku do Hibernatória."
+    },
+    {
+      "id": "nem-objectives",
+      "title": "Tajné ciele (1 Osobný + 1 Korporátny)",
+      "detail": "Každý hráč si tajne potiahne 1 Osobný a 1 Korporátny cieľ (v Solo/Coop namiesto toho zo Solo/Coop balíčka). Obe karty držíš v tajnosti — vyberieš si jednu z nich až v momente Prvého stretnutia (First Encounter)!"
+    }
+  ],
+  "setupCompMap": {
+    "nem-board": ["nem-comp-board", "nem-comp-rooms"],
+    "nem-cockpit-engines": ["nem-comp-engines-pods"],
+    "nem-pods-time": ["nem-comp-engines-pods", "nem-comp-markers"],
+    "nem-intruder-board": ["nem-comp-scanner-bag", "nem-comp-intruders"],
+    "nem-bag": ["nem-comp-scanner-bag", "nem-comp-intruder-tokens"],
+    "nem-decks": ["nem-comp-action-contam", "nem-comp-items-events"],
+    "nem-crew": ["nem-comp-char-boards", "nem-comp-crew-minis"],
+    "nem-objectives": ["nem-comp-action-contam"]
+  },
+  "zonesTitle": "3. Kľúčové mechaniky Nemesis",
+  "zonesDesc": "Klikni na mechaniku pre presné pravidlá a ilustráciu z oficiálneho manuálu.",
+  "zones": {
+    "player-phase": {
+      "title": "Fáza hráčov (Akcie & Kolo)",
+      "shortDesc": "Dober do 5 kariet · 2 Akcie v ťahu · Pass",
+      "badge": "Fáza I · Str. 10 & 12–13",
+      "points": [
+        "Na začiatku Fázy hráčov si všetci doberú akčné karty do 5 kariet (v Kajutách bez votrelca a poruchy do 6). Od 2. kola posuň žetón 1. hráča doľava.",
+        "Hráči sa striedajú v kolách: vo svojom ťahu urobíš presne 2 Akcie, ALEBO 1 Akciu a Pass, ALEBO rovno Pass (otoč Pomocnú kartu na stranu PASS).",
+        "Cena akcie = počet akčných kariet, ktoré zahodíš z ruky. Pri Akčnej karte z ruky zahodíš samotnú kartu + dodatočné karty za jej cenu. Karty Kontaminácie NIKDY nemôžeš použiť na zaplatenie ceny!",
+        "Keď ukončíš svoj ťah (alebo dáš Pass) v miestnosti s Ohňom, utrpíš 1 Ľahké zranenie. Po Pass už v tomto kole znova nehráš a môžeš zahodiť ľubovoľné karty z ruky."
+      ]
+    },
+    "noise-encounter": {
+      "title": "Pohyb, Hluk & Stretnutie (Encounter)",
+      "shortDesc": "Kocka hluku d10 · 2. žetón = Votrelec!",
+      "badge": "Str. 14–18",
+      "points": [
+        "Pri vstupe do nepreskúmanej miestnosti ju otoč, odhaľ žetón Prieskumu, nastav počet predmetov (otoč dielik) a vyrieš ikonu efektu.",
+        "Hádžeš Kockou hluku (d10) LEN ak vstupuješ do PRÁZDNEJ miestnosti (bez inej postavy a bez votrelca). Ak už niekto v miestnosti je, Hluk nehádžeš!",
+        "Výsledok 1–4: polož žetón Hluku do príslušnej chodby (ak vedie do Technických chodieb, polož na pole Technických chodieb). Ak tam už žetón Hluku je → spúšťa sa STRETNUTIE (Encounter)!",
+        "Encounter: 1) Zmaž VŠETKY žetóny Hluku zo všetkých chodieb vedúcich k tejto miestnosti. 2) Vytiahni 1 žetón z Vaku. 3) Polož figúrku. 4) Ak máš v ruke MENEJ kariet (vrátane Kontaminácie) ako číslo na žetóne → Prekvapivý útok (Surprise Attack)!"
+      ]
+    },
+    "combat-wounds": {
+      "title": "Boj, Zranenia & Kontaminácia",
+      "shortDesc": "Streľba · Boj zblízka · Skener · 3 Ťažké = Smrť",
+      "badge": "Str. 18–21",
+      "points": [
+        "Streľba (cena 1 + 1 náboj): hoď bojovou kockou d6. Pri zásahu pridaj žetóny zranenia a potiahni kartu Útoku votrelca (2 karty pre Ploditeľa/Kráľovnú) — ak je číslo v ikone krvi ≤ počet zranení, votrelec zomiera (polož Mršinu). Šípka = Útek votrelca!",
+        "Boj zblízka (cena 1): VŽDY dostaneš 1 kartu Kontaminácie na odhadzovací balíček! Hoď d6 — ikona 2 zásahov dáva LEN 1 zranenie. Ak minieš, okamžite utrpíš 1 Ťažké zranenie!",
+        "Útek z boja (cena 1 pohyb): najprv na teba zaútočí KAŽDÝ votrelec v miestnosti. Ak prežiješ, presunieš sa a hádžeš na Hluk (ak je nová miestnosť prázdna).",
+        "Zranenia postavy: 3. Ľahké zranenie sa mení na 1 Ťažké (s efektom na karte). Pri 3 Ťažkých zraneniach akékoľvek ďalšie zranenie (aj Ľahké!) znamená okamžitú SMRŤ. Pri útoku Larvy sa neťahá karta — Larva vlezie na tvoju dosku + dostaneš Kontamináciu."
+      ]
+    },
+    "event-bag": {
+      "title": "Fáza udalostí & Vývoj vaku",
+      "shortDesc": "Čas · Útok votrelcov · Oheň · Udalosť · Vak",
+      "badge": "Fáza II · Str. 10",
+      "points": [
+        "Krok 4 (Čas): Posuň ukazovateľ Času o 1 doprava (modré polia = Hibernatórium otvorené). Ak beží Autodeštrukcia, posuň aj jej ukazovateľ (žlté polia = už sa nedá zastaviť a všetky moduly sa odomknú).",
+        "Krok 5 & 6: Každý votrelec v miestnosti s postavou zaútočí (cieľom je postava s NAJMENEJ kartami v ruke!). Potom každý votrelec v miestnosti s Ohňom utrpí 1 zranenie.",
+        "Krok 7 (Karta udalosti): Votrelci mimo boja so zhodným symbolom sa pohnú chodbou s daným číslom (Zavreté dvere ich zastavia a zničia dvere; Technická chodba ich vráti späť do Vaku!). Potom vyrieš text udalosti.",
+        "Krok 8 (Vývoj vaku): Vytiahni 1 žetón z Vaku: Larva → vymeň za Dospelého · Plazivec → vymeň za Ploditeľa · Dospelý/Ploditeľ → všetci mimo boja hádžu na Hluk (žetón vráť) · Kráľovná → ak je niekto v Hniezde, zaútočí, inak +1 Vajce (vráť) · Prázdny → pridaj 1 Dospelého do Vaku (Prázdny vráť)."
+      ]
+    },
+    "endgame-victory": {
+      "title": "Koniec hry & Kontrola víťazstva",
+      "shortDesc": "Motory · Súradnice · Kontaminácia · Cieľ",
+      "badge": "Str. 11–12",
+      "points": [
+        "Hra končí, keď: Čas dôjde na posledné červené pole (hyperjump — všetci nehibernovaní zomrú), Autodeštrukcia dôjde na lebku (výbuch), treba položiť 9. Oheň alebo 9. Poruchu (výbuch), alebo na lodi nezostane žiadna bdelá živá postava.",
+        "1. Kontrola Motorov: Odhaľ vrchné žetóny všetkých 3 Motorov. Ak sú 2 alebo 3 Poškodené → loď vybuchne a všetci hibernovaní (aj votrelci) zomrú! (Porucha v strojovni nemá vplyv na stav motora.)",
+        "2. Kontrola Súradníc: Odhaľ kartu Súradníc. Ak loď neletí na Zem → všetci hibernovaní zomrú (výnimka: cieľ Karanténa na Mars).",
+        "3. Kontrola Kontaminácie: Každý preživší (hibernovaný aj v module!) naskenuje VŠETKY svoje karty Kontaminácie. Ak má aspoň 1 INFECTED (alebo Larvu na doske), zamieša všetky svoje karty a potiahne 4 — ak je medzi nimi akákoľvek Kontaminácia, zomiera! Nakoniec odhaľ a skontroluj Cieľ."
+      ]
+    }
+  },
+  "walkthrough": {
+    "title": "Sprievodca 1. kolom — Hraj a uč sa Nemesis",
+    "subtitle": "Prejdi si prvé kolo priamo nad rozloženou loďou: prebudenie, prieskum, hod na Hluk, prvé stretnutie a Fázu udalostí.",
+    "totalPhases": 6,
+    "startNode": "start",
+    "nodes": {
+      "start": {
+        "phase": 1,
+        "badge": "Prebudenie · Príprava",
+        "title": "Posádka sa prebúdza v Hibernatóriu",
+        "action": "1. Skontroluj, či má každý hráč svoju dosku postavy, 10 akčných kariet, nabitú štartovnú zbraň a 2 tajné karty cieľov (1 Osobný + 1 Korporátny).\n2. Všetky figúrky postáv stoja v Hibernatóriu (v strede lode) vedľa modrej mŕtvoly člena posádky.\n3. Ukazovateľ Času je na zelenom poli (15) a všetky Záchranné moduly sú ZAMKNUTÉ.",
+        "tip": "V 1. kole ešte NEMUSÍŠ voliť medzi svojimi 2 cieľmi! Rozhodneš sa až v momente, keď sa na palube objaví prvý votrelec (First Encounter).",
+        "image": "nem_setup_board",
+        "question": "Všetko rozložené na stole?",
+        "choices": [
+          { "label": "Áno, začnime 1. Fázu hráčov →", "sub": "Dobratie 5 kariet do ruky", "next": "p1_draw", "primary": true }
+        ]
+      },
+      "p1_draw": {
+        "phase": 2,
+        "badge": "Fáza I · Krok 1–2",
+        "title": "Dober 5 akčných kariet (Prvý hráč ostáva)",
+        "action": "1. Každý hráč zamieša svoj 10-kartový akčný balíček a potiahne si 5 kariet do ruky.\n2. V 1. kole sa žetón Prvého hráča NEPOSÚVA — začína hráč s Pomocnou kartou #1.\n3. Vo svojom ťahu musíš vykonať 2 Akcie (alebo 1 Akciu a Pass, alebo rovno Pass). Základný Pohyb stojí 1 zahodenú akčnú kartu.",
+        "tip": "Karty v ruke sú tvoja obrana! Ak skončíš s 0 kartami a narazíš na votrelca, zaručene dostaneš Prekvapivý útok (Surprise Attack).",
+        "image": "nem_rules_summary",
+        "question": "Prvý hráč ide pohnúť figúrkou z Hibernatória do susednej nepreskúmanej miestnosti:",
+        "choices": [
+          { "label": "Pohyb do nepreskúmanej miestnosti (cena 1 karta)", "sub": "Otoč miestnosť, žetón Prieskumu a hoď na Hluk", "next": "p2_explore", "primary": true },
+          { "label": "Opatrný pohyb (Careful Movement, cena 2 karty)", "sub": "Žiadny hod na Hluk — vyber si chodbu pre žetón Hluku sám", "next": "p2_careful" }
+        ]
+      },
+      "p2_careful": {
+        "phase": 3,
+        "badge": "Prieskum · Opatrný pohyb",
+        "title": "Opatrný pohyb: bez hodu kockou!",
+        "action": "1. Zahoď 2 akčné karty a presuň figúrku do susednej miestnosti.\n2. Ak bola nepreskúmaná, otoč dielik miestnosti a žetón Prieskumu: otoč dielik tak, aby číslo z žetónu ukazovalo na ikonu počtu predmetov, a vyrieš symbol (Oheň, Porucha, Sliz, Dvere, Ticho alebo Nebezpečenstvo).\n3. Namiesto hodu kockou hluku polož 1 žetón Hluku do ĽUBOVOĽNEJ prázdnej chodby vedúcej k tejto miestnosti.",
+        "tip": "Opatrný pohyb nemôžeš použiť v boji ani vtedy, ak už majú všetky susedné chodby žetón Hluku.",
+        "image": "nem_noise_roll",
+        "question": "Ďalší hráč ide na prieskum bežným Pohybom (cena 1) a hádže kockou Hluku:",
+        "choices": [
+          { "label": "Skúsime bežný Pohyb + Hod na Hluk →", "sub": "Najčastejšia situácia v hre", "next": "p2_explore", "primary": true }
+        ]
+      },
+      "p2_explore": {
+        "phase": 3,
+        "badge": "Prieskum · Hod na Hluk",
+        "title": "Otoč miestnosť a hoď Kockou hluku (d10)",
+        "action": "1. Otoč nepreskúmanú miestnosť a žetón Prieskumu: nastav Počet predmetov a vyrieš ikonu (ak je to Ticho alebo Nebezpečenstvo, kockou už nehádžeš!).\n2. Ak si vstúpil do PRÁZDNEJ miestnosti (nie je tam iný hráč ani votrelec), hoď Kockou hluku (d10).\n3. Ak vstúpiš do miestnosti, kde už stojí spoluhráč, na Hluk vôbec NEHÁDŽEŠ!",
+        "tip": "Dôležité: Ak má tvoja postava na doske žetón Slizu (Slime), výsledok TICHO (X) sa vždy mení na NEBEZPEČENSTVO (Danger)!",
+        "image": "nem_noise_roll",
+        "question": "Čo padlo na Kocke hluku?",
+        "choices": [
+          { "label": "Číslo 1, 2, 3 alebo 4 (chodba je zatiaľ prázdna)", "sub": "Polož žetón Hluku do chodby s týmto číslom", "next": "p3_quiet" },
+          { "label": "Číslo chodby, kde UŽ žetón Hluku leží!", "sub": "Spúšťa sa PRVÉ STRETNUTIE (Encounter)!", "next": "p4_encounter", "primary": true },
+          { "label": "Nebezpečenstvo (Danger — pazúry)", "sub": "Votrelec zo susednej miestnosti príde, inak Hluk do všetkých prázdnych chodieb", "next": "p3_quiet" },
+          { "label": "Ticho (X)", "sub": "Nič sa nedeje (ak nemáš Sliz)", "next": "p3_quiet" }
+        ]
+      },
+      "p3_quiet": {
+        "phase": 4,
+        "badge": "Fáza I · Pokračovanie",
+        "title": "Zatiaľ je pokoj — urob 2. akciu a prestriedajte sa",
+        "action": "1. Vykonaj svoju 2. akciu v ťahu (napr. Hľadanie predmetu v miestnosti, Akcia miestnosti alebo ďalší Pohyb) alebo povedz Pass.\n2. Potom hrá ďalší hráč v smere hodinových ručičiek.\n3. Keď sa odohrajú všetky ťahy a všetci hráči otočia Pomocnú kartu na PASS, prechádzate do Fázy udalostí.",
+        "tip": "Nezabudni: ak skončíš svoj ťah v miestnosti s Ohňom, utrpíš 1 Ľahké zranenie!",
+        "image": "nem_rules_summary",
+        "question": "Chcete si vyskúšať, čo sa stane pri Prvom stretnutí, alebo rovno prejsť do Fázy udalostí?",
+        "choices": [
+          { "label": "Ukáž Prvé stretnutie (Encounter & Boj) →", "sub": "Výber tajného cieľa a Prekvapivý útok", "next": "p4_encounter" },
+          { "label": "Všetci dali Pass → Fáza II (Udalosti)", "sub": "Čas, Oheň, Karta udalosti a Vývoj vaku", "next": "p5_event", "primary": true }
+        ]
+      },
+      "p4_encounter": {
+        "phase": 4,
+        "badge": "Kritický moment · Encounter!",
+        "title": "PRVÉ STRETNUTIE! Vyber tajný cieľ a vyhodnoť votrelca",
+        "action": "1. PRVÉ STRETNUTIE NA PALUBE: Všetci hráči si IHNEĎ tajne vyberú 1 zo svojich 2 kariet cieľov a druhú odstránia z hry lícom nadol!\n2. Zmaž VŠETKY žetóny Hluku zo všetkých chodieb vedúcich k tejto miestnosti (aj Technickú chodbu, ak tam má vstup).\n3. Vytiahni 1 žetón z Vaku votrelcov (ak je Prázdny → polož Hluk do všetkých chodieb a stretnutie končí).\n4. Polož figúrku votrelca a porovnaj číslo na žetóne s počtom kariet v tvojej ruke (vrátane Kontaminácie). Ak máš MENEJ kariet → Prekvapivý útok!",
+        "tip": "Ak je to Larva, pri útoku neťahaj kartu — Larva vlezie priamo na tvoju dosku a dostaneš 1 kartu Kontaminácie na odhadzovací balíček.",
+        "image": "nem_combat_wounds",
+        "question": "Si v boji! Ako sa zachováš vo svojej ďalšej akcii?",
+        "choices": [
+          { "label": "Vystrelím zo zbrane (Streľba)", "sub": "Cena 1 karta + 1 náboj → hod d6 + kontrola krvi na karte útoku", "next": "p5_event", "primary": true },
+          { "label": "Utečiem do vedľajšej miestnosti (Útek)", "sub": "Cena 1 karta → votrelec zaútočí 1. → ak prežiješ, presun + Hluk", "next": "p5_event" }
+        ]
+      },
+      "p5_event": {
+        "phase": 5,
+        "badge": "Fáza II · Kroky 4–8",
+        "title": "Fáza udalostí (Event Phase)",
+        "action": "Keď všetci hráči dali Pass, vyhodnoť presne týchto 5 krokov:\n4. ČAS: Posuň ukazovateľ Času o 1 doprava (z 15 na 14). Ak beží Autodeštrukcia, posuň aj ju.\n5. ÚTOK VOTRELCOV: Každý votrelec v miestnosti s postavou zaútočí (na hráča s NAJMENEJ kartami v ruke).\n6. OHEŇ: Každý votrelec v miestnosti s Ohňom dostane 1 zranenie (skontroluj smrť).\n7. KARTA UDALOSTI: Najprv posuň votrelcov mimo boja podľa symbolu a čísla chodby, potom vyrieš text udalosti.\n8. VÝVOJ VAKU: Vytiahni 1 žetón z Vaku (Larva→Adult, Creeper→Breeder, Adult/Breeder→všetci Hluk, Queen→Hniezdo/+Vajce, Blank→+1 Adult).",
+        "tip": "V záložke „Počas hry & Pomôcky“ máš digitálny Lodný AI Terminál a Vak votrelcov, ktorý ti celý Vývoj vaku aj Čas automaticky vyhodnotí jedným klikom!",
+        "image": "nem_rules_summary",
+        "question": "Fáza udalostí hotová?",
+        "choices": [
+          { "label": "Dokončiť 1. kolo →", "sub": "Začiatok 2. kola (posuň žetón 1. hráča doľava)", "next": "done", "primary": true }
+        ]
+      },
+      "done": {
+        "phase": 6,
+        "badge": "1. kolo dokončené",
+        "title": "Ovládaš celý herný cyklus Nemesis!",
+        "action": "Teraz začína 2. kolo: každý si doberie do 5 kariet, žetón 1. hráča sa posunie DOĽAVA a pokračujete v boji o prežitie.\nNezabudni na 3 veci pre víťazstvo:\n• Skontroluj (a prípadne oprav) aspoň 2 z 3 Motorov.\n• Skontroluj Súradnice v Kokpite (smer Zem!).\n• Naskenuj si karty Kontaminácie skôr, než uľahneš do Hibernatória alebo odletíš v module!",
+        "tip": "Otvor si záložku „Počas hry & Pomôcky“ pre digitálny Vak votrelcov, tracker Ohňa/Porúch (max 8!) a rýchle verdikty sporov.",
+        "isEnd": true,
+        "choices": [
+          { "label": "Otvoriť Lodný Terminál & Vak votrelcov →", "sub": "Živá pomôcka počas hrania", "actionTab": "play", "primary": true },
+          { "label": "Spustiť sprievodcu 1. kolom odznova", "sub": "Zopakovať postup", "restart": true }
+        ]
+      }
+    }
+  },
+  "quickTurn": {
+    "title": "Priebeh kola (2 Fázy · 9 krokov)",
+    "note": "Kolo má Fázu hráčov (kroky 1–3) a Fázu udalostí (kroky 4–9)",
+    "steps": [
+      { "tag": "KROK 1–2", "title": "Dober do 5 kariet & 1. hráč", "desc": "Všetci doberú akčné karty do 5 (Kajuty = 6). Od 2. kola posuň žetón 1. hráča doľava." },
+      { "tag": "KROK 3", "title": "Ťahy hráčov (2 Akcie / Pass)", "desc": "Striedate sa po 2 Akciách (alebo 1 Akcia + Pass, alebo Pass). Koniec ťahu v Ohni = 1 Ľahké zranenie!" },
+      { "tag": "KROK 4–6", "title": "Čas, Útok votrelcov & Oheň", "desc": "Posuň Čas (+ Autodeštrukciu). Votrelci v boji útočia (na hráča s najmenej kartami). Oheň dá 1 zranenie votrelcom." },
+      { "tag": "KROK 7–9", "title": "Udalosť & Vývoj vaku", "desc": "1 karta Udalosti (pohyb votrelcov mimo boja + efekt). Vytiahni 1 žetón z Vaku votrelcov (Bag Dev) a začni nové kolo." }
+    ]
+  },
+  "quickCards": [
+    {
+      "title": "Hluk, Prieskum & Stretnutie (Encounter)",
+      "items": [
+        { "badge": "POHYB", "badgeClass": "text-[var(--primary)]", "title": "Kedy hádžeš na Hluk?", "text": "LEN pri vstupe do <strong>PRÁZDNEJ</strong> miestnosti (bez hráča a votrelca). Pri vstupe k spoluhráčovi alebo votrelcovi <strong>NEHÁDŽEŠ</strong>!" },
+        { "badge": "SLIME", "badgeClass": "text-[var(--warning)]", "title": "Sliz mení Ticho na Danger!", "text": "Ak máš na doske žetón Slizu, každý výsledok <strong>Ticho (X)</strong> na kocke aj žetóne Prieskumu vyhodnoť ako <strong>Danger</strong>." },
+        { "badge": "ENCOUNTER", "badgeClass": "text-[var(--error)]", "title": "2. Hluk v chodbe = Votrelec", "text": "Zmaž <strong>všetky</strong> žetóny Hluku pri miestnosti → vytiahni z Vaku → ak máš v ruke <strong>menej kariet</strong> ako číslo na žetóne = <strong>Prekvapivý útok</strong>!" },
+        { "badge": "PRÁZDNY", "badgeClass": "text-[var(--muted-foreground)]", "title": "Vytiahnutý Blank žetón", "text": "Polož Hluk do každej chodby pri miestnosti. Ak bol posledný vo vaku, pridaj 1 Dospelého. Blank vráť do vaku." }
+      ]
+    },
+    {
+      "title": "Boj, Zranenia & Kontaminácia",
+      "items": [
+        { "badge": "STREĽBA", "badgeClass": "text-[var(--primary)]", "title": "Streľba (Cena 1 + 1 Náboj)", "text": "Hoď d6. Pri zásahu daj zranenie a otoč <strong>1 kartu útoku</strong> (Ploditeľ/Kráľovná = <strong>2 karty</strong>). Krv ≤ zranenia = smrť (Mršina). Šípka = Útek." },
+        { "badge": "MELEE", "badgeClass": "text-[var(--error)]", "title": "Boj zblízka (Cena 1)", "text": "VŽDY vezmi <strong>1 Kontamináciu</strong>! Dvojitý zásah na kocke dáva <strong>len 1 zranenie</strong>. Minutie = <strong>1 Ťažké zranenie</strong> pre teba!" },
+        { "badge": "LARVA", "badgeClass": "text-[var(--warning)]", "title": "Útok Larvy (Infest)", "text": "Neťahaj kartu útoku! Odstráň figúrku Larvy z mapy, polož ju na <strong>dosku postavy</strong> a hráč dostane <strong>1 Kontamináciu</strong>." },
+        { "badge": "SMRŤ", "badgeClass": "text-[var(--error)]", "title": "Limit zranení postavy", "text": "3. Ľahké zranenie → 1 Ťažké. Ak máš <strong>3 Ťažké zranenia</strong>, akékoľvek ďalšie (aj Ľahké!) ťa <strong>okamžite zabije</strong>." }
+      ]
+    },
+    {
+      "title": "Vývoj vaku votrelcov (Krok 8 · Bag Dev)",
+      "items": [
+        { "badge": "LARVA", "badgeClass": "text-[var(--warning)]", "title": "Larva → Dospelý", "text": "Odstráň žetón Larvy z vaku a pridaj do vaku <strong>1 Dospelého (Adult)</strong>." },
+        { "badge": "CREEPER", "badgeClass": "text-[var(--warning)]", "title": "Plazivec → Ploditeľ", "text": "Odstráň žetón Plazivca z vaku a pridaj do vaku <strong>1 Ploditeľa (Breeder)</strong>." },
+        { "badge": "ADULT/BRD", "badgeClass": "text-[var(--error)]", "title": "Dospelý / Ploditeľ", "text": "<strong>Všetci hráči mimo boja</strong> hádžu v poradí na Hluk! Žetón vráť späť do vaku." },
+        { "badge": "QUEEN/BLK", "badgeClass": "text-[var(--primary)]", "title": "Kráľovná / Prázdny (Blank)", "text": "<strong>Kráľovná:</strong> ak je niekto v Hniezde → Encounter s Kráľovnou, inak +1 Vajce (vráť). <strong>Blank:</strong> pridaj 1 Dospelého (Blank vráť)." }
+      ]
+    },
+    {
+      "title": "Kritické momenty & Koniec hry",
+      "items": [
+        { "badge": "MODULY", "badgeClass": "text-[var(--success)]", "title": "Kedy sa odomknú moduly?", "text": "Automaticky pri <strong>1. smrti postavy</strong> alebo keď <strong>Autodeštrukcia</strong> dôjde na žlté pole (alebo manuálne v Ovládaní modulov)." },
+        { "badge": "HIBERN.", "badgeClass": "text-[var(--primary)]", "title": "Hibernatórium (modré polia)", "text": "Otvorí sa na <strong>modrých poliach Času</strong> (8–1). Kým niekto hibernuje, <strong>nedá sa zmeniť Cieľ ani zapnúť Autodeštrukcia</strong>!" },
+        { "badge": "VÝBUCH", "badgeClass": "text-[var(--error)]", "title": "Okamžitá deštrukcia lode", "text": "<strong>9. Oheň</strong> alebo <strong>9. Porucha</strong> (keď dôjde zásoba 8 ks) = okamžitý výbuch lode! Všetci na palube (aj hibernovaní) zomrú." },
+        { "badge": "VÍŤAZSTVO", "badgeClass": "text-[var(--success)]", "title": "4 kroky Kontroly víťazstva", "text": "1) Aspoň 2/3 Motory funkčné · 2) Súradnice na Zem · 3) Sken Kontaminácie (INFECTED → ťahaj 4 karty, bez Kontaminácie = prežiješ) · 4) Cieľ." }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "nem-sc-door-noise",
+      "label": "Zavrel som dvere v chodbe — blokujú Hluk alebo votrelca z Hodu na hluk?",
+      "verdict": "NIE! Zavreté dvere neblokujú Hluk ani príchod votrelca pri Encounteri — blokujú iba pohyb!",
+      "detail": "Žetón Hluku platí pre celú chodbu bez ohľadu na dvere. Ak hod na Hluk spustí Encounter z chodby so zavretými dverami, votrelec sa objaví normálne. Zavreté dvere blokujú iba pohyb postáv, hádzanie granátov a pohyb votrelcov počas Fázy udalostí (votrelec sa nepohne a namiesto toho dvere zničí).",
+      "ref": "Rulebook — Str. 15 & 17 (Door Tokens)"
+    },
+    {
+      "id": "nem-sc-slime-silence",
+      "label": "Mám na sebe Sliz (Slime) a na Kocke hluku (alebo žetóne Prieskumu) padlo Ticho (X).",
+      "verdict": "Ticho sa okamžite mení na NEBEZPEČENSTVO (Danger)!",
+      "detail": "Kým máš na doske žetón Slizu, každé Ticho (X) funguje ako Danger: všetci votrelci mimo boja zo susedných miestností prídu do tvojej miestnosti; ak tam žiadni nie sú, polož Hluk do každej prázdnej susednej chodby. Sliz odstrániš v Sprchách alebo kartou Oblečenie (Clothes).",
+      "ref": "Rulebook — Str. 15 & 17 (Slime Marker)"
+    },
+    {
+      "id": "nem-sc-tech-corr",
+      "label": "Čo sa stane, keď padne číslo Technickej chodby alebo do nej vstúpi votrelec?",
+      "verdict": "Hluk ide na spoločné pole Technických chodieb; votrelec sa vráti späť do Vaku!",
+      "detail": "Celá loď má iba 1 spoločné pole Technických chodieb. Ak na ňom už leží žetón Hluku a máš tam pridať ďalší z ľubovoľnej miestnosti so vstupom, spúšťa sa Encounter! Keď votrelec počas pohybu vstúpi do Technickej chodby, zahoď všetky jeho zranenia, odstráň figúrku a vráť jeho žetón do Vaku.",
+      "ref": "Rulebook — Str. 16 (Technical Corridors)"
+    },
+    {
+      "id": "nem-sc-engine-malf",
+      "label": "V Strojovni (Engine #1–3) leží žetón Poruchy (Malfunction) — je motor automaticky pokazený?",
+      "verdict": "NIE! Porucha v strojovni nepokazí Motor a dokonca nezabráni ani oprave motora kartou!",
+      "detail": "Stav motora na konci hry určuje VÝLUČNE vrchný žetón Motora (Working vs Damaged). Porucha v Strojovni iba zablokuje Akciu miestnosti (Kontrolu motora). Akčnou kartou Oprava (Repairs) alebo Náradím (Tools) môžeš motor opraviť/pokaziť aj napriek Poruche v miestnosti.",
+      "ref": "Rulebook — Str. 17 & 26 (Engines)"
+    },
+    {
+      "id": "nem-sc-contam-pay",
+      "label": "Môžem kartu Kontaminácie z ruky zahodiť na zaplatenie ceny Akcie alebo pri Pass?",
+      "verdict": "Na zaplatenie ceny Akcie NIKDY! Pri Pass ju môžeš zahodiť na odhadzovací balíček.",
+      "detail": "Karty Kontaminácie zapĺňajú ruku (počítajú sa do počtu kariet pri Prekvapivom útoku!), ale nedávajú akciu ani neplatia cenu iných akcií. Pri Pass ich môžeš odhodiť na svoj odhadzovací balíček (zostávajú v tvojom balíčku, kým ich nenaskenuješ a neodstrániš).",
+      "ref": "Rulebook — Str. 12 & 20 (Contamination Cards)"
+    },
+    {
+      "id": "nem-sc-larva-attack",
+      "label": "Útočí na mňa Larva (Prekvapivý útok, Útek alebo Fáza udalostí) — ťahám kartu Útoku?",
+      "verdict": "NIE! Pri útoku Larvy sa nikdy neťahá karta Útoku — platí pravidlo INFEST.",
+      "detail": "Odstráň figúrku Larvy z herného plánu a polož ju na dosku postavy (na obrázok figúrky). Hráč dostane 1 kartu Kontaminácie na odhadzovací balíček. Ak už na doske Larvu máš a naskenuješ ďalšiu kartu INFECTED, okamžite zomieraš a v miestnosti sa objaví Plazivec (Creeper)!",
+      "ref": "Rulebook — Str. 20–21 (Infest & Scanning)"
+    },
+    {
+      "id": "nem-sc-hibern-lock",
+      "label": "Spoluhráč už zaspal v Hibernatóriu — môžem ešte zmeniť Súradnice alebo spustiť Autodeštrukciu?",
+      "verdict": "NIE! Lodná AI chráni hibernovaných členov posádky — oboje je zablokované!",
+      "detail": "Akonáhle aspoň 1 postava úspešne hibernuje, nikto už nemôže zmeniť Cieľ (Set Destination) v Kokpite ani spustiť Autodeštrukciu v Generátore. Stále však možno poškodiť Motory alebo pokúsiť sa uniknúť v Záchrannom module.",
+      "ref": "Rulebook — Str. 24 & 26 (Hibernatorium)"
+    },
+    {
+      "id": "nem-sc-pod-wait",
+      "label": "Nastúpil som do Záchranného modulu, ale počkal som na kamaráta — prišiel však votrelec!",
+      "verdict": "Všetci čakajúci v moduloch danej sekcie sú okamžite vrátení späť do Evakuačnej sekcie!",
+      "detail": "Ak modul neodštartuješ hneď po nastúpení a v danej Evakuačnej sekcii (A alebo B) sa objaví votrelec, všetky postavy v moduloch tej sekcie sa vracajú do miestnosti (a sú v boji!). Preto je čakanie v module riskantné.",
+      "ref": "Rulebook — Str. 26 (Escape Pods)"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Kedy postava pri vstupe do miestnosti NEHÁDŽE Kockou hluku (Noise Roll)?",
+      "options": [
+        "Keď v miestnosti už stojí iná postava alebo votrelec (alebo pri Opatrnom pohybe / žetóne Ticho / Danger).",
+        "Vždy, keď vstupuje do už preskúmanej miestnosti.",
+        "Keď má na sebe žetón Slizu."
+      ],
+      "correct": 0,
+      "explain": "Na Hluk sa hádže vždy pri vstupe do PRÁZDNEJ miestnosti (aj preskúmanej!). Ak je tam spoluhráč alebo votrelec, na Hluk nehádžeš."
+    },
+    {
+      "q": "Kedy presne si hráči vyberú 1 zo svojich 2 kariet cieľov a druhú zahodia?",
+      "options": [
+        "Hneď po príprave hry pred 1. kolom.",
+        "V momente Prvého stretnutia (First Encounter), keď sa na pláne objaví prvý votrelec.",
+        "Keď zomrie prvá postava."
+      ],
+      "correct": 1,
+      "explain": "Prvé stretnutie (First Encounter) je kritický moment: každý si tajne nechá 1 cieľ a druhý odstráni z hry lícom nadol. Vajcia sa nepočítajú ako votrelci!"
+    },
+    {
+      "q": "Koľko zranení spôsobí hod „2 zásahy“ pri Boji zblízka (Melee Attack)?",
+      "options": [
+        "2 zranenia (rovnako ako pri Streľbe).",
+        "Iba 1 zranenie! (A pred hodom musíš vždy vziať 1 kartu Kontaminácie.)",
+        "3 zranenia, ak máš Ťažký predmet."
+      ],
+      "correct": 1,
+      "explain": "Pri Boji zblízka spôsobí aj dvojitý zásah iba 1 zranenie, vždy berieš 1 Kontamináciu a pri minutí utrpíš 1 Ťažké zranenie!"
+    },
+    {
+      "q": "Čo sa stane, ak počas Vývoja vaku (Krok 8) vytiahneš žetón Prázdny (Blank)?",
+      "options": [
+        "Nič sa nedeje, žetón odložíš bokom.",
+        "Všetci hráči hádžu na Hluk.",
+        "Pridáš 1 žetón Dospelého (Adult) do Vaku a Prázdny žetón vrátiš späť do Vaku!"
+      ],
+      "correct": 2,
+      "explain": "Prázdny žetón vo Fáze udalostí posilňuje Vak pridaním 1 Dospelého votrelca a sám sa vždy vracia do Vaku."
+    },
+    {
+      "q": "Kedy vybuchne celá loď okamžite počas hry (ešte pred koncom Času)?",
+      "options": [
+        "Keď Autodeštrukcia dôjde na lebku, ALEBO keď máš položiť 9. Oheň či 9. Poruchu (zásoba 8 ks je prázdna).",
+        "Hneď ako sa pokazia 2 Motory.",
+        "Keď sa na palube objaví Kráľovná."
+      ],
+      "correct": 0,
+      "explain": "Pokazené motory vybuchnú až pri pokuse o hyperskok na konci hry. Počas hry vybuchne loď pri 9. Ohni, 9. Poruche alebo na lebke Autodeštrukcie."
+    }
+  ],
+  "chapters": [
+    {
+      "id": "nem-ch-overview",
+      "title": "1. Ciele hry, Príprava & Kritické momenty",
+      "page": "Str. 4–9 & 12",
+      "tags": ["Príprava", "Ciele", "Kritické momenty", "Vak"],
+      "blocks": [
+        {
+          "heading": "Semi-kooperácia a podmienky víťazstva",
+          "text": "Nemesis nie je plne kooperatívna hra — hráči môžu spolupracovať, ale každý sleduje svoj tajný cieľ (Osobný alebo Korporátny). Aby si vyhral, musíš splniť OBA body:\n• Splniť svoj tajný Cieľ.\n• Prežiť (hibernovať na funkčnej lodi letiacej na Zem ALEBO odletieť v Záchrannom module a prežiť kontrolu Kontaminácie).\n• Nikdy nemôžeš priamo zaútočiť na iného hráča (psychický implantát), ale môžeš mu zavrieť dvere do ohňa, sabotovať motory či zmeniť súradnice."
+        },
+        {
+          "heading": "4 Kritické momenty hry",
+          "text": "• Prvé stretnutie (First Encounter): Keď sa na pláne objaví 1. figúrka votrelca (Vajcia sa nepočítajú!), všetci si vyberú 1 zo svojich 2 cieľov a druhý odstránia lícom nadol.\n• Prvá smrť postavy: Všetky Záchranné moduly sa automaticky ODOMKNÚ (môžu sa neskôr znova zamknúť). Vyradený hráč môže hrať za Votrelca.\n• Modré polia Času (8–1): Otvárajú sa hibernačné komory v Hibernatóriu.\n• Žlté polia Autodeštrukcie (3–1): Autodeštrukcia sa už NEDÁ zastaviť a všetky Záchranné moduly sa automaticky odomknú."
+        }
+      ]
+    },
+    {
+      "id": "nem-ch-flow",
+      "title": "2. Priebeh kola (Fáza hráčov & Fáza udalostí)",
+      "page": "Str. 10 & 12–13",
+      "tags": ["Kolo", "Akcie", "Event Phase", "Vývoj vaku", "Pass"],
+      "blocks": [
+        {
+          "heading": "Fáza I: Fáza hráčov (Kroky 1–3)",
+          "text": "1) Dobratie kariet: Všetci doberú akčné karty do 5 (ak je balíček prázdny, zamiešaj odhadzovací). V Kajutách (bez votrelca a poruchy) doberáš do 6.\n2) Žetón 1. hráča: Od 2. kola ho posuň hráčovi po ľavici.\n3) Ťahy hráčov: V smere hodinových ručičiek každý urobí 2 Akcie (alebo 1 Akciu + Pass, alebo Pass). Cena akcie = zahodené akčné karty z ruky. Pri Pass otoč Pomocnú kartu na PASS a môžeš zahodiť ľubovoľné karty z ruky.\n• Základné akcie (vždy dostupné): Pohyb (1), Opatrný pohyb (2, mimo boja), Streľba (1 + 1 náboj, v boji), Boj zblízka (1, v boji), Zdvihnutie ťažkého predmetu (1), Obchod (1, mimo boja), Výroba predmetu (1, mimo boja)."
+        },
+        {
+          "heading": "Fáza II: Fáza udalostí (Kroky 4–9)",
+          "text": "Keď všetci hráči dali Pass:\n4) Stupnica času: Posuň Čas o 1 doprava (a Autodeštrukciu, ak beží).\n5) Útok votrelcov: Každý votrelec v miestnosti s postavou zaútočí (cieľ = hráč s najmenej kartami v ruke; pri remíze prvý v poradí).\n6) Zranenie ohňom: Každý votrelec v miestnosti s Ohňom dostane 1 zranenie (+ zničí sa 1 nenosené Vajce).\n7) Karta udalosti: Najprv sa pohnú votrelci mimo boja so zhodným symbolom cez chodbu s uvedeným číslom. Potom vyrieš efekt udalosti.\n8) Vývoj vaku (Intruder Bag Development): Vytiahni 1 žetón z Vaku:\n• Larva → vyhoď ju, pridaj 1 Dospelého.\n• Plazivec (Creeper) → vyhoď ho, pridaj 1 Ploditeľa (Breeder).\n• Dospelý / Ploditeľ → všetci hráči mimo boja hádžu na Hluk (žetón vráť).\n• Kráľovná → ak je niekto v Hniezde, zaútočí; inak +1 Vajce (žetón vráť).\n• Prázdny (Blank) → pridaj 1 Dospelého do Vaku (Blank vráť)."
+        }
+      ]
+    },
+    {
+      "id": "nem-ch-noise",
+      "title": "3. Pohyb, Prieskum, Hluk & Technické chodby",
+      "page": "Str. 14–16",
+      "tags": ["Pohyb", "Prieskum", "Hluk", "Danger", "Technické chodby"],
+      "blocks": [
+        {
+          "heading": "Vstup do nepreskúmanej miestnosti",
+          "text": "1) Otoč dielik miestnosti a žetón Prieskumu.\n2) Otoč dielik tak, aby číslo z žetónu ukazovalo na ikonu počtu predmetov na pláne (v Hniezde a Miestnosti so slizom sa predmety nenastavujú).\n3) Vyrieš symbol žetónu Prieskumu (Ticho, Danger, Sliz, Oheň, Porucha, Dvere) a žetón odstráň z hry.\n4) Ak je miestnosť prázdna (a symbol nebol Ticho ani Danger), hoď Kockou hluku."
+        },
+        {
+          "heading": "Hod na Hluk (Noise Roll) & Technické chodby",
+          "text": "• 1, 2, 3 alebo 4: Polož žetón Hluku do chodby s týmto číslom. Ak tam už Hluk leží → ENCOUNTER!\n• Danger (pazúry): Všetci votrelci mimo boja zo susedných miestností prídu k tebe. Ak žiadni nie sú, polož Hluk do KAŽDEJ prázdnej susednej chodby.\n• Ticho (X): Nič sa nedeje (ak máš Sliz → vyhodnoť ako Danger!).\n• Technické chodby: Hráči nimi nemôžu chodiť (okrem Mechanika / Plánov). Majú 1 spoločné pole Hluku pre celú loď. Votrelec vstupujúci do Technickej chodby zahodí všetky zranenia a vráti sa do Vaku!"
+        }
+      ]
+    },
+    {
+      "id": "nem-ch-markers",
+      "title": "4. Markery: Oheň, Porucha, Sliz & Dvere",
+      "page": "Str. 17",
+      "tags": ["Oheň", "Porucha", "Sliz", "Dvere", "Výbuch"],
+      "blocks": [
+        {
+          "heading": "Oheň (8 ks) a Porucha (8 ks) — Limit skazy lode!",
+          "text": "• Oheň: Postava, ktorá ukončí svoj ťah (alebo dá Pass) v Ohni, utrpí 1 Ľahké zranenie. Vo Fáze udalostí dostane 1 zranenie každý votrelec v Ohni. V miestnosti s Ohňom môžeš hľadať aj používať Akciu miestnosti.\n• Porucha (Malfunction): Zablokuje Akciu miestnosti aj Počítač v nej (Hľadanie stále funguje!). Nemôže ísť do Hniezda ani do Miestnosti so slizom. Neovplyvňuje stav Motorov.\n• KRITICKÝ LIMIT: Ak máš položiť 9. Oheň alebo 9. Poruchu (zásoba 8 ks je prázdna), loď okamžite vybuchne / stratí integritu trupu a všetci na palube zomrú!"
+        },
+        {
+          "heading": "Dvere (Otvorené / Zavreté / Zničené) a Sliz",
+          "text": "• Zavreté dvere (stojaci žetón): Blokujú pohyb postáv, hádzanie granátov aj pohyb votrelcov (votrelec sa nepohne, ale dvere zničí). Neblokujú Hluk!\n• Zničené dvere (ležiaci žetón): Priechodné navždy, nedajú sa znova zavrieť (iba Plazmovou rezačkou Mechanika).\n• Sliz (Slime): Max 1 na doske. Mení každé Ticho (X) na Danger. Zbavíš sa ho v Sprchách alebo kartou Oblečenie."
+        }
+      ]
+    },
+    {
+      "id": "nem-ch-combat",
+      "title": "5. Stretnutie (Encounter), Boj & Zranenia votrelcov",
+      "page": "Str. 18–20",
+      "tags": ["Encounter", "Prekvapivý útok", "Streľba", "Boj zblízka", "Útek"],
+      "blocks": [
+        {
+          "heading": "Encounter & Prekvapivý útok (Surprise Attack)",
+          "text": "1) Zmaž VŠETKY žetóny Hluku zo všetkých chodieb vedúcich k miestnosti.\n2) Vytiahni 1 žetón z Vaku a polož figúrku votrelca (ak je to Prázdny žetón → polož Hluk do všetkých chodieb a koniec).\n3) Porovnaj číslo na žetóne s počtom kariet v ruke (vrátane Kontaminácie). Ak máš MENEJ kariet → Prekvapivý útok (1 karta Útoku votrelca; pri Larve = Infest!).\n• Ak už je na pláne všetkých 8 Dospelých a má prísť 9., všetci Dospelí mimo boja utečú späť do Vaku a 1 sa objaví na mieste stretnutia."
+        },
+        {
+          "heading": "Streľba, Boj zblízka, Útek & Smrť votrelca",
+          "text": "• Streľba (1 karta + 1 náboj): Hoď d6 — Prázdna = minutie; Larva/Plazivec = zásah len pre nich; Dospelý = zásah Larva/Plazivec/Dospelý; 1 zásah = 1 zranenie komukoľvek; 2 zásahy = 2 zranenia komukoľvek.\n• Boj zblízka (1 karta): Najprv vezmi 1 kartu Kontaminácie! Hoď d6 (2 zásahy = iba 1 zranenie!). Ak minieš → utrpíš 1 Ťažké zranenie!\n• Kontrola smrti votrelca: Larva a Vajce zomrú po 1 zranení. Plazivec/Dospelý → otoč 1 kartu Útoku; Ploditeľ/Kráľovná → otoč 2 karty Útoku a sčítaj ikony krvi. Ak je krv ≤ celkové zranenia → votrelec zomiera (polož Mršinu). Ak je v ikone krvi šípka → Útek (posuň podľa náhodnej karty Udalosti)."
+        }
+      ]
+    },
+    {
+      "id": "nem-ch-wounds",
+      "title": "6. Zranenia postáv, Kontaminácia & Skener",
+      "page": "Str. 20–21",
+      "tags": ["Zranenia", "Kontaminácia", "Skener", "Larva", "Slabiny"],
+      "blocks": [
+        {
+          "heading": "Ľahké a Ťažké zranenia (Ošetrenie & Liečenie)",
+          "text": "• Ľahké zranenia: 1. a 2. posúvajú žetón na stupnici. 3. Ľahké zranenie vymaže stupnicu a zmení sa na 1 Ťažké zranenie (potiahni kartu Ťažkého zranenia).\n• Ťažké zranenia: Majú trvalý negatívny efekt (rovnaké efekty sa nesčítavajú). Ošetrenie (Dress) otočí kartu a zruší efekt, ale stále sa počíta do limitu 3! Až Vyliečenie (Heal) kartu odstráni.\n• Smrť: Ak máš 3 Ťažké zranenia a utrpíš AKÉKOĽVEK ďalšie (aj Ľahké!), okamžite zomieraš. Polož Mŕtvolu postavy a zhoď všetky Ťažké predmety."
+        },
+        {
+          "heading": "Kontaminácia, Skener & Slabiny votrelcov",
+          "text": "• Karty Kontaminácie idú na tvoj odhadzovací balíček, neplatia ceny akcií a znižujú efektivitu ruky.\n• Skenovanie (Oddych, Jedáleň, Sprchy, Operácia, Protijed): Prilož červenú fóliu Skenera na kódované pole. Ak vidíš slovo INFECTED → polož na svoju dosku Larvu (kartu neodstraňuj, okrem Operácie/Protijedu!). Ak už Larvu máš → okamžitá smrť + objaví sa Plazivec (Creeper)!\n• Slabiny votrelcov: Prines Mŕtvolu, Vajce alebo Mršinu do Laboratória a vykonaj výskum — odhalíš príslušnú kartu Slabiny platnú pre celú posádku!"
+        }
+      ]
+    },
+    {
+      "id": "nem-ch-items",
+      "title": "7. Predmety, Ruky, Hľadanie & Výroba (Crafting)",
+      "page": "Str. 22–23",
+      "tags": ["Predmety", "Ťažké predmety", "Hľadanie", "Crafting", "Zbrane"],
+      "blocks": [
+        {
+          "heading": "Ruky (2 sloty) vs Inventár",
+          "text": "• Ťažké predmety a Objekty (Zbrane, Mŕtvola, Mršina, Vajce) musíš držať v 1 z 2 slotov Rúk (sú verejné!). Ostatné predmety máš tajne v držiaku Inventára.\n• Ťažký predmet môžeš zadarmo kedykoľvek pustiť na zem (okrem zničenia, ostáva v miestnosti len Objekt). V jednej miestnosti môžeš obchodovať (Trade) — náboje sa však meniť NEDAJÚ."
+        },
+        {
+          "heading": "Hľadanie (Search) & Výroba (4 Modré predmety)",
+          "text": "• Hľadanie (akčná karta Search): Zníž Počet predmetov miestnosti o 1 a potiahni 2 karty z balíčka farby miestnosti (v bielej miestnosti ľubovoľnú farbu). 1 si nechaj, 1 daj na spodok. V Špeciálnych miestnostiach, Hniezde a Miestnosti so slizom sa hľadať NEDÁ.\n• Výroba (Craft Item, cena 1): Zahoď 2 predmety s modrými ikonami súčiastok a získaj z dostupných modrých kariet: Protijed (Antidote), Taser, Plameňomet (Flamethrower) alebo Molotovov koktail."
+        }
+      ]
+    },
+    {
+      "id": "nem-ch-rooms",
+      "title": "8. Prehľad všetkých miestností & Záchranné moduly",
+      "page": "Str. 24–26",
+      "tags": ["Miestnosti", "Kokpit", "Motory", "Hibernatórium", "Záchranné moduly"],
+      "blocks": [
+        {
+          "heading": "5 Špeciálnych miestností (vždy na rovnakom mieste)",
+          "text": "• Kokpit: Skontroluj tajne Súradnice ALEBO nastav Cieľ (A–D). Nedá sa meniť, ak už niekto hibernuje alebo je tam votrelec.\n• Motory #1, #2, #3: Tajne skontroluj vrchný žetón motora. Na opravu/sabotáž potrebuješ akciu Oprava alebo Náradie (musíš povedať, či si zmenil poradie žetónov, nie či motor funguje!).\n• Hibernatórium: Na modrých poliach Času (8–1) sa pokús o hibernáciu — hoď na Hluk; ak nepríde votrelec, bezpečne spíš do konca hry."
+        },
+        {
+          "heading": "11 Základných („1“) & 9 Dodatočných („2“) miestností",
+          "text": "• Základné „1“: Zbrojnica (+2 náboje do energetickej zbrane), Komunikačná miestnosť (pošli Signál), Ošetrovňa (ošetri všetky Ťažké / vylieč 1 ošetrené / vylieč všetky Ľahké), Evakuačná sekcia A & B (vstup do odomknutého modulu po hode na Hluk), Protipožiarny systém (zhasni 1 miestnosť a vyžeň odtiaľ votrelcov!), Generátor (spusť/zastav Autodeštrukciu), Laboratórium (výskum Slabiny), Hniezdo (vezmi Vajce + Hluk; zničenie všetkých vajec zničí Hniezdo), Sklad (potiahni 2 predmety ľubovoľnej farby, 1 si nechaj), Operačná sála (naskenuj VŠETKY Kontaminácie, odstráň INFECTED aj Larvu, utrp 1 Ľahké a okamžite Pass!).\n• Dodatočné „2“: Prechodová komora (Airlock — zavri dvere žltej miestnosti; ak ostanú zavreté na konci Fázy hráčov, všetko dnu zomrie!), Kajuty (dober do 6 kariet), Jedáleň (vylieč 1 Ľahké + voliteľný sken ruky), Velín (otvor/zavri dvere pri 1 miestnosti), Riadenie motorov (skontroluj všetky 3 motory), Ovládanie modulov (zamkni/odomkni 1 modul), Monitorovacia miestnosť (tajne pozri 1 nepreskúmanú miestnosť), Miestnosť so slizom (automaticky Sliz), Sprchy (zmy Sliz + voliteľný sken ruky)."
+        }
+      ]
+    },
+    {
+      "id": "nem-ch-endgame",
+      "title": "9. Koniec hry, Kontrola víťazstva & Herné režimy",
+      "page": "Str. 11 & 27",
+      "tags": ["Koniec hry", "Kontrola víťazstva", "Solo", "Coop", "Votrelec"],
+      "blocks": [
+        {
+          "heading": "4 kroky Kontroly víťazstva (Victory Check)",
+          "text": "Ak prežila aspoň 1 postava (v Hibernatóriu alebo v Záchrannom module):\n1) Kontrola Motorov: Ak sú 2 alebo 3 Motory poškodené → loď vybuchne, všetci hibernovaní (aj votrelci) zomrú.\n2) Kontrola Súradníc: Ak loď neletí na Zem → všetci hibernovaní zomrú (výnimka: cieľ Karanténa na Mars; votrelci prežijú!).\n3) Kontrola Kontaminácie: Každý preživší naskenuje VŠETKY svoje karty Kontaminácie. Ak má aspoň 1 INFECTED (alebo Larvu na doske), zamieša všetky svoje karty (akčné + kontaminačné) a potiahne 4 — ak je medzi nimi akákoľvek Kontaminácia, zomiera!\n4) Kontrola Cieľov: Preživší odhalia svoje Ciele — kto splnil, vyhráva!"
+        },
+        {
+          "heading": "Solo, Plne kooperatívny režim & Hra za Votrelca",
+          "text": "• Solo mód: Použi Solo/Coop ciele (2 karty, pri 1. stretnutí vyber 1). Počet predmetov v miestnosti je polovičný zaokrúhlene nahor (1–2 → 1; 3–4 → 2).\n• Plne kooperatívny mód: Použi Solo/Coop ciele (1 na hráča). Vyhrávate iba ak splníte VŠETKY ciele a aspoň 1 postava prežije.\n• Hra za Votrelca (voliteľný): Prvý vyradený hráč prevezme špeciálny 10-kartový balíček Akcií votrelca (doberá 3, limit 4). Vo Fáze udalostí sa neťahajú karty Udalostí ani Vývoj vaku a votrelci neútočia automaticky — všetko riadi hráč za Votrelca s cieľom zabiť zvyšok posádky!"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "id": "nem-faq-1",
+      "category": "Pohyb & Hluk",
+      "badge": "Najčastejšia chyba",
+      "q": "Musím hádzať na Hluk, keď vstúpim do miestnosti, kde už stojí spoluhráč alebo votrelec?",
+      "a": "NIE! Na Hluk hádžeš iba vtedy, keď vstupuješ do PRÁZDNEJ miestnosti (bez inej postavy a bez votrelca). Platí to aj pre už preskúmané prázdne miestnosti.",
+      "keywords": "hluk noise roll pohyb prazdna miestnost spoluhrac"
+    },
+    {
+      "id": "nem-faq-2",
+      "category": "Pohyb & Hluk",
+      "badge": "Dvere",
+      "q": "Zastavia Zavreté dvere Hluk alebo príchod votrelca pri Encounteri?",
+      "a": "NIE. Žetón Hluku platí pre celú chodbu. Ak Encounter vyvolá votrelca cez chodbu so zavretými dverami, votrelec sa normálne objaví. Zavreté dvere bránia iba pohybu (votrelec sa vo Fáze udalostí nepohne a zničí dvere) a hádzaniu granátov.",
+      "keywords": "dvere zavrete hluk encounter pohyb granat"
+    },
+    {
+      "id": "nem-faq-3",
+      "category": "Boj & Zranenia",
+      "badge": "Boj zblízka",
+      "q": "Keď pri Boji zblízka (Melee) hodím symbol 2 zásahov, koľko zranení dám votrelcovi?",
+      "a": "Iba 1 zranenie! Pri Boji zblízka aj dvojitý zásah dáva len 1 zranenie. Navyše si pred hodom musíš vždy vziať 1 kartu Kontaminácie a pri minutí utrpíš 1 Ťažké zranenie.",
+      "keywords": "boj zblizka melee dva zasahy kontaminacia tazke zranenie"
+    },
+    {
+      "id": "nem-faq-4",
+      "category": "Boj & Zranenia",
+      "badge": "Larva",
+      "q": "Ako funguje útok Larvy? Ťahám kartu Útoku votrelca?",
+      "a": "NIE. Pri útoku Larvy (Prekvapivý útok, Útek aj Fáza udalostí) sa nikdy neťahá karta Útoku — namiesto toho sa uplatní INFEST: zober figúrku Larvy z plánu, polož ju na dosku postavy a hráč dostane 1 kartu Kontaminácie na odhadzovací balíček.",
+      "keywords": "larva utok infest kontaminacia doska postavy"
+    },
+    {
+      "id": "nem-faq-5",
+      "category": "Boj & Zranenia",
+      "badge": "Cieľ útoku",
+      "q": "V miestnosti s votrelcom sú dvaja hráči — na koho votrelec zaútočí vo Fáze udalostí?",
+      "a": "Vždy na hráča s NAJMENEJ akčnými kartami v ruke (počítajú sa aj karty Kontaminácie). Pri remíze zaútočí na hráča s žetónom Prvého hráča (alebo najbližšieho v poradí). Pri Prekvapivom útoku alebo Úteku útočí vždy na toho, kto akciu vyvolal.",
+      "keywords": "utok ciel kto je napadnuty najmenej kariet"
+    },
+    {
+      "id": "nem-faq-6",
+      "category": "Kontaminácia",
+      "badge": "Skener",
+      "q": "Naskenoval som kartu Kontaminácie v Jedálni/Sprchách/Oddychu a je INFECTED — odstránim ju?",
+      "a": "NIE! Pri bežnom skenovaní (Oddych, Jedáleň, Sprchy) odstraňuješ iba NEINFIKOVANÉ karty. Karta INFECTED ostáva v tvojom balíčku a na dosku si položíš Larvu! Odstrániť kartu INFECTED aj Larvu dokáže iba Operačná sála (Surgery) alebo Protijed (Antidote).",
+      "keywords": "kontaminacia infected skener odstranit operacna sala protijed"
+    },
+    {
+      "id": "nem-faq-7",
+      "category": "Kontaminácia",
+      "badge": "Karty v ruke",
+      "q": "Počítajú sa karty Kontaminácie do obrany proti Prekvapivému útoku?",
+      "a": "ÁNO! Pri porovnávaní počtu kariet v ruke s číslom na žetóne votrelca sa počítajú VŠETKY karty v ruke (akčné aj kontaminačné). Kontamináciu však nemôžeš použiť na zaplatenie ceny akcie.",
+      "keywords": "kontaminacia prekvapivy utok surprise attack pocet kariet"
+    },
+    {
+      "id": "nem-faq-8",
+      "category": "Fáza udalostí",
+      "badge": "Vývoj vaku",
+      "q": "Vytiahol som z Vaku votrelcov Prázdny žetón (Blank) — je to rozdiel pri Encounteri vs vo Fáze udalostí?",
+      "a": "ÁNO, veľký rozdiel! Pri ENCOUNTERI položíš Hluk do všetkých chodieb pri miestnosti (ak bol posledný vo vaku, pridáš 1 Dospelého) a Blank vrátiš. Vo FÁZE UDALOSTÍ (Vývoj vaku) vždy pridáš 1 Dospelého do Vaku a Blank vrátiš!",
+      "keywords": "blank prazdny zeton vak bag development encounter"
+    },
+    {
+      "id": "nem-faq-9",
+      "category": "Miestnosti & Loď",
+      "badge": "Motory",
+      "q": "Keď opravujem alebo sabotujem Motor, musím povedať ostatným pravdu?",
+      "a": "Nemusíš povedať, či je motor funkčný alebo pokazený, ALE MUSÍŠ pravdivo oznámiť, či si zmenil poradie oboch žetónov motora (alebo si ho nechal tak).",
+      "keywords": "motor oprava sabotaz klamat poradie zetonov"
+    },
+    {
+      "id": "nem-faq-10",
+      "category": "Miestnosti & Loď",
+      "badge": "Oheň",
+      "q": "Keď dám Pass v miestnosti s Ohňom, dostávam zranenie každý ťah ostatných hráčov?",
+      "a": "NIE! Zranenie z Ohňa (1 Ľahké) dostaneš na konci svojho ťahu (vrátane ťahu, v ktorom dáš Pass). Keď už si dal Pass, v zvyšku aktuálneho kola už z Ohňa ďalšie zranenia nedostávaš.",
+      "keywords": "ohen pass zranenie lahke kolo"
+    },
+    {
+      "id": "nem-faq-11",
+      "category": "Miestnosti & Loď",
+      "badge": "Vajcia",
+      "q": "Môžem zničiť Vajcia v Hniezde bojom zblízka bez toho, aby som dostal Kontamináciu?",
+      "a": "ÁNO! Pri ničení nenosených Vajec bojom zblízka neberieš kartu Kontaminácie ani nedostávaš Ťažké zranenie pri minutí. Každé zranenie zničí 1 Vajce (Granát = 2, Molotov = 1), ale po každom pokuse musíš hodiť na Hluk!",
+      "keywords": "vajcia hniezdo znicit melee kontaminacia hluk"
+    },
+    {
+      "id": "nem-faq-12",
+      "category": "Koniec hry",
+      "badge": "Ciele",
+      "q": "Ak loď skočí do hyperpriestoru (koniec Času), zabije to votrelcov pre môj cieľ „Zabiť Kráľovnú / Zničiť Hniezdo“?",
+      "a": "NIE! Hyperskok ani zlý cieľ (mimo Zeme) votrelcov NEZABÍJA — zomrú iba nehibernované postavy. Votrelci a Hniezdo zomrú len pri zničení celej lode (Autodeštrukcia, 2+ pokazené motory, 9. Oheň alebo 9. Porucha).",
+      "keywords": "hyperjump koniec casu kralovna hniezdo ciel znicenie lode"
+    },
+    {
+      "id": "nem-faq-13",
+      "category": "Predmety",
+      "badge": "Zbrane",
+      "q": "Môže Zbrojnica (Armory) nabiť aj klasickú strelnú zbraň alebo môžem meniť náboje?",
+      "a": "NIE. Zbrojnica dobíja iba Energetické zbrane (+2 náboje, max do kapacity). Náboje sa medzi hráčmi nedajú obchodovať (Trade) — vymeniť môžeš iba celú zbraň alebo karty predmetov.",
+      "keywords": "zbrojnica armory naboje obchod trade energeticka zbran"
+    },
+    {
+      "id": "nem-faq-14",
+      "category": "Herné režimy",
+      "badge": "Solo / Coop",
+      "q": "Čo sa mení v Solo režime oproti štandardnej hre?",
+      "a": "Používaš Solo/Coop ciele (potiahneš 2, pri 1. stretnutí vyberieš 1) a počet predmetov v každej preskúmanej miestnosti sa znižuje na polovicu zaokrúhlene nahor (1–2 → 1 predmet; 3–4 → 2 predmety).",
+      "keywords": "solo coop kooperativny rezim predmety polovica"
+    }
+  ],
+  "imagesEn": {
+    "nem_cover": {
+      "title": "Nemesis — Obálka pravidiel",
+      "caption": "Oficiálne pravidlá Nemesis (Awaken Realms / Adam Kwapiński, 28 strán).",
+      "src": "./assets/nemesis/en/nem_cover.webp"
+    },
+    "nem_setup_board": {
+      "title": "Príprava hry (Kroky 1–20)",
+      "caption": "Rozloženie plánu lode, miestností 1/2, motorov, modulov, vaku a dosky votrelcov (Str. 7).",
+      "src": "./assets/nemesis/en/nem_setup_board.webp"
+    },
+    "nem_elements_minis": {
+      "title": "Herné komponenty & Figúrky",
+      "caption": "Plán, dosky postáv, miestnosti, Skener, Vak votrelcov, kocky a všetky figúrky (Str. 2).",
+      "src": "./assets/nemesis/en/nem_elements_minis.webp"
+    },
+    "nem_elements_tokens": {
+      "title": "Žetóny, Markery & Karty",
+      "caption": "Prehľad všetkých žetónov, markerov, balíčkov predmetov, udalostí a kontaminácie (Str. 3).",
+      "src": "./assets/nemesis/en/nem_elements_tokens.webp"
+    },
+    "nem_noise_roll": {
+      "title": "Hod na Hluk & Žetóny prieskumu",
+      "caption": "Výsledky 1–4, Danger, Ticho (X), Sliz a práca s Technickými chodbami (Str. 15).",
+      "src": "./assets/nemesis/en/nem_noise_roll.webp"
+    },
+    "nem_combat_wounds": {
+      "title": "Útok votrelca, Zranenia & Kontaminácia",
+      "caption": "Anatómia karty útoku votrelca, kontrola smrti (ikona krvi), Infest a Skener (Str. 20).",
+      "src": "./assets/nemesis/en/nem_combat_wounds.webp"
+    },
+    "nem_rules_summary": {
+      "title": "Kompletný ťahák pravidiel (Zadná strana)",
+      "caption": "Rýchly prehľad Fázy hráčov, Fázy udalostí, Vývoja vaku, Hluku, Boja a Konca hry (Str. 28).",
+      "src": "./assets/nemesis/en/nem_rules_summary.webp"
+    }
+  },
+  "imagesCz": {},
+  "mediaMap": {
+    "setup": "nem_setup_board",
+    "zones": {
+      "player-phase": "nem_rules_summary",
+      "noise-encounter": "nem_noise_roll",
+      "combat-wounds": "nem_combat_wounds",
+      "event-bag": "nem_rules_summary",
+      "endgame-victory": "nem_setup_board"
+    },
+    "quickVisuals": ["nem_rules_summary", "nem_noise_roll", "nem_combat_wounds", "nem_setup_board"],
+    "chapters": {
+      "nem-ch-overview": ["nem_setup_board", "nem_elements_minis"],
+      "nem-ch-flow": ["nem_rules_summary"],
+      "nem-ch-noise": ["nem_noise_roll"],
+      "nem-ch-markers": ["nem_elements_tokens"],
+      "nem-ch-combat": ["nem_combat_wounds"],
+      "nem-ch-wounds": ["nem_combat_wounds"],
+      "nem-ch-items": ["nem_elements_tokens"],
+      "nem-ch-rooms": ["nem_setup_board"],
+      "nem-ch-endgame": ["nem_rules_summary"]
+    },
+    "faqRefs": ["nem_rules_summary", "nem_noise_roll", "nem_combat_wounds"]
+  },
+  "components": [
+    {
+      "id": "nem-comp-board",
+      "name": "Obojstranný plán lode Nemesis",
+      "qty": "1 ks",
+      "cat": "board",
+      "img": "./assets/nemesis/components/nem_comp_board.webp",
+      "setup": "Základná strana (červené šípky hore); alternatívna strana je na rube.",
+      "desc": "Obsahuje 5 pevných Špeciálnych miestností (Kokpit, Hibernatórium, Motory #1–3), sloty pre miestnosti 1/2, chodby, Technické chodby, Stupnicu času a Autodeštrukciu.",
+      "search": "plan lode mapa"
+    },
+    {
+      "id": "nem-comp-char-boards",
+      "name": "Dosky postáv (6 povolaní)",
+      "qty": "6 ks",
+      "cat": "board",
+      "img": "./assets/nemesis/components/nem_comp_char_boards.webp",
+      "setup": "Každý hráč si vyberie 1 z 2 náhodných postáv (Kapitán, Pilot, Vedec, Prieskumníčka, Vojak, Mechanik).",
+      "desc": "Sleduje 2 sloty Rúk (ťažké predmety), stupnicu Ľahkých zranení, slot pre Sliz, Signál, Larvu a miesto pre balíček a odhadzovací balíček.",
+      "search": "dosky postav kapitan vojak mechanik"
+    },
+    {
+      "id": "nem-comp-rooms",
+      "name": "Dieliky miestností „1“ a „2“",
+      "qty": "11 + 9 ks",
+      "cat": "tokens",
+      "img": "./assets/nemesis/components/nem_comp_rooms.webp",
+      "setup": "Všetkých 11 základných „1“ a 5 náhodných z 9 dodatočných „2“ lícom nadol.",
+      "desc": "Pri odhalení otoč dielik podľa čísla predmetov z žetónu Prieskumu. Farba (červená/žltá/zelená/biela) určuje balíček pre Hľadanie.",
+      "search": "miestnosti dieliky rooms"
+    },
+    {
+      "id": "nem-comp-scanner-bag",
+      "name": "Skener, Doska votrelcov & Vak votrelcov",
+      "qty": "1 + 1 + 1 ks",
+      "cat": "board",
+      "img": "./assets/nemesis/components/nem_comp_scanner_bag.webp",
+      "setup": "Na Dosku votrelcov 5 Vajec a 3 Slabiny; do Vaku štartovné žetóny podľa počtu hráčov.",
+      "desc": "Červená fólia Skenera odhaľuje text INFECTED na kartách Kontaminácie. Vak slúži na ťahanie pri Encounteri a Vývoji vaku.",
+      "search": "skener vak votrelcov doska"
+    },
+    {
+      "id": "nem-comp-dice",
+      "name": "Kocky: 2× Bojová (d6) & 2× Kocka hluku (d10)",
+      "qty": "4 ks",
+      "cat": "tokens",
+      "img": "./assets/nemesis/components/nem_comp_dice.webp",
+      "setup": "Polož vedľa herného plánu na dosah všetkých hráčov.",
+      "desc": "Červené bojové d6 (minutie, Larva/Plazivec, Dospelý, 1 zásah, 2 zásahy) a čierne d10 Kocky hluku (1–4, Danger, Ticho X).",
+      "search": "kocky bojova hluk dice"
+    },
+    {
+      "id": "nem-comp-crew-minis",
+      "name": "Figúrky posádky (6 postáv)",
+      "qty": "6 ks",
+      "cat": "tokens",
+      "img": "./assets/nemesis/components/nem_comp_crew_minis.webp",
+      "setup": "Všetky hrajúce postavy začínajú v Hibernatóriu v strede lode.",
+      "desc": "Detailné figúrky 6 členov posádky s farebnými plastovými krúžkami na podstavce pre rýchle rozlíšenie na tmavom pláne.",
+      "search": "figurky posadka postavy"
+    },
+    {
+      "id": "nem-comp-intruders",
+      "name": "Figúrky votrelcov (Larvy, Plazivci, Dospelí, Ploditelia, Kráľovná)",
+      "qty": "20 ks",
+      "cat": "tokens",
+      "img": "./assets/nemesis/components/nem_comp_intruders.webp",
+      "setup": "6 Lariev, 3 Plazivci, 8 Dospelých, 2 Ploditelia, 1 Kráľovná — pripravené vedľa plánu.",
+      "desc": "5 vývojových štádií votrelcov. Larva má 1 HP a infikuje (Infest); Ploditeľ a Kráľovná pri kontrole smrti vyžadujú 2 karty Útoku!",
+      "search": "votrelci figurky kralovna larva dospely"
+    },
+    {
+      "id": "nem-comp-markers",
+      "name": "Markery: Hluk, Oheň (8), Porucha (8), Dvere (12), Zranenia/Náboje",
+      "qty": "126 ks",
+      "cat": "tokens",
+      "img": "./assets/nemesis/components/nem_comp_markers.webp",
+      "setup": "Roztrieď do zásoby vedľa plánu. Pozor na presný limit 8 Ohňov a 8 Porúch!",
+      "desc": "Žltý Hluk (30), červený Oheň (8 — 9. = výbuch!), modrá Porucha (8 — 9. = výbuch!), Dvere (12 — stoja = zavreté, ležia = zničené), červené kocky Zranení/Nábojov (50) a biele Stavové (18).",
+      "search": "markery ohen porucha hluk dvere"
+    },
+    {
+      "id": "nem-comp-engines-pods",
+      "name": "Žetóny Motorov (6), Záchranné moduly (4) & Vajcia (8)",
+      "qty": "18 ks",
+      "cat": "tokens",
+      "img": "./assets/nemesis/components/nem_comp_engines_pods.webp",
+      "setup": "Ku každému motoru 1 Funkčný + 1 Poškodený tajne na seba; Moduly (2–4 ks) stranou LOCKED; 5 Vajec na Dosku votrelcov.",
+      "desc": "Aspoň 2 z 3 vrchných žetónov Motorov musia byť Funkčné pre prežitie hyperskoku. Záchranný modul odvezie až 2 postavy.",
+      "search": "motory zachranne moduly vajcia"
+    },
+    {
+      "id": "nem-comp-intruder-tokens",
+      "name": "Žetóny votrelcov (27) & Žetóny Prieskumu (20)",
+      "qty": "47 ks",
+      "cat": "tokens",
+      "img": "./assets/nemesis/components/nem_comp_intruder_tokens.webp",
+      "setup": "16 žetónov Prieskumu na nepreskúmané miestnosti; štartovné žetóny votrelcov do Vaku.",
+      "desc": "Žetóny votrelcov zobrazujú typ a číslo Prekvapivého útoku (1–4). Žetóny Prieskumu určujú počet predmetov a okamžitý efekt miestnosti.",
+      "search": "zetony votrelcov prieskum exploration"
+    },
+    {
+      "id": "nem-comp-action-contam",
+      "name": "Akčné karty (60), Ciele (18) & Kontaminácia (27)",
+      "qty": "105 ks",
+      "cat": "cards",
+      "img": "./assets/nemesis/components/nem_comp_action_contam.webp",
+      "setup": "10 akčných kariet pre každú postavu; 1 Osobný + 1 Korporátny cieľ každému; Kontaminácia vedľa Skenera.",
+      "desc": "Akčné karty a Kontaminácia majú rovnaký rub! Kontaminácia zapĺňa ruku a skrýva kódované pole (INFECTED / čistá) čitateľné iba Skenerom.",
+      "search": "akcne karty ciele kontaminacia"
+    },
+    {
+      "id": "nem-comp-items-events",
+      "name": "Predmety (102), Udalosti (20), Útoky votrelcov (20) & Ťažké zranenia (16)",
+      "qty": "158 ks",
+      "cat": "cards",
+      "img": "./assets/nemesis/components/nem_comp_items_events.webp",
+      "setup": "30 Červených, 30 Žltých, 30 Zelených, 12 Modrých (vyrobených); zamiešaj Udalosti, Útoky a Ťažké zranenia.",
+      "desc": "Predmety sa hľadajú v miestnostiach a slúžia aj na Výrobu (modré ikony). Karty Útokov majú dvojakú funkciu: efekt útoku votrelca aj číslo krvi pre jeho výdrž!",
+      "search": "predmety udalosti utoky tazke zranenia"
+    }
+  ]
+}

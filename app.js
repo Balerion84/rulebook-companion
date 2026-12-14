@@ -692,8 +692,109 @@ function dieFaceMarkup(face) {
 
 const ccFireSim = { fp: 6, attCmd: 1, elev: 0, hind: 0, attRoll: 7, morale: 7, defCmd: 0, cover: 2, defRoll: 7, moving: false };
 
+const NEM_NOISE_FACES = ["1", "1", "2", "2", "3", "3", "4", "4", "danger", "silence"];
+const NEM_COMBAT_FACES = ["blank", "creeper", "adult", "hit1", "hit1", "hit2"];
+const nemSim = { noiseFace: "2", combatFace: "hit1", slimed: false, melee: false, target: "adult" };
+
 function renderSimulator(animate = false) {
   const box = document.getElementById("simulatorContainer");
+  if (currentGame.simulatorType === "nem-noise-combat") {
+    const effNoise = (nemSim.noiseFace === "silence" && nemSim.slimed) ? "danger" : nemSim.noiseFace;
+    let noiseTitle = `Chodba #${effNoise}`;
+    let noiseText = `Polož žetón Hluku do chodby #${effNoise} (alebo na pole Technických chodieb). Ak tam už žetón Hluku je → spúšťa sa ENCOUNTER!`;
+    let noiseCls = "text-[var(--primary)]";
+    if (effNoise === "danger") {
+      noiseTitle = nemSim.noiseFace === "silence" ? "DANGER! (Sliz zmenil Ticho!)" : "DANGER (Nebezpečenstvo)!";
+      noiseText = "Všetci votrelci mimo boja zo susedných miestností prídu k tebe. Ak tam žiadni nie sú, polož Hluk do KAŽDEJ prázdnej susednej chodby!";
+      noiseCls = "text-[var(--error)]";
+    } else if (effNoise === "silence") {
+      noiseTitle = "TICHO (X)";
+      noiseText = "Nič sa nedeje, nepokladáš žiadny žetón Hluku.";
+      noiseCls = "text-[var(--success)]";
+    }
+
+    const tMap = { larva: "Larva", creeper: "Plazivec", adult: "Dospelý", breeder: "Ploditeľ", queen: "Kráľovná" };
+    let hits = 0;
+    let combatFaceLabel = "Prázdna (Minutie)";
+    if (nemSim.combatFace === "creeper") {
+      combatFaceLabel = "Zásah (Larva / Plazivec)";
+      if (nemSim.target === "larva" || nemSim.target === "creeper") hits = 1;
+    } else if (nemSim.combatFace === "adult") {
+      combatFaceLabel = "Zásah (Larva / Plazivec / Dospelý)";
+      if (["larva", "creeper", "adult"].includes(nemSim.target)) hits = 1;
+    } else if (nemSim.combatFace === "hit1") {
+      combatFaceLabel = "1 Zásah (každý votrelec)";
+      hits = 1;
+    } else if (nemSim.combatFace === "hit2") {
+      combatFaceLabel = "2 Zásahy (každý votrelec)";
+      hits = nemSim.melee ? 1 : 2;
+    }
+
+    let combatVerdict = "";
+    let combatCls = "text-[var(--muted-foreground)]";
+    if (hits > 0) {
+      const cardCount = (nemSim.target === "breeder" || nemSim.target === "queen") ? "2 karty Útoku (sčítaj krv)" : (nemSim.target === "larva" ? "0 kariet — Larva okamžite zomiera!" : "1 kartu Útoku (porovnaj krv)");
+      combatVerdict = `ZÁSAH! ${hits} zranenie pre cieľ (${tMap[nemSim.target]}). Kontrola smrti: ${cardCount}.${nemSim.melee && nemSim.combatFace === "hit2" ? " (V boji zblízka dáva 2× zásah iba 1 zranenie!)" : ""}`;
+      combatCls = "text-[var(--success)]";
+    } else {
+      combatVerdict = nemSim.melee
+        ? `MINUTIE v Boji zblízka! Tvoja postava okamžite utrpí 1 ŤAŽKÉ ZRANENIE (+ už si si vzal 1 Kontamináciu)!`
+        : `MINUTIE! Zbraň spotrebovala 1 náboj, ${tMap[nemSim.target]} neutrpel žiadne zranenie.`;
+      combatCls = "text-[var(--error)]";
+    }
+
+    box.innerHTML = `
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--card-border)] pb-3">
+        <div>
+          <h2 class="text-base font-bold">2. Simulátor Kocky hluku (d10) &amp; Bojovej kocky (d6)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Vyskúšaj si reálne pravdepodobnosti oboch kociek Nemesis, vplyv Slizu a rozdiel medzi Streľbou a Bojom zblízka.</p>
+        </div>
+        <div class="flex gap-2">
+          <button id="nemRollNoiseBtn" type="button" class="text-xs font-semibold px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">Hoď Hluk (d10)</button>
+          <button id="nemRollCombatBtn" type="button" class="text-xs font-semibold px-3 py-2 rounded-lg bg-[var(--error)] text-white hover:opacity-90 cursor-pointer">Hoď Boj (d6)</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-sm">Kocka hluku (d10)</span>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="nemSlimeCb" type="checkbox" ${nemSim.slimed ? "checked" : ""} class="accent-[var(--primary)]" /> Mám Sliz (Slime)</label>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--secondary)] border border-[var(--border)] space-y-1 ${animate ? 'die-animate' : ''}">
+            <div class="text-base font-black ${noiseCls}">${escapeHtml(noiseTitle)}</div>
+            <p class="text-xs leading-relaxed">${escapeHtml(noiseText)}</p>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-sm">Bojová kocka (d6)</span>
+            <div class="flex items-center gap-2">
+              <select id="nemTargetSel" class="text-xs px-2 py-1 rounded bg-[var(--secondary)] border border-[var(--border)] cursor-pointer">
+                ${Object.entries(tMap).map(([k, v]) => `<option value="${k}" ${nemSim.target === k ? "selected" : ""}>${v}</option>`).join("")}
+              </select>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="nemMeleeCb" type="checkbox" ${nemSim.melee ? "checked" : ""} class="accent-[var(--error)]" /> Zblízka</label>
+            </div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--secondary)] border border-[var(--border)] space-y-1 ${animate ? 'die-animate' : ''}">
+            <div class="text-xs font-mono text-[var(--muted-foreground)]">Padlo: <strong>${escapeHtml(combatFaceLabel)}</strong>${nemSim.melee ? " · (+1 Kontaminácia)" : " · (−1 Náboj)"}</div>
+            <div class="text-xs sm:text-sm font-bold ${combatCls}">${escapeHtml(combatVerdict)}</div>
+          </div>
+        </div>
+      </div>
+    `;
+    box.querySelector("#nemRollNoiseBtn").addEventListener("click", () => {
+      nemSim.noiseFace = NEM_NOISE_FACES[Math.floor(Math.random() * NEM_NOISE_FACES.length)];
+      renderSimulator(true);
+    });
+    box.querySelector("#nemRollCombatBtn").addEventListener("click", () => {
+      nemSim.combatFace = NEM_COMBAT_FACES[Math.floor(Math.random() * NEM_COMBAT_FACES.length)];
+      renderSimulator(true);
+    });
+    box.querySelector("#nemSlimeCb").addEventListener("change", e => { nemSim.slimed = e.target.checked; renderSimulator(false); });
+    box.querySelector("#nemMeleeCb").addEventListener("change", e => { nemSim.melee = e.target.checked; renderSimulator(false); });
+    box.querySelector("#nemTargetSel").addEventListener("change", e => { nemSim.target = e.target.value; renderSimulator(false); });
+    return;
+  }
   if (currentGame.simulatorType === "cc-fire") {
     const effFp = ccFireSim.fp + ccFireSim.attCmd + ccFireSim.elev - ccFireSim.hind;
     const attackTotal = effFp + ccFireSim.attRoll;
@@ -1124,15 +1225,205 @@ const ccTracker = {
   lastTimeNote: ""
 };
 
+const nemTracker = {
+  players: 4,
+  time: 15,
+  selfDestruct: null,
+  fire: 0,
+  malfunction: 0,
+  podsUnlocked: false,
+  eggs: 5,
+  bag: [],
+  lastLog: ""
+};
+
+function resetNemesisBag(players) {
+  nemTracker.players = players;
+  nemTracker.bag = [
+    { type: "blank", label: "Prázdny (Blank)", num: 0 },
+    { type: "larva", label: "Larva", num: 1 },
+    { type: "larva", label: "Larva", num: 1 },
+    { type: "larva", label: "Larva", num: 1 },
+    { type: "larva", label: "Larva", num: 1 },
+    { type: "creeper", label: "Plazivec (Creeper)", num: 1 },
+    { type: "queen", label: "Kráľovná (Queen)", num: 4 }
+  ];
+  const adultNums = [2, 2, 3, 3, 3, 4, 4, 4];
+  for (let i = 0; i < 3 + players; i++) {
+    nemTracker.bag.push({ type: "adult", label: "Dospelý (Adult)", num: adultNums[i % adultNums.length] });
+  }
+}
+resetNemesisBag(4);
+
 function renderCompanionTool() {
   const root = document.getElementById("companionToolRoot");
-  if (currentGame.id === "combat-commander") {
+  if (currentGame.id === "nemesis") {
+    renderNemesisShipTerminal(root);
+  } else if (currentGame.id === "combat-commander") {
     renderCcTacticalTracker(root);
   } else if (currentGame.id === "dune-imperium-uprising") {
     renderDuneRivalTool(root);
   } else {
     renderKotTableTracker(root);
   }
+}
+
+function renderNemesisShipTerminal(root) {
+  const counts = { blank: 0, larva: 0, creeper: 0, adult: 0, breeder: 0, queen: 0 };
+  nemTracker.bag.forEach(t => { if (counts[t.type] !== undefined) counts[t.type]++; });
+  const hibOpen = nemTracker.time <= 8 && nemTracker.time > 0;
+  const sdCritical = nemTracker.selfDestruct !== null && nemTracker.selfDestruct <= 3 && nemTracker.selfDestruct > 0;
+  const shipDead = nemTracker.fire >= 9 || nemTracker.malfunction >= 9 || nemTracker.selfDestruct === 0;
+
+  root.innerHTML = `
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--card-border)] pb-3">
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Živá pomôcka pri stole · Lodný AI Terminál</div>
+        <h2 class="text-base font-bold">Nemesis: Stupnica času, Autodeštrukcia &amp; Digitálny Vak votrelcov</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">Sleduj Čas, Hibernáciu, Oheň/Poruchy (max 8!) a ťahaj žetóny z Vaku pre Encounter aj Vývoj vaku jedným klikom.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <select id="nemPlayersSel" class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)] cursor-pointer">
+          ${[1, 2, 3, 4, 5].map(n => `<option value="${n}" ${nemTracker.players === n ? "selected" : ""}>${n} ${n === 1 ? "hráč" : n <= 4 ? "hráči" : "hráčov"}</option>`).join("")}
+        </select>
+        <button id="nemResetShipBtn" type="button" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)] cursor-pointer">Nová hra</button>
+      </div>
+    </div>
+
+    ${shipDead ? `<div class="p-3 rounded-xl bg-[var(--error)]/15 border border-[var(--error)] text-xs sm:text-sm font-bold text-[var(--error)]">KRITICKÉ ZLYHANIE: LOĎ NEMESIS VYBUCHLA! Všetci na palube (vrátane hibernovaných a votrelcov) zomreli.</div>` : ""}
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+      <!-- Time & Self-Destruct -->
+      <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-sm">Čas &amp; Autodeštrukcia</span>
+          <span class="font-mono font-black text-base ${nemTracker.time === 0 ? 'text-[var(--error)]' : hibOpen ? 'text-[var(--primary)]' : ''}">Čas: ${nemTracker.time}</span>
+        </div>
+        <div class="flex gap-1.5">
+          <button id="nemNextTurnBtn" type="button" class="flex-1 text-xs font-semibold px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">Ďalšie kolo (−1 Čas)</button>
+          <button id="nemSdToggleBtn" type="button" class="px-2.5 py-2 rounded-lg border font-semibold cursor-pointer ${nemTracker.selfDestruct !== null ? 'bg-[var(--error)]/15 border-[var(--error)] text-[var(--error)]' : 'bg-[var(--secondary)] border-[var(--border)]'}">${nemTracker.selfDestruct === null ? "Spustiť SD (6)" : `SD: ${nemTracker.selfDestruct}`}</button>
+        </div>
+        ${hibOpen ? `<div class="p-2 rounded bg-[var(--primary)]/15 border border-[var(--primary)]/40 font-semibold">Modré polia: Hibernatórium je OTVORENÉ!</div>` : ""}
+        ${nemTracker.time === 0 ? `<div class="p-2 rounded bg-[var(--error)]/15 border border-[var(--error)]/40 font-semibold">HYPERSKOK! Nehibernovaní zomrú → Kontrola Motorov &amp; Súradníc!</div>` : ""}
+        ${sdCritical ? `<div class="p-2 rounded bg-[var(--warning)]/15 border border-[var(--warning)]/40 font-semibold">Žlté pole SD: Nedá sa zastaviť &amp; všetky moduly ODOMKNUTÉ!</div>` : ""}
+      </div>
+
+      <!-- Digital Intruder Bag -->
+      <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-sm">Vak votrelcov</span>
+          <span class="font-mono font-bold text-[var(--primary)]">${nemTracker.bag.length} žetónov</span>
+        </div>
+        <div class="grid grid-cols-3 gap-1 text-center font-mono text-[11px]">
+          <div class="p-1 rounded bg-[var(--secondary)]">Larva: <strong>${counts.larva}</strong></div>
+          <div class="p-1 rounded bg-[var(--secondary)]">Plaz.: <strong>${counts.creeper}</strong></div>
+          <div class="p-1 rounded bg-[var(--secondary)]">Dosp.: <strong>${counts.adult}</strong></div>
+          <div class="p-1 rounded bg-[var(--secondary)]">Plod.: <strong>${counts.breeder}</strong></div>
+          <div class="p-1 rounded bg-[var(--secondary)]">Kráľ.: <strong>${counts.queen}</strong></div>
+          <div class="p-1 rounded bg-[var(--secondary)]">Blank: <strong>${counts.blank}</strong></div>
+        </div>
+        <div class="flex gap-1.5">
+          <button id="nemDrawEncBtn" type="button" class="flex-1 text-xs font-semibold px-2.5 py-2 rounded-lg bg-[var(--error)] text-white hover:opacity-90 cursor-pointer">Encounter (Ťah)</button>
+          <button id="nemBagDevBtn" type="button" class="flex-1 text-xs font-semibold px-2.5 py-2 rounded-lg bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">Vývoj vaku (Krok 8)</button>
+        </div>
+      </div>
+
+      <!-- Ship Integrity: Fire, Malfunction, Pods, Eggs -->
+      <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+        <div class="font-bold text-sm">Integrita lode (Max 8!)</div>
+        ${[["fire", "Oheň (9. = výbuch)", 9], ["malfunction", "Poruchy (9. = výbuch)", 9], ["eggs", "Vajcia v Hniezde", 8]].map(([k, lbl, maxV]) => `
+          <div class="flex items-center justify-between p-1.5 px-2 rounded-lg border ${k !== "eggs" && nemTracker[k] >= 7 ? 'bg-[var(--error)]/15 border-[var(--error)]' : 'bg-[var(--secondary)] border-[var(--border)]'}">
+            <span><strong>${lbl}:</strong> ${nemTracker[k]}${k !== "eggs" ? " / 8" : ""}</span>
+            <div class="flex gap-1">
+              <button type="button" data-nem-adj="${k}:-1" class="w-6 h-6 rounded bg-[var(--card)] border border-[var(--border)] cursor-pointer">−</button>
+              <button type="button" data-nem-adj="${k}:1" class="w-6 h-6 rounded bg-[var(--card)] border border-[var(--border)] cursor-pointer">+</button>
+            </div>
+          </div>
+        `).join("")}
+        <button id="nemPodsBtn" type="button" class="w-full py-1.5 rounded-lg border font-semibold cursor-pointer ${nemTracker.podsUnlocked ? 'bg-[var(--success)]/15 border-[var(--success)] text-[var(--success)]' : 'bg-[var(--secondary)] border-[var(--border)]'}">Záchranné moduly: ${nemTracker.podsUnlocked ? "ODOMKNUTÉ" : "ZAMKNUTÉ"}</button>
+      </div>
+    </div>
+
+    ${nemTracker.lastLog ? `<div class="p-3 rounded-xl bg-[var(--secondary)] border border-[var(--border)] text-xs sm:text-sm leading-relaxed"><strong>Log Terminálu:</strong> ${escapeHtml(nemTracker.lastLog)}</div>` : ""}
+  `;
+
+  root.querySelector("#nemPlayersSel").addEventListener("change", e => {
+    resetNemesisBag(Number(e.target.value));
+    nemTracker.lastLog = `Vak inicializovaný pre ${nemTracker.players} hráčov (${nemTracker.bag.length} žetónov).`;
+    renderNemesisShipTerminal(root);
+  });
+  root.querySelector("#nemResetShipBtn").addEventListener("click", () => {
+    nemTracker.time = 15; nemTracker.selfDestruct = null; nemTracker.fire = 0; nemTracker.malfunction = 0; nemTracker.podsUnlocked = false; nemTracker.eggs = 5; nemTracker.lastLog = "Loď Nemesis resetovaná do štartovného stavu.";
+    resetNemesisBag(nemTracker.players);
+    renderNemesisShipTerminal(root);
+  });
+  root.querySelector("#nemNextTurnBtn").addEventListener("click", () => {
+    if (nemTracker.time > 0) nemTracker.time--;
+    if (nemTracker.selfDestruct !== null && nemTracker.selfDestruct > 0) {
+      nemTracker.selfDestruct--;
+      if (nemTracker.selfDestruct <= 3) nemTracker.podsUnlocked = true;
+    }
+    nemTracker.lastLog = `Fáza udalostí: Čas = ${nemTracker.time}${nemTracker.selfDestruct !== null ? `, Autodeštrukcia = ${nemTracker.selfDestruct}` : ""}. Nezabudni: Útok votrelcov → Oheň → Karta udalosti → Vývoj vaku!`;
+    renderNemesisShipTerminal(root);
+  });
+  root.querySelector("#nemSdToggleBtn").addEventListener("click", () => {
+    if (nemTracker.selfDestruct === null) {
+      nemTracker.selfDestruct = 6;
+      nemTracker.lastLog = "Autodeštrukcia SPUSTENÁ na poli 6! (Na poli 3 už nepôjde zastaviť.)";
+    } else if (nemTracker.selfDestruct > 3) {
+      nemTracker.selfDestruct = null;
+      nemTracker.lastLog = "Autodeštrukcia úspešne ZASTAVENÁ.";
+    } else {
+      nemTracker.lastLog = "CHYBA: Autodeštrukcia je už na žltom poli (≤3) — nedá sa zastaviť!";
+    }
+    renderNemesisShipTerminal(root);
+  });
+  root.querySelector("#nemDrawEncBtn").addEventListener("click", () => {
+    if (!nemTracker.bag.length) { nemTracker.lastLog = "Vak je prázdny!"; renderNemesisShipTerminal(root); return; }
+    const idx = Math.floor(Math.random() * nemTracker.bag.length);
+    const tok = nemTracker.bag.splice(idx, 1)[0];
+    if (tok.type === "blank") {
+      if (nemTracker.bag.length === 0) nemTracker.bag.push({ type: "adult", label: "Dospelý (Adult)", num: 3 });
+      nemTracker.bag.push(tok);
+      nemTracker.lastLog = "ENCOUNTER → Prázdny žetón (Blank)! Polož Hluk do KAŽDEJ chodby pri miestnosti. Blank vrátený do vaku.";
+    } else {
+      nemTracker.lastLog = `ENCOUNTER → ${tok.label} (číslo Prekvapenia: ${tok.num})! Zmaž Hluk pri miestnosti, polož figúrku. Ak máš v ruke < ${tok.num} kariet → PREKVAPIVÝ ÚTOK!`;
+    }
+    renderNemesisShipTerminal(root);
+  });
+  root.querySelector("#nemBagDevBtn").addEventListener("click", () => {
+    if (!nemTracker.bag.length) { nemTracker.lastLog = "Vak je prázdny!"; renderNemesisShipTerminal(root); return; }
+    const idx = Math.floor(Math.random() * nemTracker.bag.length);
+    const tok = nemTracker.bag.splice(idx, 1)[0];
+    if (tok.type === "larva") {
+      nemTracker.bag.push({ type: "adult", label: "Dospelý (Adult)", num: 3 });
+      nemTracker.lastLog = "VÝVOJ VAKU → Larva vyradená, do vaku pridaný 1 Dospelý (Adult)!";
+    } else if (tok.type === "creeper") {
+      nemTracker.bag.push({ type: "breeder", label: "Ploditeľ (Breeder)", num: 4 });
+      nemTracker.lastLog = "VÝVOJ VAKU → Plazivec vyradený, do vaku pridaný 1 Ploditeľ (Breeder)!";
+    } else if (tok.type === "adult" || tok.type === "breeder") {
+      nemTracker.bag.push(tok);
+      nemTracker.lastLog = `VÝVOJ VAKU → ${tok.label}: VŠETCI hráči mimo boja hádžu v poradí na Hluk! Žetón vrátený do vaku.`;
+    } else if (tok.type === "queen") {
+      nemTracker.bag.push(tok);
+      nemTracker.eggs = Math.min(8, nemTracker.eggs + 1);
+      nemTracker.lastLog = "VÝVOJ VAKU → Kráľovná: ak je niekto v Hniezde → Encounter s Kráľovnou! Inak pridané +1 Vajce na Dosku votrelcov. Žetón vrátený.";
+    } else {
+      nemTracker.bag.push(tok);
+      nemTracker.bag.push({ type: "adult", label: "Dospelý (Adult)", num: 3 });
+      nemTracker.lastLog = "VÝVOJ VAKU → Prázdny (Blank): Do vaku pridaný 1 Dospelý (Adult) a Blank vrátený späť!";
+    }
+    renderNemesisShipTerminal(root);
+  });
+  root.querySelectorAll("[data-nem-adj]").forEach(btn => btn.addEventListener("click", () => {
+    const [k, d] = btn.dataset.nemAdj.split(":");
+    nemTracker[k] = Math.max(0, Math.min(9, nemTracker[k] + Number(d)));
+    renderNemesisShipTerminal(root);
+  }));
+  root.querySelector("#nemPodsBtn").addEventListener("click", () => {
+    nemTracker.podsUnlocked = !nemTracker.podsUnlocked;
+    renderNemesisShipTerminal(root);
+  });
 }
 
 function renderCcTacticalTracker(root) {

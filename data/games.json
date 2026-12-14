@@ -1,5 +1,10 @@
 [
   {
+    "id": "nemesis",
+    "title": "Nemesis",
+    "file": "./data/nemesis.json"
+  },
+  {
     "id": "combat-commander",
     "title": "Combat Commander: Europe",
     "file": "./data/combat-commander.json"
