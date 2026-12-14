@@ -1171,5 +1171,87 @@
       }
     }
   },
-  "skin": "kot"
+  "skin": "kot",
+  "glossary": [
+    {
+      "id": "kot-tokyo-city",
+      "title": "Tokyo City",
+      "en": "Tokyo City",
+      "type": "Zóna plánu",
+      "ref": "Str. 5",
+      "terms": [
+        "Tokyo City",
+        "Tokia",
+        "Tokiu",
+        "Tokio"
+      ],
+      "summary": "Vstup = +1★. Štart tvojho ďalšieho ťahu v Tokiu = +2★! Kým si v Tokiu, útočíš na VŠETKÝCH mimo Tokia, ale NEMÔŽEŠ sa liečiť kockami ♥!",
+      "imgKey": "kot_tokyo_control",
+      "chapterId": "ch-tokyo"
+    },
+    {
+      "id": "kot-tokyo-bay",
+      "title": "Tokyo Bay (5–6 hráčov)",
+      "en": "Tokyo Bay",
+      "type": "Zóna plánu",
+      "ref": "Str. 5",
+      "terms": [
+        "Tokyo Bay"
+      ],
+      "summary": "Otvorené LEN keď žije 5 alebo 6 príšer! Funguje rovnako ako Tokyo City (+1★ vstup, +2★ štart, bez liečenia ♥). Ak počet živých príšer klesne na 4, príšera v Bay ho musí okamžite opustiť.",
+      "imgKey": "kot_tokyo_control",
+      "chapterId": "ch-tokyo"
+    },
+    {
+      "id": "kot-yield",
+      "title": "Ústup z Tokia (Yielding)",
+      "en": "Yielding Tokyo",
+      "type": "Pravidlo boja",
+      "ref": "Str. 5",
+      "terms": [
+        "Ústup",
+        "ustúpiť",
+        "opustiť Tokio",
+        "Yielding"
+      ],
+      "summary": "Keď v Tokiu utrpíš zranenie 🐾 od príšery mimo Tokia, môžeš (nemusíš) ustúpiť. Zranenie si však stále započítaš! Útočník musí zaujať tvoje miesto v Tokiu (+1★).",
+      "imgKey": "kot_tokyo_control",
+      "chapterId": "ch-tokyo"
+    },
+    {
+      "id": "kot-power-cards",
+      "title": "Karty schopností (Keep / Discard)",
+      "en": "Power Cards (Keep / Discard)",
+      "type": "Komponent & Pravidlo",
+      "ref": "Str. 6",
+      "terms": [
+        "Karty schopností",
+        "Keep",
+        "Discard",
+        "Zostaň",
+        "Zahoď"
+      ],
+      "summary": "Kupujú sa za Energiu ⚡ (za 2⚡ môžeš vymeniť celú ponuku 3 kariet). Keep (trvalé) ostávajú pred tebou; Discard (jednorazové) sa vyhodnotia ihneď a zahodia.",
+      "imgKey": "kot_card_anatomy",
+      "chapterId": "ch-cards"
+    },
+    {
+      "id": "kot-dice",
+      "title": "Kocky & Vyhodnotenie symbolov",
+      "en": "Dice & Symbols",
+      "type": "Pravidlo ťahu",
+      "ref": "Str. 4",
+      "terms": [
+        "zelená kocka",
+        "zelenú kocku",
+        "trojica",
+        "trojice",
+        "Liečenie",
+        "Energia"
+      ],
+      "summary": "Máš 1 hod + 2 prehodenia (ľubovoľný počet kociek). Trojica čísel = hodnota čísla v ★ (+1★ za každú ďalšiu zhodnú kocku). ⚡ = +1 Energia, 🐾 = útok, ♥ = +1 život (len mimo Tokia, max. 10♥).",
+      "imgKey": "kot_dice_effects",
+      "chapterId": "ch-dice"
+    }
+  ]
 }

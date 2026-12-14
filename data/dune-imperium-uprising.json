@@ -2453,5 +2453,175 @@
       }
     ]
   },
-  "skin": "dune"
+  "skin": "dune",
+  "glossary": [
+    {
+      "id": "dune-shield-wall",
+      "title": "Štítová stena (Shield Wall)",
+      "en": "Shield Wall",
+      "cz": "Štítová stěna",
+      "type": "Pravidlo boja",
+      "ref": "Str. 13",
+      "terms": [
+        "Shield Wall",
+        "Shield Wallu",
+        "Štítová stena",
+        "Štítová stěna",
+        "Štítovú stenu"
+      ],
+      "summary": "Kým stojí Shield Wall, Piesočné červy NEMÔŽU vstúpiť do chránených lokácií (Arrakeen, Spice Refinery, Imperial Basin). Zničíš ho kartou Family Atomics alebo poľom Test Station!",
+      "imgKey": "dune_shield_wall",
+      "chapterId": "dune-ch-combat"
+    },
+    {
+      "id": "dune-worms",
+      "title": "Piesočné červy (Sandworms)",
+      "en": "Sandworms",
+      "cz": "Píseční červi",
+      "type": "Bojová jednotka",
+      "ref": "Str. 13",
+      "terms": [
+        "Piesočné červy",
+        "Piesočných červov",
+        "Piesočného červa",
+        "Píseční červi",
+        "Písečného červa",
+        "Sandworms",
+        "Maker Hooks",
+        "Háky na tvůrce"
+      ],
+      "summary": "Každý červ má bojovú silu 3 a ZDVОJNÁSOBUJE (2×) všetky tvoje odmeny z Konfliktu! Na ich privolanie potrebuješ Maker Hooks (z poľa Sietch Tabr). Po Konflikte sa vracajú do zásoby.",
+      "imgKey": "dune_combat_battle_icons",
+      "chapterId": "dune-ch-combat"
+    },
+    {
+      "id": "dune-spies",
+      "title": "Špióni & Pozorovacie stanovištia",
+      "en": "Spies & Observation Posts",
+      "cz": "Špioni & Pozorovací stanoviště",
+      "type": "Nová mechanika Uprising",
+      "ref": "Str. 10",
+      "terms": [
+        "Špióni",
+        "Špiónov",
+        "Špióna",
+        "Špión",
+        "Špioni",
+        "Špiona",
+        "Spies",
+        "Observation Post"
+      ],
+      "summary": "Umiestňujú sa na prázdne kruhy (stanovištia) medzi poliami. Odvolaním vlastného Špióna môžeš: 1) Vstúpiť na obsadené pole (Infiltrate), ALEBO 2) Potiahnuť 1 kartu pri návšteve priľahlého poľa.",
+      "imgKey": "dune_spies_post",
+      "chapterId": "dune-ch-spies"
+    },
+    {
+      "id": "dune-contracts",
+      "title": "Kontrakty (CHOAM modul)",
+      "en": "Contracts (CHOAM)",
+      "cz": "Kontrakty (CHOAM)",
+      "type": "Voliteľný modul",
+      "ref": "Str. 16",
+      "terms": [
+        "Kontrakty",
+        "Kontraktov",
+        "Kontrakt",
+        "Contracts",
+        "CHOAM"
+      ],
+      "summary": "Získavajú sa na vybraných poliach a plnia okamžite pri splnení podmienky za Solari, zdroje alebo víťazné body.",
+      "imgKey": "dune_choam_module",
+      "chapterId": "dune-ch-choam"
+    },
+    {
+      "id": "dune-swordmaster",
+      "title": "Swordmaster (3. Agent)",
+      "en": "Swordmaster",
+      "cz": "Mistr meče",
+      "type": "Akcia & Postava",
+      "ref": "Str. 9",
+      "terms": [
+        "Swordmaster",
+        "Swordmastera",
+        "Mistr meče",
+        "Mistra meče"
+      ],
+      "summary": "Získava sa na poli Swordmaster za 8 Solari. Natrvalo ti odomkne 3. Agenta na každé zostávajúce kolo hry!",
+      "spaceId": "swordmaster",
+      "chapterId": "dune-ch-agent"
+    },
+    {
+      "id": "dune-high-council",
+      "title": "High Council (+2 Presvedčivosti)",
+      "en": "High Council",
+      "cz": "Vysoká rada",
+      "type": "Akcia plánu",
+      "ref": "Str. 9",
+      "terms": [
+        "High Council",
+        "Vysoká rada",
+        "Vysoké rady"
+      ],
+      "summary": "Za 5 Solari získaš kreslo vo Vysokej rade — natrvalo +2 Presvedčivosti (Persuasion) v každej Reveal fáze!",
+      "spaceId": "high-council",
+      "chapterId": "dune-ch-agent"
+    },
+    {
+      "id": "dune-hagal",
+      "title": "Rod Hagal & Rivali (1–2 hráči)",
+      "en": "House Hagal & Rivals",
+      "cz": "Rod Hagal & Sokové",
+      "type": "Supplement 1–2P",
+      "ref": "Supplement Str. 2–6",
+      "terms": [
+        "House Hagal",
+        "Rod Hagal",
+        "Rival",
+        "Rivala",
+        "Rivali",
+        "Rivalov",
+        "Scheme",
+        "Pikle"
+      ],
+      "summary": "Automatický súper pre 1–2 hráčov. Riadi sa balíčkom kariet House Hagal, zbiera zdroje na Swordmastera a body (★), a pri 3. Špiónovi spúšťa Scheme!",
+      "imgKey": "dune_rivals_card",
+      "chapterId": "dune-ch-rivals"
+    },
+    {
+      "id": "dune-intrigue",
+      "title": "Karty intríg",
+      "en": "Intrigue Cards",
+      "cz": "Karty intrik",
+      "type": "Komponent",
+      "ref": "Str. 11",
+      "terms": [
+        "Intrigy",
+        "Intríg",
+        "Intrigu",
+        "Intrigue"
+      ],
+      "summary": "Tajné karty rozdelené na Plot (počas ťahu), Combat (v boji) a Endgame (na konci hry). Môžu zvrátiť Konflikt aj poradie bodov!",
+      "imgKey": "dune_factions_intrigue",
+      "chapterId": "dune-ch-concepts"
+    },
+    {
+      "id": "dune-alliance",
+      "title": "Vplyv & Aliancia frakcie",
+      "en": "Influence & Alliance",
+      "cz": "Vliv & Spojenectví",
+      "type": "Frakcie",
+      "ref": "Str. 12",
+      "terms": [
+        "Aliancia",
+        "Alianciu",
+        "Spojenectví",
+        "Vplyv",
+        "Vplyvu",
+        "Vliv"
+      ],
+      "summary": "Na 2. poli frakcie získaš 1★ (o ktorý prídeš pri poklese pod 2). Na 4. poli získaš Žeton aliancie (+1★), ktorý ti môže súper prebrať, ak ťa predbehne!",
+      "imgKey": "dune_factions_intrigue",
+      "chapterId": "dune-ch-concepts"
+    }
+  ]
 }

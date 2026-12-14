@@ -298,3 +298,28 @@ mark.search-hl {
 @media (max-width: 640px) {
   .board-pin { width: 24px; height: 24px; font-size: 10px; }
 }
+
+/* Inline Clickable Glossary / Component / Rule Keyword Links */
+.glossary-link {
+  display: inline;
+  padding: 0 2px;
+  margin: 0;
+  border: none;
+  border-bottom: 1.5px dotted var(--link);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--link) 9%, transparent);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+.glossary-link:hover,
+.glossary-link:focus-visible {
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
+  border-bottom-style: solid;
+  border-bottom-color: var(--primary);
+  color: var(--primary);
+  outline: none;
+}
+

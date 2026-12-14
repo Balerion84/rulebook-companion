@@ -926,5 +926,197 @@
         ]
       }
     }
-  }
+  },
+  "glossary": [
+    {
+      "id": "cc-op-fire",
+      "title": "Op Fire (Príležitostná paľba)",
+      "en": "Opportunity Fire",
+      "type": "Akcia (Reaction)",
+      "ref": "Str. 13",
+      "terms": [
+        "Op Fire",
+        "Opportunity Fire"
+      ],
+      "summary": "Hrá sa počas súperovho rozkazu Move ako reakcia na pohybujúcu sa jednotku. Dôležité: Pri Op Fire znamená REMÍZA (Attack = Defense) okamžitý BREAK namiesto Suppressed!",
+      "imgKey": "cc_weapons_los",
+      "chapterId": "cc-ch-orders"
+    },
+    {
+      "id": "cc-fire-attack",
+      "title": "Streľba (Fire Attack)",
+      "en": "Fire Attack",
+      "type": "Rozkaz (Order)",
+      "ref": "Str. 12–13",
+      "terms": [
+        "Fire Attack",
+        "Streľba",
+        "Streľby"
+      ],
+      "summary": "Attack Total = FP + Veliteľ ±1 prevýšenie − max. Hindrance + 2k6 vs Defense Total = Morálka + Veliteľ + najlepší Cover + 2k6. Attack > Defense = Break (už Broken → Eliminácia!); = = Suppressed (pri pohybe Break).",
+      "imgKey": "cc_weapons_los",
+      "chapterId": "cc-ch-orders"
+    },
+    {
+      "id": "cc-melee",
+      "title": "Boj zblízka (Melee)",
+      "en": "Melee",
+      "type": "Boj",
+      "ref": "Str. 15",
+      "terms": [
+        "Melee",
+        "Boj zblízka"
+      ],
+      "summary": "Zbrane a terén sa NEPOČÍTAJÚ (okrem Bunker/Pillbox pre obrancu pri remíze). Súčet FP jednotiek +1 za orámované FP + 2k6 (neaktívny hráč hádže prvý). Nižší súčet je celý eliminovaný; remíza = zomrú obe strany!",
+      "chapterId": "cc-ch-orders"
+    },
+    {
+      "id": "cc-rout",
+      "title": "Ústup (Rout)",
+      "en": "Rout",
+      "type": "Rozkaz (Order)",
+      "ref": "Str. 14",
+      "terms": [
+        "Rout",
+        "Ústup"
+      ],
+      "summary": "Max. 1× za ťah. Pre každú Broken jednotku: ak 2k6 > Morálka + Veliteľ + Cover, ustúpi o rozdiel hexov smerom k vlastnej hrane mapy (bez Op Fire a drôtu, ale míny platia!).",
+      "imgKey": "cc_broken_units",
+      "chapterId": "cc-ch-units"
+    },
+    {
+      "id": "cc-recover",
+      "title": "Zotavenie (Recover)",
+      "en": "Recover",
+      "type": "Rozkaz (Order)",
+      "ref": "Str. 14",
+      "terms": [
+        "Recover",
+        "Zotavenie",
+        "Rally"
+      ],
+      "summary": "Max. 1× za ťah. Zmaže všetky žetóny Suppressed. Pre Broken jednotky: hod 2k6 < Morálka + Veliteľ + Cover = Rally (otoč na Healthy); hod = = Suppressed.",
+      "imgKey": "cc_broken_units",
+      "chapterId": "cc-ch-units"
+    },
+    {
+      "id": "cc-los",
+      "title": "Výhľad (LOS) & Hindrance",
+      "en": "Line of Sight & Hindrance",
+      "type": "Pravidlo mapy",
+      "ref": "Str. 8–9",
+      "terms": [
+        "LOS",
+        "Hindrance",
+        "Cover"
+      ],
+      "summary": "LOS sa ťahá zo stredu do stredu hexu. Zablokovaný LOS bráni streľbe. Hindrance (dym, obilie, krovie) sa odpočíta od FP (počíta sa najvyšší alebo súčet podľa terénu); Cover sa pripočíta k Obrancovi.",
+      "imgKey": "cc_weapons_los",
+      "chapterId": "cc-ch-los-weapons"
+    },
+    {
+      "id": "cc-triggers",
+      "title": "Die Triggers (Time!, Event!, Sniper!, Jammed!)",
+      "en": "Die Triggers",
+      "type": "Fate balíček",
+      "ref": "Str. 4 (1.9.1)",
+      "terms": [
+        "Die Trigger",
+        "Die Triggers",
+        "Time!",
+        "Event!",
+        "Sniper!",
+        "Jammed!"
+      ],
+      "summary": "Červený rámik na Fate karte! Trigger sa VŽDY vyrieši CELÝ ešte PRED aplikáciou výsledku samotného hodu. Hod počas vyhodnocovania triggeru NIKDY nespustí ďalší trigger.",
+      "imgKey": "cc_die_triggers",
+      "chapterId": "cc-ch-fate"
+    },
+    {
+      "id": "cc-sudden-death",
+      "title": "Sudden Death",
+      "en": "Sudden Death",
+      "type": "Koniec hry",
+      "ref": "Str. 17",
+      "terms": [
+        "Sudden Death"
+      ],
+      "summary": "Keď Time marker dosiahne alebo prekročí Sudden Death marker, pri každom ďalšom Time! sa hodí 2k6: ak je hod < aktuálny Čas, hra okamžite končí a vyhráva strana s VP!",
+      "imgKey": "cc_track_markers",
+      "chapterId": "cc-ch-seq"
+    },
+    {
+      "id": "cc-posture",
+      "title": "Posture (Limit ruky)",
+      "en": "Posture (Attacker / Recon / Defender)",
+      "type": "Príprava & Kolo",
+      "ref": "Str. 3",
+      "terms": [
+        "Posture",
+        "Attacker",
+        "Defender"
+      ],
+      "summary": "Určuje limit ruky Fate kariet: Attacker = 6 kariet, Recon = 5 kariet, Defender = 4 karty. Karta Iniciatívy sa NIKDY nepočíta do limitu ruky.",
+      "imgKey": "cc_fate_card",
+      "chapterId": "cc-ch-fate"
+    },
+    {
+      "id": "cc-initiative",
+      "title": "Karta Iniciatívy",
+      "en": "Initiative Card",
+      "type": "Komponent & Pravidlo",
+      "ref": "Str. 4",
+      "terms": [
+        "Iniciatíva",
+        "Iniciatívy",
+        "Initiative"
+      ],
+      "summary": "Držiteľ karty vyhráva všetky remízy (napr. VP = 0). Kedykoľvek ju môžeš odovzdať súperovi, aby si vynútil prehodenie jedného Fate hodu (svojho alebo súperovho)!",
+      "compId": "cc-comp-attack",
+      "chapterId": "cc-ch-fate"
+    },
+    {
+      "id": "cc-stacking",
+      "title": "Stacking (Max. 7 vojakov/hex)",
+      "en": "Stacking Limit",
+      "type": "Pravidlo mapy",
+      "ref": "Str. 7",
+      "terms": [
+        "Stacking",
+        "Deploy"
+      ],
+      "summary": "Na 1 hexe môže byť max. 7 siluet vojakov (Squad = 3, Team = 2, Leader = 1). Pri prekročení na konci ťahu máš 1 bezplatný Deploy do susedného hexu, zvyšok sa eliminuje!",
+      "compId": "cc-comp-healthy",
+      "chapterId": "cc-ch-units"
+    },
+    {
+      "id": "cc-broken",
+      "title": "Broken & Suppressed jednotky",
+      "en": "Broken / Suppressed",
+      "type": "Stav jednotiek",
+      "ref": "Str. 6",
+      "terms": [
+        "Broken",
+        "Suppressed"
+      ],
+      "summary": "Suppressed = znížená efektivita, zmizne pri Recover. Broken = otočený žetón na slabšiu stranu, nemôže útočiť a ďalší Break ju ELIMINUJE (pridá stratu na Casualty Track).",
+      "imgKey": "cc_broken_units",
+      "compId": "cc-comp-broken",
+      "chapterId": "cc-ch-units"
+    },
+    {
+      "id": "cc-surrender",
+      "title": "Surrender & Casualty Track",
+      "en": "Surrender / Casualty Track",
+      "type": "Koniec hry",
+      "ref": "Str. 17",
+      "terms": [
+        "Surrender",
+        "Casualty Track"
+      ],
+      "summary": "Každá eliminovaná jednotka posúva ukazovateľ strát. Keď straty dosiahnu žetón Surrender, strana sa okamžite vzdáva a prehráva scenár!",
+      "compId": "cc-comp-surrender",
+      "chapterId": "cc-ch-seq"
+    }
+  ]
 }

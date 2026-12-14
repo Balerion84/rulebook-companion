@@ -491,6 +491,199 @@ function bindZoomButtons(root = document) {
 }
 
 // ============================================================================
+// INLINE GLOSSARY / COMPONENT & RULE POPUP ENGINE
+// ============================================================================
+let glossaryById = new Map();
+let glossaryTermToId = new Map();
+let glossaryRegex = null;
+
+function escapeRegex(str) {
+  return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function buildGlossaryIndex() {
+  glossaryById = new Map();
+  glossaryTermToId = new Map();
+  if (!currentGame) { glossaryRegex = null; return; }
+
+  const register = (entry) => {
+    if (!entry || !entry.id) return;
+    if (!glossaryById.has(entry.id)) glossaryById.set(entry.id, entry);
+    (entry.terms || []).forEach(term => {
+      const clean = String(term || "").trim();
+      if (clean.length < 3) return;
+      const key = clean.toLowerCase();
+      if (!glossaryTermToId.has(key)) glossaryTermToId.set(key, entry.id);
+    });
+  };
+
+  // 1. Hand-crafted per-game glossary entries (highest priority)
+  (currentGame.glossary || []).forEach(register);
+
+  // 2. Auto-register all Board Map spaces (e.g. 22 spaces in Dune: Imperium – Uprising)
+  if (currentGame.boardMap && Array.isArray(currentGame.boardMap.spaces)) {
+    currentGame.boardMap.spaces.forEach(s => {
+      const gid = `space:${s.id}`;
+      const terms = [s.name, s.nameCz].filter(Boolean);
+      register({
+        id: gid,
+        title: (currentLang === "cz" && s.nameCz) ? s.nameCz : s.name,
+        en: s.name,
+        cz: s.nameCz || "",
+        type: s.combat ? "Bojové pole plánu ⚔" : "Pole herného plánu",
+        ref: s.group || "Herný plán",
+        terms,
+        summary: `Náklad: ${s.cost || "Zadarmo"}${s.req ? ` · Podmienka: ${s.req}` : ""}\nEfekt: ${s.effect}`,
+        spaceId: s.id
+      });
+    });
+  }
+
+  // 3. Compile longest-first Unicode-boundary regex
+  const allTerms = Array.from(glossaryTermToId.keys()).sort((a, b) => b.length - a.length);
+  if (!allTerms.length) { glossaryRegex = null; return; }
+  const pattern = allTerms.map(escapeRegex).join("|");
+  glossaryRegex = new RegExp(`(?<![\\p{L}\\p{N}_])(${pattern})(?![\\p{L}\\p{N}_])`, "giu");
+}
+
+function linkifyTextSegment(escapedText) {
+  if (!glossaryRegex || !escapedText) return escapedText;
+  return escapedText.replace(glossaryRegex, (match) => {
+    const gid = glossaryTermToId.get(match.toLowerCase());
+    if (!gid) return match;
+    const entry = glossaryById.get(gid);
+    const tipTitle = entry && entry.en && entry.en.toLowerCase() !== entry.title.toLowerCase()
+      ? `${entry.title} (EN: ${entry.en})`
+      : (entry ? entry.title : match);
+    return `<button type="button" class="glossary-link" data-glossary-id="${escapeHtml(gid)}" title="${escapeHtml(tipTitle)}">${match}</button>`;
+  });
+}
+
+function linkifyGlossary(text, isHtml = false) {
+  if (!text) return "";
+  if (!glossaryRegex) return isHtml ? String(text) : escapeHtml(text);
+  if (!isHtml) {
+    return linkifyTextSegment(escapeHtml(text));
+  }
+  const parts = String(text).split(/(<[^>]+>)/g);
+  let skipDepth = 0;
+  return parts.map(part => {
+    if (part.startsWith("<")) {
+      if (/^<(button|a|mark|code)\b/i.test(part)) skipDepth++;
+      else if (/^<\/(button|a|mark|code)>/i.test(part)) skipDepth = Math.max(0, skipDepth - 1);
+      return part;
+    }
+    return skipDepth > 0 ? part : linkifyTextSegment(part);
+  }).join("");
+}
+
+function closeGlossaryModal() {
+  const m = document.getElementById("glossaryModal");
+  if (m) m.classList.add("hidden");
+}
+
+function openGlossaryModal(gid) {
+  const entry = glossaryById.get(gid);
+  if (!entry) return;
+  const modal = document.getElementById("glossaryModal");
+  if (!modal) return;
+
+  document.getElementById("glossModalType").textContent = entry.type || "Pravidlo / Komponent";
+  const refEl = document.getElementById("glossModalRef");
+  refEl.textContent = entry.ref || "";
+  refEl.classList.toggle("hidden", !entry.ref);
+
+  document.getElementById("glossModalTitle").textContent = localizeText(entry.title);
+
+  const enEl = document.getElementById("glossModalEn");
+  const langParts = [];
+  if (entry.en) langParts.push(`EN: ${entry.en}`);
+  if (entry.cz && entry.cz !== entry.title) langParts.push(`CZ: ${entry.cz}`);
+  if (langParts.length) {
+    enEl.textContent = langParts.join("  ·  ");
+    enEl.classList.remove("hidden");
+  } else {
+    enEl.classList.add("hidden");
+  }
+
+  // Media preview (Component thumbnail or Rulebook diagram)
+  const mediaEl = document.getElementById("glossModalMedia");
+  const compObj = entry.compId ? (currentGame.components || []).find(c => c.id === entry.compId) : null;
+  const imgObj = entry.imgKey ? getImageObj(entry.imgKey) : null;
+  if (compObj && compObj.img) {
+    mediaEl.innerHTML = `
+      <div class="flex items-center gap-3 p-2.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)]">
+        <img src="${escapeHtml(compObj.img)}" alt="${escapeHtml(compObj.name)}" class="w-20 h-16 object-contain rounded-lg bg-[var(--background)] p-1 shrink-0" />
+        <div class="min-w-0 text-xs space-y-0.5">
+          <div class="font-bold truncate">${escapeHtml((currentLang === "cz" && compObj.nameCz) ? compObj.nameCz : compObj.name)}</div>
+          <div class="text-[var(--muted-foreground)]">Množstvo: ${escapeHtml(compObj.qty)}</div>
+          <div class="text-[var(--muted-foreground)] line-clamp-2">${escapeHtml(localizeText(compObj.setup))}</div>
+        </div>
+      </div>
+    `;
+    mediaEl.classList.remove("hidden");
+  } else if (imgObj) {
+    mediaEl.innerHTML = figureCardHtml(entry.imgKey, true);
+    bindZoomButtons(mediaEl);
+    mediaEl.classList.remove("hidden");
+  } else {
+    mediaEl.innerHTML = "";
+    mediaEl.classList.add("hidden");
+  }
+
+  document.getElementById("glossModalSummary").textContent = localizeText(entry.summary || "");
+  document.getElementById("glossModalExtra").classList.add("hidden");
+
+  // Action buttons
+  const actions = [];
+  if (entry.spaceId && currentGame.boardMap) {
+    actions.push(`<button type="button" data-gloss-jump="board:${escapeHtml(entry.spaceId)}" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">Zobraziť na Mape plánu →</button>`);
+  }
+  if (compObj) {
+    actions.push(`<button type="button" data-gloss-jump="comp:${escapeHtml(compObj.id)}" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">Detail komponentu →</button>`);
+  }
+  if (entry.chapterId) {
+    actions.push(`<button type="button" data-gloss-jump="chapter:${escapeHtml(entry.chapterId)}" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">Otvoriť v Pravidlách →</button>`);
+  }
+  const actBox = document.getElementById("glossModalActions");
+  actBox.innerHTML = actions.join("");
+  actBox.querySelectorAll("[data-gloss-jump]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const [kind, target] = btn.dataset.glossJump.split(":");
+      closeGlossaryModal();
+      if (kind === "board") {
+        activeBoardSpaceId = target;
+        activeBoardFilter = "all";
+        switchTab("board");
+        renderBoardMap();
+      } else if (kind === "comp") {
+        openComponentModal(target);
+      } else if (kind === "chapter") {
+        switchTab("rules");
+        setTimeout(() => {
+          const el = document.getElementById(target);
+          if (el) { if (el.tagName === "DETAILS") el.open = true; el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+        }, 40);
+      }
+    });
+  });
+
+  modal.classList.remove("hidden");
+}
+
+document.getElementById("closeGlossaryBtn").addEventListener("click", closeGlossaryModal);
+document.getElementById("glossaryModal").addEventListener("click", e => {
+  if (e.target.id === "glossaryModal") closeGlossaryModal();
+});
+document.addEventListener("click", e => {
+  const link = e.target.closest(".glossary-link");
+  if (!link) return;
+  e.preventDefault();
+  e.stopPropagation();
+  openGlossaryModal(link.dataset.glossaryId);
+});
+
+// ============================================================================
 // TAB 0: ROUND 1 WALKTHROUGH
 // ============================================================================
 function getWtState() {
@@ -549,9 +742,9 @@ function renderWalkthrough() {
         <div class="${hasImg ? 'md:col-span-7' : ''} space-y-3">
           <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3.5 space-y-1.5">
             <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">${escapeHtml(t("doNow"))}</div>
-            <p class="text-sm text-[var(--foreground)] whitespace-pre-line leading-relaxed">${escapeHtml(localizeText(node.action))}</p>
+            <p class="text-sm text-[var(--foreground)] whitespace-pre-line leading-relaxed">${linkifyGlossary(localizeText(node.action))}</p>
           </div>
-          ${node.tip ? `<div class="rounded-lg bg-[var(--warning)]/10 border border-[var(--warning)]/35 p-3 text-xs sm:text-sm text-[var(--foreground)]"><strong>${escapeHtml(t("tipLabel"))}</strong> ${escapeHtml(localizeText(node.tip))}</div>` : ""}
+          ${node.tip ? `<div class="rounded-lg bg-[var(--warning)]/10 border border-[var(--warning)]/35 p-3 text-xs sm:text-sm text-[var(--foreground)]"><strong>${escapeHtml(t("tipLabel"))}</strong> ${linkifyGlossary(localizeText(node.tip))}</div>` : ""}
         </div>
         ${hasImg ? `<div class="md:col-span-5">${figureCardHtml(node.image, false)}</div>` : ""}
       </div>
@@ -595,7 +788,7 @@ function renderGoalBanner() {
       <div class="space-y-1">
         <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">${escapeHtml(g.eyebrow)}</div>
         <h2 class="text-lg font-bold">${escapeHtml(localizeText(g.title))}</h2>
-        <p class="text-sm text-[var(--muted-foreground)]">${escapeHtml(localizeText(g.desc))}</p>
+        <p class="text-sm text-[var(--muted-foreground)]">${linkifyGlossary(localizeText(g.desc))}</p>
       </div>
       <div class="flex flex-wrap sm:flex-nowrap gap-2 shrink-0">
         ${g.badges.map((b, i) => `
@@ -637,7 +830,7 @@ function renderSetup() {
         <input type="checkbox" data-setup-id="${step.id}" ${checked ? "checked" : ""} class="mt-0.5 accent-[var(--success)] shrink-0 cursor-pointer" />
         <div class="space-y-0.5 min-w-0">
           <div class="text-xs sm:text-sm font-semibold ${checked ? 'line-through text-[var(--muted-foreground)]' : ''}">${idx + 1}. ${escapeHtml(localizeText(step.title))}</div>
-          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(localizeText(detail))}</p>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${linkifyGlossary(localizeText(detail))}</p>
           ${comps.length ? `<div class="flex flex-wrap gap-1.5 pt-1.5">${comps.map(c => {
             const cname = (currentLang === "cz" && c.nameCz) ? c.nameCz : c.name;
             return `<button type="button" data-inline-comp="${escapeHtml(c.id)}" class="inline-flex items-center gap-1.5 pr-2 pl-1 py-0.5 rounded-md bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] transition text-xs cursor-pointer"><img src="${escapeHtml(c.img)}" alt="" class="w-5 h-5 object-contain rounded-sm" /><span class="truncate max-w-[110px]">${escapeHtml(cname.split(" (")[0])}</span></button>`;
@@ -663,7 +856,7 @@ function renderSetup() {
   document.getElementById("setupProgressBar").style.width = `${Math.round((done / total) * 100)}%`;
   document.getElementById("setupProgressLabel").textContent = `${done} / ${steps.length} hotovo`;
   const currentModeObj = modes.find(m => m.id === setupMode) || modes[0];
-  document.getElementById("playerCountNotice").innerHTML = currentModeObj ? localizeText(currentModeObj.notice) : "";
+  document.getElementById("playerCountNotice").innerHTML = currentModeObj ? linkifyGlossary(localizeText(currentModeObj.notice), true) : "";
 }
 
 function renderSetupFigure() {
@@ -978,7 +1171,7 @@ function renderZones() {
           <h3 class="font-bold text-sm sm:text-base">${escapeHtml(localizeText(z.title))}</h3>
           <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)]">${escapeHtml(localizeText(z.badge))}</span>
         </div>
-        <ul class="space-y-1.5 text-xs sm:text-sm text-[var(--foreground)] list-disc pl-5 pt-1">${z.points.map(p => `<li>${escapeHtml(localizeText(p))}</li>`).join("")}</ul>
+        <ul class="space-y-1.5 text-xs sm:text-sm text-[var(--foreground)] list-disc pl-5 pt-1">${z.points.map(p => `<li>${linkifyGlossary(localizeText(p))}</li>`).join("")}</ul>
       </div>
       ${zoneImgKey ? `<div class="md:col-span-5">${figureCardHtml(zoneImgKey, false)}</div>` : ""}
     </div>
@@ -1009,7 +1202,7 @@ function renderQuiz() {
             return `<button type="button" data-qi="${qi}" data-oi="${oi}" class="text-left text-xs px-3 py-2 rounded-lg border transition cursor-pointer ${cls}">${escapeHtml(localizeText(opt))}</button>`;
           }).join("")}
         </div>
-        ${answered ? `<div class="text-xs p-2.5 rounded-md ${isCorrect ? 'bg-[var(--success)]/10' : 'bg-[var(--warning)]/10'}"><strong>${isCorrect ? "Správne!" : "Pozor:"}</strong> ${escapeHtml(localizeText(item.explain))}</div>` : ""}
+        ${answered ? `<div class="text-xs p-2.5 rounded-md ${isCorrect ? 'bg-[var(--success)]/10' : 'bg-[var(--warning)]/10'}"><strong>${isCorrect ? "Správne!" : "Pozor:"}</strong> ${linkifyGlossary(localizeText(item.explain))}</div>` : ""}
       </div>
     `;
   }).join("");
@@ -1147,8 +1340,8 @@ function openComponentModal(compId) {
   const img = document.getElementById("compModalImg");
   img.src = c.img;
   img.alt = name;
-  document.getElementById("compModalDesc").textContent = localizeText(c.desc);
-  document.getElementById("compModalSetup").textContent = localizeText(c.setup);
+  document.getElementById("compModalDesc").innerHTML = linkifyGlossary(localizeText(c.desc));
+  document.getElementById("compModalSetup").innerHTML = linkifyGlossary(localizeText(c.setup));
   document.getElementById("compModalCat").textContent = c.cat;
   activeCompModalSearch = c.search || name;
   document.getElementById("componentModal").classList.remove("hidden");
@@ -1822,7 +2015,7 @@ function renderQuickPlay() {
         <div class="p-3 rounded-lg bg-[var(--secondary)] border border-[var(--border)] space-y-1">
           <div class="text-xs font-bold text-[var(--primary)]">${escapeHtml(localizeText(s.tag))}</div>
           <div class="font-semibold text-sm">${escapeHtml(localizeText(s.title))}</div>
-          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(localizeText(s.desc))}</p>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${linkifyGlossary(localizeText(s.desc))}</p>
         </div>
       `).join("")}
     </div>
@@ -1837,7 +2030,7 @@ function renderQuickPlay() {
             <span class="font-mono font-bold text-xs px-2 py-1 rounded bg-[var(--card)] border border-[var(--border)] shrink-0 ${it.badgeClass || ''}">${escapeHtml(it.badge)}</span>
             <div class="min-w-0">
               <div class="font-semibold text-sm">${escapeHtml(localizeText(it.title))}</div>
-              <p class="text-[var(--muted-foreground)] leading-relaxed">${localizeText(it.text)}</p>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">${linkifyGlossary(localizeText(it.text), true)}</p>
             </div>
           </div>
         `).join("")}
@@ -1874,8 +2067,8 @@ function renderScenarios() {
   if (!cur) return;
   document.getElementById("scenarioOutput").innerHTML = `
     <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Verdikt pravidiel</div>
-    <div class="text-sm sm:text-base font-bold">${escapeHtml(localizeText(cur.verdict))}</div>
-    <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(localizeText(cur.detail))}</p>
+    <div class="text-sm sm:text-base font-bold">${linkifyGlossary(localizeText(cur.verdict))}</div>
+    <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${linkifyGlossary(localizeText(cur.detail))}</p>
     <div class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--card-border)]">Zdroj: ${escapeHtml(cur.ref)}</div>
   `;
 }
@@ -1898,7 +2091,7 @@ function renderRules(openAll = null) {
         <svg class="w-4 h-4 text-[var(--muted-foreground)] shrink-0 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
       </summary>
       <div class="px-4 pb-4 pt-2 border-t border-[var(--card-border)] space-y-3">
-        ${ch.blocks.map(b => `<div class="space-y-1"><h3 class="text-xs sm:text-sm font-bold text-[var(--primary)]">${escapeHtml(localizeText(b.heading))}</h3><p class="text-xs sm:text-sm text-[var(--foreground)] whitespace-pre-line leading-relaxed">${escapeHtml(localizeText(b.text))}</p></div>`).join("")}
+        ${ch.blocks.map(b => `<div class="space-y-1"><h3 class="text-xs sm:text-sm font-bold text-[var(--primary)]">${escapeHtml(localizeText(b.heading))}</h3><p class="text-xs sm:text-sm text-[var(--foreground)] whitespace-pre-line leading-relaxed">${linkifyGlossary(localizeText(b.text))}</p></div>`).join("")}
         ${(chMedia[ch.id] && chMedia[ch.id].length) ? `<div class="pt-2 grid grid-cols-1 ${chMedia[ch.id].length > 1 ? 'sm:grid-cols-2' : ''} gap-3">${chMedia[ch.id].map(k => figureCardHtml(k, false)).join("")}</div>` : ""}
       </div>
     </details>
@@ -1955,7 +2148,7 @@ function renderFaqList() {
         </div>
         <svg class="w-4 h-4 text-[var(--muted-foreground)] shrink-0 mt-1 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
       </summary>
-      <div class="px-4 pb-3.5 pt-2 border-t border-[var(--card-border)] text-xs sm:text-sm text-[var(--foreground)] whitespace-pre-line leading-relaxed">${highlightMatch(localizeText(f.a), q)}</div>
+      <div class="px-4 pb-3.5 pt-2 border-t border-[var(--card-border)] text-xs sm:text-sm text-[var(--foreground)] whitespace-pre-line leading-relaxed">${q ? highlightMatch(localizeText(f.a), q) : linkifyGlossary(localizeText(f.a))}</div>
     </details>
   `).join("");
 }
@@ -2091,7 +2284,7 @@ searchInput.addEventListener("input", e => runGlobalSearch(e.target.value));
 clearSearchBtn.addEventListener("click", () => { searchInput.value = ""; runGlobalSearch(""); searchInput.focus(); });
 document.addEventListener("keydown", e => {
   if (e.key === "/" && document.activeElement !== searchInput && document.activeElement.tagName !== "INPUT") { e.preventDefault(); searchInput.focus(); }
-  else if (e.key === "Escape") { searchPanel.classList.add("hidden"); document.getElementById("libraryModal").classList.add("hidden"); document.getElementById("componentModal").classList.add("hidden"); closeLightbox(); }
+  else if (e.key === "Escape") { searchPanel.classList.add("hidden"); document.getElementById("libraryModal").classList.add("hidden"); document.getElementById("componentModal").classList.add("hidden"); closeGlossaryModal(); closeLightbox(); }
 });
 document.addEventListener("click", e => {
   if (!searchPanel.contains(e.target) && e.target !== searchInput && !e.target.closest("[data-quick-search]")) searchPanel.classList.add("hidden");
@@ -2136,6 +2329,7 @@ document.getElementById("importJsonInput").addEventListener("change", e => {
 // INIT & BOOTSTRAP (ASYNC JSON LOADING)
 // ============================================================================
 function initAll() {
+  buildGlossaryIndex();
   syncLanguageUI();
   renderHeaderAndSwitcher();
   renderWalkthrough();
