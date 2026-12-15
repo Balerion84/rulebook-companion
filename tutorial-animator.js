@@ -143,15 +143,15 @@
             <span class="ta-step-pill text-[11px] font-mono px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] shrink-0">0 / ${totalSteps}</span>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
-            ${hasAnyFocus ? `<button type="button" class="ta-btn ta-zoom-btn" title="Priblížiť / Celá doska">${zoomed ? "🔍 Celá doska" : "🔍 Detail"}</button>` : ""}
+            <button type="button" class="ta-btn ta-next-btn bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" title="Prehrať ďalší krok animácie">▶ Krok 1</button>
+            <button type="button" class="ta-btn ta-play-btn" title="Automatické prehrávanie všetkých krokov">⏩ Auto</button>
+            <button type="button" class="ta-btn ta-replay-btn" title="Resetovať na začiatok">↻</button>
             <button type="button" class="ta-btn ta-speed-btn" title="Rýchlosť animácie">1×</button>
-            <button type="button" class="ta-btn ta-play-btn" title="Prehrať / Pozastaviť">⏸</button>
-            <button type="button" class="ta-btn ta-next-btn" title="Ďalší krok">⏭</button>
-            <button type="button" class="ta-btn ta-replay-btn" title="Prehrať znova">↻ Znova</button>
+            ${hasAnyFocus ? `<button type="button" class="ta-btn ta-zoom-btn" title="Priblížiť / Celá doska">${zoomed ? "🔍 Celá doska" : "🔍 Detail"}</button>` : ""}
           </div>
         </div>
 
-        <div class="ta-viewport relative w-full overflow-hidden select-none bg-[#120e0b]">
+        <div class="ta-viewport relative w-full overflow-hidden select-none bg-[#120e0b] cursor-pointer" title="Klikni pre ďalší krok animácie">
           <div class="ta-camera relative w-full">
             ${boardImg ? `<img src="${escapeHtml(boardImg)}" alt="${escapeHtml(sceneTitle)}" class="ta-board-img w-full h-auto block" draggable="false" />` : `<div class="h-56 w-full bg-[#1d1611]"></div>`}
             <div class="ta-overlay absolute inset-0 pointer-events-none"></div>
@@ -164,7 +164,7 @@
         <div class="ta-caption-bar px-3 py-2 border-t border-[var(--card-border)] bg-[var(--card)] flex flex-wrap items-center gap-2">
           <span class="ta-phase-pill hidden text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--primary)]/15 text-[var(--primary)] shrink-0"></span>
           <span class="text-xs font-semibold text-[var(--primary)] shrink-0">▶</span>
-          <span class="ta-caption-text text-xs sm:text-sm text-[var(--foreground)] leading-snug flex-1 min-w-[180px]">${escapeHtml(defaultCaption)}</span>
+          <span class="ta-caption-text text-xs sm:text-sm text-[var(--foreground)] leading-snug flex-1 min-w-[160px]">${escapeHtml(defaultCaption)}</span>
         </div>
       </div>
     `;
@@ -280,13 +280,15 @@
       if (!singleStepOnly && !isPlaying) return;
       if (idx >= totalSteps) {
         isPlaying = false;
-        playBtn.textContent = "▶";
+        playBtn.textContent = "⏩ Auto";
         liveDot.classList.remove("ta-playing");
         progressEl.style.width = "100%";
+        updateStepButtonLabel();
         return;
       }
 
       currentStepIdx = idx;
+      updateStepButtonLabel();
       const step = steps[idx];
       stepPillEl.textContent = `${idx + 1} / ${totalSteps}`;
       progressEl.style.width = `${Math.round(((idx + 1) / Math.max(1, totalSteps)) * 100)}%`;
@@ -384,13 +386,28 @@
       }
     }
 
+    const viewportEl = containerEl.querySelector(".ta-viewport");
+
+    function updateStepButtonLabel() {
+      if (!nextBtn) return;
+      if (totalSteps === 0) {
+        nextBtn.textContent = "Hotovo ✓";
+      } else if (currentStepIdx < 0) {
+        nextBtn.textContent = `▶ Krok 1 / ${totalSteps}`;
+      } else if (currentStepIdx >= totalSteps - 1) {
+        nextBtn.textContent = "↻ Od začiatku";
+      } else {
+        nextBtn.textContent = `▶ Ďalší krok (${currentStepIdx + 2}/${totalSteps})`;
+      }
+    }
+
     function play() {
       if (destroyed) return;
       if (currentStepIdx >= totalSteps - 1) {
         resetStage();
       }
       isPlaying = true;
-      playBtn.textContent = "⏸";
+      playBtn.textContent = "⏸ Stop";
       liveDot.classList.add("ta-playing");
       runStep(currentStepIdx + 1, false);
     }
@@ -398,7 +415,7 @@
     function pause() {
       isPlaying = false;
       clearTimers();
-      playBtn.textContent = "▶";
+      playBtn.textContent = "⏩ Auto";
       liveDot.classList.remove("ta-playing");
     }
 
@@ -407,17 +424,18 @@
       pause();
       if (currentStepIdx >= totalSteps - 1) {
         resetStage();
+        updateStepButtonLabel();
+        return;
       }
       runStep(currentStepIdx + 1, true);
+      updateStepButtonLabel();
     }
 
     function replay() {
       if (destroyed) return;
+      pause();
       resetStage();
-      isPlaying = true;
-      playBtn.textContent = "⏸";
-      liveDot.classList.add("ta-playing");
-      schedule(() => runStep(0, false), 220);
+      updateStepButtonLabel();
     }
 
     function destroy() {
@@ -435,6 +453,9 @@
     if (nextBtn) {
       nextBtn.addEventListener("click", () => stepNext());
     }
+    if (viewportEl) {
+      viewportEl.addEventListener("click", () => stepNext());
+    }
     replayBtn.addEventListener("click", () => replay());
     speedBtn.addEventListener("click", () => {
       speed = speed === 1 ? 0.65 : 1;
@@ -448,9 +469,10 @@
     }
 
     resetStage();
-    if (scene.autoPlay !== false) {
+    updateStepButtonLabel();
+    if (scene.autoPlay === true) {
       isPlaying = true;
-      playBtn.textContent = "⏸";
+      playBtn.textContent = "⏸ Stop";
       liveDot.classList.add("ta-playing");
       schedule(() => runStep(0, false), 380);
     }
