@@ -770,7 +770,7 @@ function renderWalkthrough() {
           <h2 class="text-base sm:text-lg font-bold">${escapeHtml(localizeText(wt.title))}</h2>
           <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(localizeText(wt.subtitle))}</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           ${hasSim2Round ? `<button id="wtSim2RoundBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border transition cursor-pointer ${wtSim2RoundMode ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--success)]/15 text-[var(--success)] border-[var(--success)]/45 hover:bg-[var(--success)] hover:text-black'}">${wtSim2RoundMode ? '← Späť na sprievodcu' : '🎲 Simulácia 2 kôl (2P + Rival)'}</button>` : ""}
           ${hasFullTour ? `<button id="wtFullTourBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border transition cursor-pointer ${wtFullTourMode ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--primary)]/15 text-[var(--primary)] border-[var(--primary)]/40 hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)]'}">${wtFullTourMode ? '← Späť na kroky' : '▶ Celé 1. kolo (Animácia)'}</button>` : ""}
           ${!inSubMode && st.history.length > 0 ? `<button id="wtBackBtn" type="button" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer">${escapeHtml(t("back"))}</button>` : ""}

@@ -142,7 +142,7 @@
             <span class="text-xs font-bold truncate">${escapeHtml(sceneTitle)}</span>
             <span class="ta-step-pill text-[11px] font-mono px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] shrink-0">0 / ${totalSteps}</span>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
+          <div class="flex flex-wrap items-center gap-1.5">
             ${hasAnyFocus ? `<button type="button" class="ta-btn ta-zoom-btn" title="Priblížiť / Celá doska">${zoomed ? "🔍 Celá doska" : "🔍 Detail"}</button>` : ""}
             <button type="button" class="ta-btn ta-speed-btn" title="Rýchlosť animácie">1×</button>
             <button type="button" class="ta-btn ta-play-btn" title="Prehrať / Pozastaviť">⏸</button>

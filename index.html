@@ -7,7 +7,7 @@
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#0b1120" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="./styles.css?v=6" />
+  <link rel="stylesheet" href="./styles.css?v=7" />
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
   <!-- Top Sticky Header -->
@@ -15,17 +15,17 @@
     <div class="max-w-5xl mx-auto px-3 sm:px-5 py-3 space-y-2.5">
       <!-- Row 1: Brand + Theme + SK/CZ + Library -->
       <div class="flex items-center justify-between gap-2 min-w-0">
-        <div class="flex items-center gap-2.5 min-w-0">
+        <div class="flex items-center gap-2.5 min-w-0 flex-1 overflow-hidden">
           <div class="w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0 font-bold text-sm" aria-hidden="true">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
               <path d="M8 7h8M8 11h6"/>
             </svg>
           </div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-2 flex-wrap">
-              <h1 id="gameTitleHeader" class="text-base sm:text-lg font-bold tracking-tight truncate">Rulebook Companion</h1>
-              <span id="gameMetaBadge" class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] whitespace-nowrap">Načítavam…</span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <h1 id="gameTitleHeader" class="text-sm sm:text-lg font-bold tracking-tight truncate max-w-full">Rulebook Companion</h1>
+              <span id="gameMetaBadge" class="text-[11px] sm:text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] truncate max-w-full">Načítavam…</span>
             </div>
             <p id="gameSubtitleHeader" class="text-xs text-[var(--muted-foreground)] truncate hidden sm:block"></p>
           </div>
@@ -311,8 +311,8 @@
     </div>
   </div>
 
-  <script src="./tutorial-animator.js?v=2" defer></script>
+  <script src="./tutorial-animator.js?v=3" defer></script>
   <script src="./simulation-player.js?v=1" defer></script>
-  <script src="./app.js?v=10" defer></script>
+  <script src="./app.js?v=11" defer></script>
 </body>
 </html>
