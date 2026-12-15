@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="spGrad1" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#fdba74"/>
+      <stop offset="50%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#9a3412"/>
+    </linearGradient>
+    <filter id="drop" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <g filter="url(#drop)">
+    <!-- Outer hexagon -->
+    <polygon points="64,10 112,37 112,91 64,118 16,91 16,37" fill="url(#spGrad1)" stroke="#ffedd5" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Faceted top highlight -->
+    <polygon points="64,14 108,39 64,54 20,39" fill="#fff7ed" fill-opacity="0.22"/>
+    <!-- Inner hexagon -->
+    <polygon points="64,23 100,43 100,85 64,105 28,85 28,43" fill="none" stroke="#ffedd5" stroke-opacity="0.55" stroke-width="2"/>
+    <!-- Melange sparkle dots -->
+    <circle cx="42" cy="48" r="2.2" fill="#fed7aa" opacity="0.8"/>
+    <circle cx="88" cy="52" r="1.8" fill="#fed7aa" opacity="0.7"/>
+    <circle cx="84" cy="84" r="2.4" fill="#fed7aa" opacity="0.75"/>
+    <text x="64" y="80" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="46" fill="#431407" opacity="0.55" dy="2">1</text>
+    <text x="64" y="80" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="46" fill="#fff7ed">1</text>
+  </g>
+</svg>

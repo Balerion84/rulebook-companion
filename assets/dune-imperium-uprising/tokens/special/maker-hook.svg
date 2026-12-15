@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="mhBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#44403c"/>
+      <stop offset="100%" stop-color="#1c1917"/>
+    </linearGradient>
+    <linearGradient id="mhSteel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="45%" stop-color="#d6d3d1"/>
+      <stop offset="100%" stop-color="#78716c"/>
+    </linearGradient>
+    <filter id="drop" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <g filter="url(#drop)">
+    <circle cx="64" cy="64" r="54" fill="url(#mhBg)" stroke="#d97706" stroke-width="4"/>
+    <circle cx="64" cy="64" r="46" fill="none" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1.5"/>
+    <!-- Curved Maker Hook blade + shaft -->
+    <path d="M36 96 L74 52 C84 40 82 26 68 24 C56 22 46 31 48 42 C50 36 58 32 64 34 C71 36 72 44 65 50 L28 89 Z"
+          fill="url(#mhSteel)" stroke="#292524" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Wrapped handle grip -->
+    <line x1="34" y1="88" x2="44" y2="96" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+    <line x1="41" y1="81" x2="51" y2="89" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+    <line x1="48" y1="74" x2="58" y2="82" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

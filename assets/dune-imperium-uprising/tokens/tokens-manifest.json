@@ -1,0 +1,301 @@
+{
+  "game": "Dune: Imperium - Uprising",
+  "format": "SVG (scalable, transparent background, animation-ready)",
+  "total_tokens": 40,
+  "groups": {
+    "resources": [
+      {
+        "id": "water",
+        "name": "Voda (Water)",
+        "file": "resources/water.svg",
+        "defaultSizePx": 36
+      },
+      {
+        "id": "solari-1",
+        "name": "1 Solari",
+        "file": "resources/solari-1.svg",
+        "defaultSizePx": 36
+      },
+      {
+        "id": "solari-5",
+        "name": "5 Solari",
+        "file": "resources/solari-5.svg",
+        "defaultSizePx": 42
+      },
+      {
+        "id": "spice-1",
+        "name": "1 Korenie (Spice)",
+        "file": "resources/spice-1.svg",
+        "defaultSizePx": 36
+      },
+      {
+        "id": "spice-5",
+        "name": "5 Korenie (Spice)",
+        "file": "resources/spice-5.svg",
+        "defaultSizePx": 42
+      }
+    ],
+    "special": [
+      {
+        "id": "sandworm",
+        "name": "Piesočný červ (Sandworm)",
+        "file": "special/sandworm.svg",
+        "defaultSizePx": 56
+      },
+      {
+        "id": "shield-wall",
+        "name": "Štítový val (Shield Wall)",
+        "file": "special/shield-wall.svg",
+        "defaultSizePx": 48
+      },
+      {
+        "id": "maker-hook",
+        "name": "Tvůrcovský hák (Maker Hook)",
+        "file": "special/maker-hook.svg",
+        "defaultSizePx": 40
+      },
+      {
+        "id": "first-player",
+        "name": "Žetón prvého hráča",
+        "file": "special/first-player.svg",
+        "defaultSizePx": 44
+      },
+      {
+        "id": "feyd-token",
+        "name": "Žetón Feyda",
+        "file": "special/feyd-token.svg",
+        "defaultSizePx": 36
+      },
+      {
+        "id": "alliance-emperor",
+        "name": "Aliancia: Cisár",
+        "file": "special/alliance-emperor.svg",
+        "defaultSizePx": 42
+      },
+      {
+        "id": "alliance-spacing-guild",
+        "name": "Aliancia: Kozmická Gilda",
+        "file": "special/alliance-spacing-guild.svg",
+        "defaultSizePx": 42
+      },
+      {
+        "id": "alliance-bene-gesserit",
+        "name": "Aliancia: Bene Gesserit",
+        "file": "special/alliance-bene-gesserit.svg",
+        "defaultSizePx": 42
+      },
+      {
+        "id": "alliance-fremen",
+        "name": "Aliancia: Fremeni",
+        "file": "special/alliance-fremen.svg",
+        "defaultSizePx": 42
+      },
+      {
+        "id": "swordmaster",
+        "name": "Swordmaster",
+        "file": "special/swordmaster.svg",
+        "defaultSizePx": 44
+      },
+      {
+        "id": "high-council-seat",
+        "name": "Kreslo Vysokej rady",
+        "file": "special/high-council-seat.svg",
+        "defaultSizePx": 42
+      }
+    ],
+    "player-pieces": [
+      {
+        "id": "agent-red",
+        "pieceType": "agent",
+        "color": "red",
+        "name": "Agent (Červený)",
+        "file": "player-pieces/agent-red.svg",
+        "defaultSizePx": 44
+      },
+      {
+        "id": "agent-blue",
+        "pieceType": "agent",
+        "color": "blue",
+        "name": "Agent (Modrý)",
+        "file": "player-pieces/agent-blue.svg",
+        "defaultSizePx": 44
+      },
+      {
+        "id": "agent-green",
+        "pieceType": "agent",
+        "color": "green",
+        "name": "Agent (Zelený)",
+        "file": "player-pieces/agent-green.svg",
+        "defaultSizePx": 44
+      },
+      {
+        "id": "agent-yellow",
+        "pieceType": "agent",
+        "color": "yellow",
+        "name": "Agent (Žltý)",
+        "file": "player-pieces/agent-yellow.svg",
+        "defaultSizePx": 44
+      },
+      {
+        "id": "spy-red",
+        "pieceType": "spy",
+        "color": "red",
+        "name": "Špión (Spy) (Červený)",
+        "file": "player-pieces/spy-red.svg",
+        "defaultSizePx": 38
+      },
+      {
+        "id": "spy-blue",
+        "pieceType": "spy",
+        "color": "blue",
+        "name": "Špión (Spy) (Modrý)",
+        "file": "player-pieces/spy-blue.svg",
+        "defaultSizePx": 38
+      },
+      {
+        "id": "spy-green",
+        "pieceType": "spy",
+        "color": "green",
+        "name": "Špión (Spy) (Zelený)",
+        "file": "player-pieces/spy-green.svg",
+        "defaultSizePx": 38
+      },
+      {
+        "id": "spy-yellow",
+        "pieceType": "spy",
+        "color": "yellow",
+        "name": "Špión (Spy) (Žltý)",
+        "file": "player-pieces/spy-yellow.svg",
+        "defaultSizePx": 38
+      },
+      {
+        "id": "troop-cube-red",
+        "pieceType": "troop-cube",
+        "color": "red",
+        "name": "Kocka vojaka / vplyvu (Červený)",
+        "file": "player-pieces/troop-cube-red.svg",
+        "defaultSizePx": 28
+      },
+      {
+        "id": "troop-cube-blue",
+        "pieceType": "troop-cube",
+        "color": "blue",
+        "name": "Kocka vojaka / vplyvu (Modrý)",
+        "file": "player-pieces/troop-cube-blue.svg",
+        "defaultSizePx": 28
+      },
+      {
+        "id": "troop-cube-green",
+        "pieceType": "troop-cube",
+        "color": "green",
+        "name": "Kocka vojaka / vplyvu (Zelený)",
+        "file": "player-pieces/troop-cube-green.svg",
+        "defaultSizePx": 28
+      },
+      {
+        "id": "troop-cube-yellow",
+        "pieceType": "troop-cube",
+        "color": "yellow",
+        "name": "Kocka vojaka / vplyvu (Žltý)",
+        "file": "player-pieces/troop-cube-yellow.svg",
+        "defaultSizePx": 28
+      },
+      {
+        "id": "disc-red",
+        "pieceType": "disc",
+        "color": "red",
+        "name": "Disk (Skóre / Rada) (Červený)",
+        "file": "player-pieces/disc-red.svg",
+        "defaultSizePx": 32
+      },
+      {
+        "id": "disc-blue",
+        "pieceType": "disc",
+        "color": "blue",
+        "name": "Disk (Skóre / Rada) (Modrý)",
+        "file": "player-pieces/disc-blue.svg",
+        "defaultSizePx": 32
+      },
+      {
+        "id": "disc-green",
+        "pieceType": "disc",
+        "color": "green",
+        "name": "Disk (Skóre / Rada) (Zelený)",
+        "file": "player-pieces/disc-green.svg",
+        "defaultSizePx": 32
+      },
+      {
+        "id": "disc-yellow",
+        "pieceType": "disc",
+        "color": "yellow",
+        "name": "Disk (Skóre / Rada) (Žltý)",
+        "file": "player-pieces/disc-yellow.svg",
+        "defaultSizePx": 32
+      },
+      {
+        "id": "combat-marker-red",
+        "pieceType": "combat-marker",
+        "color": "red",
+        "name": "Bojový žetón (Červený)",
+        "file": "player-pieces/combat-marker-red.svg",
+        "defaultSizePx": 36
+      },
+      {
+        "id": "combat-marker-blue",
+        "pieceType": "combat-marker",
+        "color": "blue",
+        "name": "Bojový žetón (Modrý)",
+        "file": "player-pieces/combat-marker-blue.svg",
+        "defaultSizePx": 36
+      },
+      {
+        "id": "combat-marker-green",
+        "pieceType": "combat-marker",
+        "color": "green",
+        "name": "Bojový žetón (Zelený)",
+        "file": "player-pieces/combat-marker-green.svg",
+        "defaultSizePx": 36
+      },
+      {
+        "id": "combat-marker-yellow",
+        "pieceType": "combat-marker",
+        "color": "yellow",
+        "name": "Bojový žetón (Žltý)",
+        "file": "player-pieces/combat-marker-yellow.svg",
+        "defaultSizePx": 36
+      },
+      {
+        "id": "control-marker-red",
+        "pieceType": "control-marker",
+        "color": "red",
+        "name": "Žetón kontroly (Červený)",
+        "file": "player-pieces/control-marker-red.svg",
+        "defaultSizePx": 34
+      },
+      {
+        "id": "control-marker-blue",
+        "pieceType": "control-marker",
+        "color": "blue",
+        "name": "Žetón kontroly (Modrý)",
+        "file": "player-pieces/control-marker-blue.svg",
+        "defaultSizePx": 34
+      },
+      {
+        "id": "control-marker-green",
+        "pieceType": "control-marker",
+        "color": "green",
+        "name": "Žetón kontroly (Zelený)",
+        "file": "player-pieces/control-marker-green.svg",
+        "defaultSizePx": 34
+      },
+      {
+        "id": "control-marker-yellow",
+        "pieceType": "control-marker",
+        "color": "yellow",
+        "name": "Žetón kontroly (Žltý)",
+        "file": "player-pieces/control-marker-yellow.svg",
+        "defaultSizePx": 34
+      }
+    ]
+  }
+}

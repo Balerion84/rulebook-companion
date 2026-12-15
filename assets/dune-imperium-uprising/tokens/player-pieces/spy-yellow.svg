@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="sp_yellow" x1="20%" y1="10%" x2="80%" y2="95%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="50%" stop-color="#ca8a04"/>
+      <stop offset="100%" stop-color="#713f12"/>
+    </linearGradient>
+    <filter id="drop" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <g filter="url(#drop)">
+    <!-- Hooded cloak silhouette -->
+    <path d="M64 12 C48 16 40 30 42 46 L28 104 C28 112 46 118 64 118 C82 118 100 112 100 104 L86 46 C88 30 80 16 64 12 Z"
+          fill="url(#sp_yellow)" stroke="#fef9c3" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Deep shadowed hood face -->
+    <ellipse cx="64" cy="39" rx="13" ry="15" fill="#09090b" opacity="0.82"/>
+    <!-- Glowing spy eyes -->
+    <circle cx="59" cy="39" r="2.2" fill="#fef9c3"/>
+    <circle cx="69" cy="39" r="2.2" fill="#fef9c3"/>
+    <!-- Cloak fold -->
+    <path d="M52 60 Q64 78 76 60" fill="none" stroke="#fef9c3" stroke-opacity="0.55" stroke-width="2.5"/>
+  </g>
+</svg>

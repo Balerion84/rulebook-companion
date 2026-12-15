@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="ds_red" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#f87171"/>
+      <stop offset="60%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </radialGradient>
+    <filter id="drop" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <g filter="url(#drop)">
+    <!-- 3D thickness edge -->
+    <ellipse cx="64" cy="72" rx="48" ry="38" fill="#7f1d1d" stroke="#fecaca" stroke-opacity="0.4" stroke-width="2"/>
+    <!-- Top face -->
+    <ellipse cx="64" cy="58" rx="48" ry="38" fill="url(#ds_red)" stroke="#fecaca" stroke-width="3"/>
+    <ellipse cx="64" cy="58" rx="34" ry="26" fill="none" stroke="#fecaca" stroke-opacity="0.5" stroke-width="2"/>
+  </g>
+</svg>

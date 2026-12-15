@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="feydBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3f3f46"/>
+      <stop offset="50%" stop-color="#18181b"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <linearGradient id="feydBlade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#881337"/>
+    </linearGradient>
+    <filter id="drop" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <g filter="url(#drop)">
+    <polygon points="64,10 112,38 112,90 64,118 16,90 16,38" fill="url(#feydBg)" stroke="#e11d48" stroke-width="3.5"/>
+    <!-- Twin crossed blades -->
+    <path d="M40 92 L88 32 L92 38 L46 96 Z" fill="url(#feydBlade)"/>
+    <path d="M88 92 L40 32 L36 38 L82 96 Z" fill="#e4e4e7"/>
+    <circle cx="64" cy="64" r="10" fill="#18181b" stroke="#f43f5e" stroke-width="2.5"/>
+  </g>
+</svg>

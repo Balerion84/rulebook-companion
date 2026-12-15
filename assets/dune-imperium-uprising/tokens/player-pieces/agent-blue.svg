@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="ag_blue" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="50%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <filter id="drop" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <g filter="url(#drop)">
+    <!-- Base pedestal -->
+    <ellipse cx="64" cy="112" rx="34" ry="8" fill="#1e3a8a" opacity="0.6"/>
+    <!-- Agent body -->
+    <path d="M64 14 C75 14 82 22 82 32 C82 40 77 46 71 48 L88 58 C95 62 96 72 92 86 L96 108 C96 112 82 116 64 116 C46 116 32 112 32 108 L36 86 C32 72 33 62 40 58 L57 48 C51 46 46 40 46 32 C46 22 53 14 64 14 Z"
+          fill="url(#ag_blue)" stroke="#bfdbfe" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Collar & lapel detail -->
+    <path d="M54 50 L64 68 L74 50" fill="none" stroke="#bfdbfe" stroke-opacity="0.7" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="58" cy="27" r="4" fill="#ffffff" fill-opacity="0.35"/>
+  </g>
+</svg>

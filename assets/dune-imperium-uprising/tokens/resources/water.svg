@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="wGrad" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#b8f2ff"/>
+      <stop offset="35%" stop-color="#38bdf8"/>
+      <stop offset="75%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0c4a6e"/>
+    </radialGradient>
+    <linearGradient id="wRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0f7ff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#075985" stop-opacity="0.9"/>
+    </linearGradient>
+    <filter id="drop" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+  <g filter="url(#drop)">
+    <path d="M64 12 C64 12 24 58 24 84 C24 106 42 120 64 120 C86 120 104 106 104 84 C104 58 64 12 64 12 Z"
+          fill="url(#wGrad)" stroke="url(#wRim)" stroke-width="3.5"/>
+    <!-- Inner crystal facet -->
+    <path d="M64 24 C64 24 36 62 36 83 C36 99 48 110 64 110 C80 110 92 99 92 83 C92 62 64 24 64 24 Z"
+          fill="none" stroke="#bae6fd" stroke-opacity="0.45" stroke-width="2"/>
+    <!-- Specular highlight -->
+    <ellipse cx="47" cy="76" rx="8" ry="18" transform="rotate(-18 47 76)" fill="#ffffff" fill-opacity="0.55"/>
+    <circle cx="53" cy="52" r="4" fill="#ffffff" fill-opacity="0.7"/>
+  </g>
+</svg>

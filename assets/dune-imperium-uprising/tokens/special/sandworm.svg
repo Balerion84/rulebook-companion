@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="wormBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e7c9a9"/>
+      <stop offset="45%" stop-color="#b4835a"/>
+      <stop offset="100%" stop-color="#5c3a21"/>
+    </linearGradient>
+    <radialGradient id="wormMaw" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1c0d07"/>
+      <stop offset="65%" stop-color="#451a03"/>
+      <stop offset="100%" stop-color="#9a3412"/>
+    </radialGradient>
+    <filter id="drop" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <g filter="url(#drop)">
+    <!-- Sand base mound -->
+    <ellipse cx="64" cy="108" rx="46" ry="12" fill="#92400e" opacity="0.65"/>
+    <ellipse cx="64" cy="106" rx="40" ry="9" fill="#d97706" opacity="0.6"/>
+    <!-- Curved worm body rising from sand -->
+    <path d="M26 106 C20 68 38 28 70 22 C96 18 110 38 104 60 C99 76 82 78 74 68 C67 59 73 46 66 44 C54 42 48 76 58 106 Z"
+          fill="url(#wormBody)" stroke="#451a03" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Ring segments -->
+    <path d="M27 88 Q41 82 54 90" fill="none" stroke="#5c3a21" stroke-width="3" stroke-linecap="round"/>
+    <path d="M29 70 Q43 65 55 74" fill="none" stroke="#5c3a21" stroke-width="3" stroke-linecap="round"/>
+    <path d="M36 52 Q50 50 60 60" fill="none" stroke="#5c3a21" stroke-width="3" stroke-linecap="round"/>
+    <path d="M49 36 Q61 38 68 49" fill="none" stroke="#5c3a21" stroke-width="3" stroke-linecap="round"/>
+    <!-- Open toothed maw -->
+    <circle cx="88" cy="48" r="22" fill="#8c5a36" stroke="#451a03" stroke-width="3"/>
+    <circle cx="88" cy="48" r="16" fill="url(#wormMaw)"/>
+    <!-- Crysknife teeth -->
+    <g fill="#fef3c7">
+      <polygon points="88,32 90,41 86,41"/>
+      <polygon points="88,64 90,55 86,55"/>
+      <polygon points="72,48 81,50 81,46"/>
+      <polygon points="104,48 95,50 95,46"/>
+      <polygon points="77,37 83,43 80,45"/>
+      <polygon points="99,37 93,43 96,45"/>
+      <polygon points="77,59 83,53 80,51"/>
+      <polygon points="99,59 93,53 96,51"/>
+    </g>
+  </g>
+</svg>

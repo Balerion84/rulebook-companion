@@ -718,7 +718,14 @@ function getWtState() {
   return wtStateByGame[currentGame.id];
 }
 
+let activeWalkthroughAnimator = null;
+let wtFullTourMode = false;
+
 function renderWalkthrough() {
+  if (activeWalkthroughAnimator) {
+    activeWalkthroughAnimator.destroy();
+    activeWalkthroughAnimator = null;
+  }
   const root = document.getElementById("walkthroughRoot");
   const wt = currentGame.walkthrough;
   if (!wt) {
@@ -726,10 +733,15 @@ function renderWalkthrough() {
     return;
   }
 
+  const hasFullTour = Boolean(wt.fullRoundAnimation && window.TutorialAnimator && currentGame.boardMap);
+  if (!hasFullTour) wtFullTourMode = false;
+
   const st = getWtState();
   const node = wt.nodes[st.current] || wt.nodes[wt.startNode];
   const pct = Math.min(100, Math.round((node.phase / wt.totalPhases) * 100));
   const hasImg = node.image && getImageObj(node.image);
+  const hasAnim = Boolean(node.animation && window.TutorialAnimator && currentGame.boardMap);
+  const hasVisual = hasAnim || hasImg;
 
   root.innerHTML = `
     <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
@@ -739,19 +751,31 @@ function renderWalkthrough() {
           <h2 class="text-base sm:text-lg font-bold">${escapeHtml(localizeText(wt.title))}</h2>
           <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(localizeText(wt.subtitle))}</p>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
-          ${st.history.length > 0 ? `<button id="wtBackBtn" type="button" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer">${escapeHtml(t("back"))}</button>` : ""}
-          <button id="wtRestartBtn" type="button" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer">${escapeHtml(t("restart"))}</button>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          ${hasFullTour ? `<button id="wtFullTourBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border transition cursor-pointer ${wtFullTourMode ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--primary)]/15 text-[var(--primary)] border-[var(--primary)]/40 hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)]'}">${wtFullTourMode ? '← Späť na kroky' : '▶ Celé 1. kolo (Animácia)'}</button>` : ""}
+          ${!wtFullTourMode && st.history.length > 0 ? `<button id="wtBackBtn" type="button" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer">${escapeHtml(t("back"))}</button>` : ""}
+          ${!wtFullTourMode ? `<button id="wtRestartBtn" type="button" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer">${escapeHtml(t("restart"))}</button>` : ""}
         </div>
       </div>
+      ${!wtFullTourMode ? `
       <div class="flex items-center gap-3">
         <div class="flex-1 h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
           <div class="h-full bg-[var(--primary)] transition-all duration-300" style="width: ${pct}%"></div>
         </div>
         <span class="text-xs font-mono text-[var(--muted-foreground)] shrink-0">Fáza ${node.phase} / ${wt.totalPhases} · Krok ${st.history.length + 1}</span>
       </div>
+      ` : ""}
     </div>
 
+    ${wtFullTourMode ? `
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3 fade-slide">
+        <div id="wtFullTourAnimatorRoot"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] pt-1">
+          <span>Tip: Použi tlačidlo <strong>⏭</strong> na krokovanie po jednom ťahu, <strong>🔍</strong> na priblíženie alebo <strong>0.65×</strong> na spomalenie.</span>
+          <button id="wtBackToStepsBtn" type="button" class="font-semibold text-[var(--primary)] hover:underline cursor-pointer">Prejsť na interaktívny krokový sprievodca →</button>
+        </div>
+      </div>
+    ` : `
     <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-4 fade-slide">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-3">
         <div class="space-y-1">
@@ -761,15 +785,20 @@ function renderWalkthrough() {
         ${node.isEnd ? `<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--success)]/15 text-[var(--success)] border border-[var(--success)]/40">${escapeHtml(t("doneBadge"))}</span>` : ""}
       </div>
 
-      <div class="grid grid-cols-1 ${hasImg ? 'md:grid-cols-12' : ''} gap-4 items-start">
-        <div class="${hasImg ? 'md:col-span-7' : ''} space-y-3">
+      <div class="grid grid-cols-1 ${hasVisual ? 'md:grid-cols-12' : ''} gap-4 items-start">
+        <div class="${hasVisual ? (hasAnim ? 'md:col-span-5' : 'md:col-span-7') : ''} space-y-3">
           <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3.5 space-y-1.5">
             <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">${escapeHtml(t("doNow"))}</div>
             <p class="text-sm text-[var(--foreground)] whitespace-pre-line leading-relaxed">${linkifyGlossary(localizeText(node.action))}</p>
           </div>
           ${node.tip ? `<div class="rounded-lg bg-[var(--warning)]/10 border border-[var(--warning)]/35 p-3 text-xs sm:text-sm text-[var(--foreground)]"><strong>${escapeHtml(t("tipLabel"))}</strong> ${linkifyGlossary(localizeText(node.tip))}</div>` : ""}
         </div>
-        ${hasImg ? `<div class="md:col-span-5">${figureCardHtml(node.image, false)}</div>` : ""}
+        ${hasVisual ? `
+          <div class="${hasAnim ? 'md:col-span-7' : 'md:col-span-5'} space-y-3">
+            ${hasAnim ? `<div id="wtAnimatorRoot"></div>` : ""}
+            ${hasImg ? (hasAnim ? `<details class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-2.5"><summary class="text-xs font-semibold text-[var(--muted-foreground)] cursor-pointer select-none">Zobraziť ilustráciu z pravidiel</summary><div class="mt-2">${figureCardHtml(node.image, false)}</div></details>` : figureCardHtml(node.image, false)) : ""}
+          </div>
+        ` : ""}
       </div>
 
       <div class="pt-2 border-t border-[var(--card-border)] space-y-2.5">
@@ -784,12 +813,54 @@ function renderWalkthrough() {
         </div>
       </div>
     </div>
+    `}
   `;
+
+  const fullTourBtn = root.querySelector("#wtFullTourBtn");
+  if (fullTourBtn) {
+    fullTourBtn.addEventListener("click", () => {
+      wtFullTourMode = !wtFullTourMode;
+      renderWalkthrough();
+    });
+  }
+
+  if (wtFullTourMode) {
+    const tourRoot = root.querySelector("#wtFullTourAnimatorRoot");
+    if (tourRoot) {
+      activeWalkthroughAnimator = window.TutorialAnimator.mount(tourRoot, {
+        game: currentGame,
+        lang: currentLang,
+        scene: wt.fullRoundAnimation,
+        localizeFn: localizeText
+      });
+    }
+    const backToSteps = root.querySelector("#wtBackToStepsBtn");
+    if (backToSteps) {
+      backToSteps.addEventListener("click", () => {
+        wtFullTourMode = false;
+        renderWalkthrough();
+      });
+    }
+    return;
+  }
+
+  if (hasAnim) {
+    const animRoot = root.querySelector("#wtAnimatorRoot");
+    if (animRoot) {
+      activeWalkthroughAnimator = window.TutorialAnimator.mount(animRoot, {
+        game: currentGame,
+        lang: currentLang,
+        scene: node.animation,
+        localizeFn: localizeText
+      });
+    }
+  }
 
   bindZoomButtons(root);
   const backBtn = root.querySelector("#wtBackBtn");
   if (backBtn) backBtn.addEventListener("click", () => { if (st.history.length) { st.current = st.history.pop(); renderWalkthrough(); } });
-  root.querySelector("#wtRestartBtn").addEventListener("click", () => { st.current = wt.startNode; st.history = []; renderWalkthrough(); });
+  const restartBtn = root.querySelector("#wtRestartBtn");
+  if (restartBtn) restartBtn.addEventListener("click", () => { st.current = wt.startNode; st.history = []; renderWalkthrough(); });
   root.querySelectorAll("[data-wt-choice]").forEach(btn => {
     btn.addEventListener("click", () => {
       const ch = node.choices[Number(btn.dataset.wtChoice)];

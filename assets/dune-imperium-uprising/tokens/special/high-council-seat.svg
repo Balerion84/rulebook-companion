@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="hcGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <filter id="drop" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <g filter="url(#drop)">
+    <circle cx="64" cy="64" r="52" fill="#1e293b" stroke="url(#hcGold)" stroke-width="8"/>
+    <circle cx="64" cy="64" r="34" fill="none" stroke="#fde68a" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <!-- +2 Persuasion / Council emblem -->
+    <text x="64" y="76" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="36" fill="#fef08a">+2</text>
+  </g>
+</svg>

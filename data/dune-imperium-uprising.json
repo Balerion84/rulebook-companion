@@ -1745,7 +1745,78 @@
             "sub": "Muad’Dib vs Shaddam IV, 9 Konfliktov, povinný CHOAM",
             "next": "d-p1-6p"
           }
-        ]
+        ],
+        "animation": {
+          "title": "Animácia: Kontrola prípravy dosky",
+          "caption": "Pred 1. kolom over Štítový val, štartovaciu Vodu a Posádku.",
+          "initial": [],
+          "steps": [
+            {
+              "action": "spawn",
+              "id": "sw",
+              "token": "shield-wall",
+              "at": "shield-wall-pos",
+              "size": 6.8,
+              "badge": "Štítový val",
+              "caption": "Štítový val chráni mestá pred piesočnými červami.",
+              "duration": 950
+            },
+            {
+              "action": "spawn",
+              "id": "fp",
+              "token": "first-player",
+              "at": "first-player-pos",
+              "size": 6.2,
+              "badge": "1. hráč",
+              "caption": "Žetón prvého hráča určuje poradie v 1. kole.",
+              "duration": 900
+            },
+            {
+              "action": "spawn",
+              "id": "w1",
+              "token": "water",
+              "at": "player-supply",
+              "size": 5.2,
+              "badge": "1 Voda",
+              "caption": "Každý hráč začína s 1 Vodou vo svojej zásobe.",
+              "duration": 850
+            },
+            {
+              "action": "spawn",
+              "id": "t1",
+              "token": "troop-cube-red",
+              "at": "garrison",
+              "size": 4.4,
+              "badge": "3 Vojaci",
+              "caption": "3 štartovacie kocky vojakov patria do tvojej Posádky.",
+              "duration": 650
+            },
+            {
+              "action": "spawn",
+              "id": "t2",
+              "token": "troop-cube-red",
+              "at": {
+                "anchor": "garrison",
+                "dx": 3.2,
+                "dy": 0
+              },
+              "size": 4.4,
+              "duration": 500
+            },
+            {
+              "action": "spawn",
+              "id": "t3",
+              "token": "troop-cube-red",
+              "at": {
+                "anchor": "garrison",
+                "dx": 6.4,
+                "dy": 0
+              },
+              "size": 4.4,
+              "duration": 600
+            }
+          ]
+        }
       },
       "d-p1-3p": {
         "phase": 1,
@@ -1762,7 +1833,44 @@
             "next": "d-p2-hub",
             "primary": true
           }
-        ]
+        ],
+        "animation": {
+          "title": "Animácia: Začiatok 1. kola (3 hráči)",
+          "caption": "Hráči štartujú na 0 bodoch víťazstva a s 2 Agentmi v zásobe.",
+          "initial": [
+            {
+              "id": "a1",
+              "token": "agent-red",
+              "at": "player-supply",
+              "size": 6.2
+            },
+            {
+              "id": "a2",
+              "token": "agent-red",
+              "at": "player-supply-2",
+              "size": 6.2
+            }
+          ],
+          "steps": [
+            {
+              "action": "spawn",
+              "id": "vp1",
+              "token": "disc-red",
+              "at": "vp-track",
+              "size": 4.6,
+              "badge": "0 ★",
+              "caption": "Pri 3 hráčoch začínajú disky skóre na poli 0.",
+              "duration": 950
+            },
+            {
+              "action": "highlight",
+              "at": "conflict-zone",
+              "badge": "1. Konflikt",
+              "caption": "Otoč vrchnú kartu balíčka Konfliktov (úroveň I).",
+              "duration": 1000
+            }
+          ]
+        }
       },
       "d-p1-4p": {
         "phase": 1,
@@ -1779,7 +1887,43 @@
             "next": "d-p2-hub",
             "primary": true
           }
-        ]
+        ],
+        "animation": {
+          "title": "Animácia: Začiatok 1. kola (4 hráči)",
+          "caption": "V 4 hráčoch začína každý disk skóre na 1 Víťaznom bode.",
+          "initial": [],
+          "steps": [
+            {
+              "action": "spawn",
+              "id": "vp1",
+              "token": "disc-red",
+              "at": "vp-track",
+              "size": 4.6,
+              "badge": "Štart na 1 ★",
+              "caption": "Polož disky všetkých 4 hráčov na 1 Víťazný bod.",
+              "duration": 900
+            },
+            {
+              "action": "spawn",
+              "id": "vp2",
+              "token": "disc-blue",
+              "at": {
+                "anchor": "vp-track",
+                "dx": 0,
+                "dy": -3.2
+              },
+              "size": 4.6,
+              "duration": 500
+            },
+            {
+              "action": "highlight",
+              "at": "conflict-zone",
+              "badge": "Konflikt I",
+              "caption": "Otoč 1. kartu Konfliktu a každý si potiahne 5 kariet.",
+              "duration": 1000
+            }
+          ]
+        }
       },
       "d-p2-hub": {
         "phase": 2,
@@ -1816,7 +1960,57 @@
             "sub": "Prejsť na vyhodnotenie Konfliktu",
             "next": "d-p3-check"
           }
-        ]
+        ],
+        "animation": {
+          "title": "Animácia: Striedanie hráčov vo Fáze 2",
+          "caption": "Hráči sa striedajú po jednom ťahu — buď pošlú Agenta, alebo zahrajú Odhalenie.",
+          "initial": [
+            {
+              "id": "ar",
+              "token": "agent-red",
+              "at": "player-supply",
+              "size": 5.8
+            },
+            {
+              "id": "ab",
+              "token": "agent-blue",
+              "at": "player-supply-2",
+              "size": 5.8
+            },
+            {
+              "id": "ag",
+              "token": "agent-green",
+              "at": "bank",
+              "size": 5.8
+            }
+          ],
+          "steps": [
+            {
+              "action": "move",
+              "id": "ar",
+              "to": "arrakeen",
+              "badge": "1. Ťah: Červený",
+              "caption": "Prvý hráč pošle 1 Agenta na voľné políčko a vyhodnotí jeho efekty.",
+              "duration": 900
+            },
+            {
+              "action": "move",
+              "id": "ab",
+              "to": "sardaukar",
+              "badge": "2. Ťah: Modrý",
+              "caption": "Ďalší hráč v smere hodinových ručičiek pošle svojho Agenta.",
+              "duration": 900
+            },
+            {
+              "action": "move",
+              "id": "ag",
+              "to": "hagga-basin",
+              "badge": "3. Ťah: Zelený",
+              "caption": "Takto sa hráči striedajú, kým všetci nezahrajú Ťah Odhalenia.",
+              "duration": 900
+            }
+          ]
+        }
       },
       "d-agent-where": {
         "phase": 2,
@@ -1847,7 +2041,63 @@
             "sub": "Zdroje, karta, Swordmaster, High Council...",
             "next": "d-agent-done"
           }
-        ]
+        ],
+        "animation": {
+          "title": "Animácia: Ťah Agenta na políčko (Hagga Basin)",
+          "caption": "Pošli Agenta na voľné políčko, zaplať cenu a vezmi si odmenu.",
+          "focus": {
+            "x": 55,
+            "y": 58,
+            "scale": 1.45
+          },
+          "initial": [
+            {
+              "id": "ag1",
+              "token": "agent-red",
+              "at": "player-supply",
+              "size": 6.2
+            },
+            {
+              "id": "wt1",
+              "token": "water",
+              "at": "player-supply-2",
+              "size": 4.8
+            }
+          ],
+          "steps": [
+            {
+              "action": "move",
+              "id": "ag1",
+              "to": "hagga-basin",
+              "badge": "Agent položený",
+              "caption": "1. Zahraj kartu so symbolom púšte a presuň Agenta na Hagga Basin.",
+              "duration": 1000
+            },
+            {
+              "action": "remove",
+              "id": "wt1",
+              "to": "hagga-basin",
+              "caption": "2. Zaplať cenu políčka (1 Voda sa vracia do banku).",
+              "duration": 850
+            },
+            {
+              "action": "spawn",
+              "id": "sp1",
+              "token": "spice-1",
+              "at": "hagga-basin",
+              "size": 4.8,
+              "badge": "+2 Korenie",
+              "caption": "3. Zober si odmenu políčka (2 Korenia do svojej zásoby).",
+              "duration": 650
+            },
+            {
+              "action": "move",
+              "id": "sp1",
+              "to": "player-supply-2",
+              "duration": 900
+            }
+          ]
+        }
       },
       "d-agent-combat": {
         "phase": 2,
@@ -1869,7 +2119,76 @@
             "sub": "Prejsť na vyhodnotenie Konfliktu",
             "next": "d-p3-check"
           }
-        ]
+        ],
+        "animation": {
+          "title": "Animácia: Nasadenie vojakov & Piesočný červ",
+          "caption": "Na bojovom políčku nasadzuješ vojakov a s Tvůrcovským hákom aj Červa!",
+          "focus": {
+            "x": 62,
+            "y": 76,
+            "scale": 1.45
+          },
+          "initial": [
+            {
+              "id": "t1",
+              "token": "troop-cube-red",
+              "at": "garrison",
+              "size": 4.4
+            },
+            {
+              "id": "t2",
+              "token": "troop-cube-red",
+              "at": "garrison-2",
+              "size": 4.4
+            },
+            {
+              "id": "hk",
+              "token": "maker-hook",
+              "at": "player-supply",
+              "size": 5.4
+            }
+          ],
+          "steps": [
+            {
+              "action": "move",
+              "id": "t1",
+              "to": "conflict-zone",
+              "badge": "+2 sila",
+              "caption": "1. Presuň vojakov z Posádky priamo do zóny Konfliktu.",
+              "duration": 850
+            },
+            {
+              "action": "move",
+              "id": "t2",
+              "to": "conflict-zone-2",
+              "badge": "+2 sila",
+              "duration": 750
+            },
+            {
+              "action": "highlight",
+              "at": "player-supply",
+              "badge": "Tvůrcovský hák",
+              "caption": "2. Máš Tvůrcovský hák — môžeš privolať Piesočného červa!",
+              "duration": 850
+            },
+            {
+              "action": "spawn",
+              "id": "worm",
+              "token": "sandworm",
+              "at": "deep-desert",
+              "size": 7.4,
+              "caption": "3. Piesočný červ vstupuje do Konfliktu (+3 sila a 2× odmeny!).",
+              "duration": 550
+            },
+            {
+              "action": "move",
+              "id": "worm",
+              "to": "conflict-zone-3",
+              "badge": "+3 sila · 2× odmena!",
+              "duration": 1000
+            }
+          ]
+        }
       },
       "d-agent-faction": {
         "phase": 2,
@@ -1891,7 +2210,62 @@
             "sub": "Prejsť na vyhodnotenie Konfliktu",
             "next": "d-p3-check"
           }
-        ]
+        ],
+        "animation": {
+          "title": "Animácia: Postup Vplyvu a zisk Aliancie",
+          "caption": "Políčko Frakcie posúva tvoju kocku Vplyvu nahor po stupnici.",
+          "focus": {
+            "x": 14,
+            "y": 20,
+            "scale": 1.65
+          },
+          "initial": [
+            {
+              "id": "ag",
+              "token": "agent-red",
+              "at": "player-supply",
+              "size": 6.0
+            },
+            {
+              "id": "inf",
+              "token": "troop-cube-red",
+              "at": "faction-emperor",
+              "size": 4.2
+            },
+            {
+              "id": "ally",
+              "token": "alliance-emperor",
+              "at": "faction-emperor-ally",
+              "size": 5.4
+            }
+          ],
+          "steps": [
+            {
+              "action": "move",
+              "id": "ag",
+              "to": "sardaukar",
+              "badge": "Frakčné políčko",
+              "caption": "1. Pošli Agenta na políčko Cisára (napr. Sardaukar).",
+              "duration": 950
+            },
+            {
+              "action": "move",
+              "id": "inf",
+              "to": "faction-emperor-up",
+              "badge": "+1 Vplyv",
+              "caption": "2. Posuň svoju kocku Vplyvu o 1 pole nahor.",
+              "duration": 900
+            },
+            {
+              "action": "move",
+              "id": "ally",
+              "to": "player-supply",
+              "badge": "Aliancia (+1 ★)",
+              "caption": "3. Na 4. poli získaš Žetón Aliancie a okamžite +1 Víťazný bod!",
+              "duration": 1050
+            }
+          ]
+        }
       },
       "d-agent-spy": {
         "phase": 2,
@@ -1913,7 +2287,65 @@
             "sub": "Prejsť na vyhodnotenie Konfliktu",
             "next": "d-p3-check"
           }
-        ]
+        ],
+        "animation": {
+          "title": "Animácia: Nasadenie Špióna & Infiltrácia",
+          "caption": "Špión ti umožní poslať Agenta aj na už obsadené políčko!",
+          "focus": {
+            "x": 76,
+            "y": 38,
+            "scale": 1.55
+          },
+          "initial": [
+            {
+              "id": "enemy",
+              "token": "agent-red",
+              "at": "arrakeen",
+              "size": 6.0
+            },
+            {
+              "id": "spy",
+              "token": "spy-blue",
+              "at": "player-supply",
+              "size": 5.4
+            },
+            {
+              "id": "agb",
+              "token": "agent-blue",
+              "at": "player-supply-2",
+              "size": 6.0
+            }
+          ],
+          "steps": [
+            {
+              "action": "move",
+              "id": "spy",
+              "to": "spy-post-cities",
+              "badge": "Špión nasadený",
+              "caption": "1. Umiestni Špióna na voľný Pozorovací post pri Arrakeene.",
+              "duration": 950
+            },
+            {
+              "action": "remove",
+              "id": "spy",
+              "to": "player-supply",
+              "caption": "2. V ďalšom ťahu stiahni Špióna pre Infiltráciu...",
+              "duration": 850
+            },
+            {
+              "action": "move",
+              "id": "agb",
+              "to": {
+                "anchor": "arrakeen",
+                "dx": 4.2,
+                "dy": 1.5
+              },
+              "badge": "Infiltrácia!",
+              "caption": "3. ...a polož svojho Agenta aj na políčko obsadené súperom!",
+              "duration": 1050
+            }
+          ]
+        }
       },
       "d-agent-done": {
         "phase": 2,
@@ -1935,7 +2367,63 @@
             "sub": "Prejsť na vyhodnotenie Konfliktu",
             "next": "d-p3-check"
           }
-        ]
+        ],
+        "animation": {
+          "title": "Animácia: Vysoká rada & Swordmaster",
+          "caption": "Trvalé vylepšenia v Landsraade: +2 Persuasion alebo 3. Agent.",
+          "focus": {
+            "x": 46,
+            "y": 14,
+            "scale": 1.6
+          },
+          "initial": [
+            {
+              "id": "sol",
+              "token": "solari-5",
+              "at": "player-supply",
+              "size": 5.2
+            },
+            {
+              "id": "disc",
+              "token": "disc-green",
+              "at": "player-supply-2",
+              "size": 4.8
+            },
+            {
+              "id": "seat",
+              "token": "high-council-seat",
+              "at": "high-council-seat-pos",
+              "size": 5.8
+            }
+          ],
+          "steps": [
+            {
+              "action": "remove",
+              "id": "sol",
+              "to": "high-council",
+              "caption": "1. Zaplať 5 Solari na políčku High Council.",
+              "duration": 900
+            },
+            {
+              "action": "move",
+              "id": "disc",
+              "to": "high-council-seat-pos",
+              "badge": "+2 Persuasion / kolo",
+              "caption": "2. Polož svoj Disk na kreslo Vysokej rady — platí do konca hry!",
+              "duration": 1000
+            },
+            {
+              "action": "spawn",
+              "id": "sm",
+              "token": "swordmaster",
+              "at": "swordmaster-pos",
+              "size": 5.8,
+              "badge": "3. Agent",
+              "caption": "Tip: Na Swordmasterovi získaš svojho 3. Agenta.",
+              "duration": 950
+            }
+          ]
+        }
       },
       "d-reveal": {
         "phase": 2,
@@ -1957,7 +2445,53 @@
             "next": "d-p3-check",
             "primary": true
           }
-        ]
+        ],
+        "animation": {
+          "title": "Animácia: Odhalenie a Bojová stupnica",
+          "caption": "Sčítaj silu vojakov, červov a mečov z odhalených kariet.",
+          "focus": {
+            "x": 62,
+            "y": 88,
+            "scale": 1.55
+          },
+          "initial": [
+            {
+              "id": "cm",
+              "token": "combat-marker-red",
+              "at": "combat-track",
+              "size": 5.0
+            },
+            {
+              "id": "t1",
+              "token": "troop-cube-red",
+              "at": "conflict-zone",
+              "size": 4.4
+            },
+            {
+              "id": "t2",
+              "token": "troop-cube-red",
+              "at": "conflict-zone-2",
+              "size": 4.4
+            }
+          ],
+          "steps": [
+            {
+              "action": "highlight",
+              "at": "conflict-zone",
+              "badge": "2 vojaci = 4 sila",
+              "caption": "1. Každý vojak v Konflikte dáva 2 body bojovej sily.",
+              "duration": 950
+            },
+            {
+              "action": "move",
+              "id": "cm",
+              "to": "combat-track-high",
+              "badge": "+2 meče z kariet!",
+              "caption": "2. Posuň svoj Bojový žetón o silu vojakov + meče na odhalených kartách.",
+              "duration": 1050
+            }
+          ]
+        }
       },
       "d-p3-check": {
         "phase": 3,
@@ -1979,7 +2513,53 @@
             "sub": "Karta Konfliktu zostane bez víťaza",
             "next": "d-p4-makers"
           }
-        ]
+        ],
+        "animation": {
+          "title": "Animácia: Kontrola účasti v Konflikte",
+          "caption": "Do Fázy 3 sa zapájajú iba hráči, ktorí majú v Konflikte aspoň 1 jednotku.",
+          "focus": {
+            "x": 60,
+            "y": 78,
+            "scale": 1.5
+          },
+          "initial": [
+            {
+              "id": "tr1",
+              "token": "troop-cube-red",
+              "at": "conflict-zone",
+              "size": 4.4
+            },
+            {
+              "id": "tb1",
+              "token": "troop-cube-blue",
+              "at": "conflict-zone-2",
+              "size": 4.4
+            },
+            {
+              "id": "tg1",
+              "token": "troop-cube-green",
+              "at": "garrison",
+              "size": 4.4
+            }
+          ],
+          "steps": [
+            {
+              "action": "highlight",
+              "at": "conflict-zone",
+              "badge": "V Konflikte ✓",
+              "caption": "Červený a Modrý majú jednotky v Konflikte — bojujú o odmeny!",
+              "duration": 1000
+            },
+            {
+              "action": "highlight",
+              "at": "garrison",
+              "badge": "Len v Posádke ✗",
+              "color": "#f87171",
+              "caption": "Zelený má vojakov iba v Posádke — tohto Konfliktu sa nezúčastňuje.",
+              "duration": 1000
+            }
+          ]
+        }
       },
       "d-p3-resolve": {
         "phase": 3,
@@ -1996,7 +2576,68 @@
             "next": "d-p4-makers",
             "primary": true
           }
-        ]
+        ],
+        "animation": {
+          "title": "Animácia: Odmeny z Konfliktu & Kontrola",
+          "caption": "Víťaz Konfliktu berie 1. odmenu, kontrolu miesta a vojaci odchádzajú.",
+          "initial": [
+            {
+              "id": "t1",
+              "token": "troop-cube-red",
+              "at": "conflict-zone",
+              "size": 4.4
+            },
+            {
+              "id": "t2",
+              "token": "troop-cube-red",
+              "at": "conflict-zone-2",
+              "size": 4.4
+            },
+            {
+              "id": "vp",
+              "token": "disc-red",
+              "at": "vp-track",
+              "size": 4.6
+            },
+            {
+              "id": "ctrl",
+              "token": "control-marker-red",
+              "at": "player-supply",
+              "size": 5.0
+            }
+          ],
+          "steps": [
+            {
+              "action": "move",
+              "id": "vp",
+              "to": "vp-track-up",
+              "badge": "+1 ★ Víťazný bod",
+              "caption": "1. Víťaz posúva svoj disk skóre nahor na stupnici Víťazných bodov.",
+              "duration": 950
+            },
+            {
+              "action": "move",
+              "id": "ctrl",
+              "to": "arrakeen",
+              "badge": "Kontrola Arrakeenu",
+              "caption": "2. Pri boji o mesto položíš svoj Žetón kontroly na príslušnú vlajku.",
+              "duration": 1000
+            },
+            {
+              "action": "remove",
+              "id": "t1",
+              "to": "player-supply",
+              "caption": "3. Všetci nasadení vojaci sa vracajú z Konfliktu späť do zásoby.",
+              "duration": 700
+            },
+            {
+              "action": "remove",
+              "id": "t2",
+              "to": "player-supply",
+              "duration": 650
+            }
+          ]
+        }
       },
       "d-p4-makers": {
         "phase": 4,
@@ -2013,7 +2654,54 @@
             "next": "d-p5-recall",
             "primary": true
           }
-        ]
+        ],
+        "animation": {
+          "title": "Animácia: Fáza Tvůrcov (+1 bonusové Korenie)",
+          "caption": "Na každé prázdne Maker políčko (bez Agenta) pridaj +1 Korenie.",
+          "focus": {
+            "x": 58,
+            "y": 56,
+            "scale": 1.45
+          },
+          "initial": [
+            {
+              "id": "ag",
+              "token": "agent-red",
+              "at": "hagga-basin",
+              "size": 6.0
+            }
+          ],
+          "steps": [
+            {
+              "action": "highlight",
+              "at": "hagga-basin",
+              "badge": "Obsadené (0)",
+              "color": "#f87171",
+              "caption": "Hagga Basin má Agenta — bonusové korenie sem NEIDE.",
+              "duration": 950
+            },
+            {
+              "action": "spawn",
+              "id": "sp1",
+              "token": "spice-1",
+              "at": "imperial-basin",
+              "size": 5.0,
+              "badge": "+1 Korenie",
+              "caption": "Imperial Basin je prázdny → pridaj +1 Korenie z banku.",
+              "duration": 900
+            },
+            {
+              "action": "spawn",
+              "id": "sp2",
+              "token": "spice-1",
+              "at": "deep-desert",
+              "size": 5.0,
+              "badge": "+1 Korenie",
+              "caption": "Deep Desert je prázdny → pridaj +1 Korenie z banku.",
+              "duration": 950
+            }
+          ]
+        }
       },
       "d-p5-recall": {
         "phase": 5,
@@ -2035,7 +2723,70 @@
             "sub": "Prejsť znova od začiatku",
             "restart": true
           }
-        ]
+        ],
+        "animation": {
+          "title": "Animácia: Upratovanie (Recall) & Nové kolo",
+          "caption": "Stiahni všetkých Agentov z dosky a posuň Žetón prvého hráča.",
+          "initial": [
+            {
+              "id": "a1",
+              "token": "agent-red",
+              "at": "hagga-basin",
+              "size": 6.0
+            },
+            {
+              "id": "a2",
+              "token": "agent-red",
+              "at": "arrakeen",
+              "size": 6.0
+            },
+            {
+              "id": "a3",
+              "token": "agent-blue",
+              "at": "sardaukar",
+              "size": 6.0
+            },
+            {
+              "id": "fp",
+              "token": "first-player",
+              "at": "first-player-pos",
+              "size": 6.0
+            }
+          ],
+          "steps": [
+            {
+              "action": "move",
+              "id": "a1",
+              "to": "player-supply",
+              "caption": "1. Všetci hráči si stiahnu svojich Agentov späť do zásoby.",
+              "duration": 800
+            },
+            {
+              "action": "move",
+              "id": "a2",
+              "to": "player-supply-2",
+              "duration": 750
+            },
+            {
+              "action": "move",
+              "id": "a3",
+              "to": "bank",
+              "duration": 750
+            },
+            {
+              "action": "move",
+              "id": "fp",
+              "to": {
+                "anchor": "first-player-pos",
+                "dx": 14,
+                "dy": 0
+              },
+              "badge": "Ďalší hráč →",
+              "caption": "2. Žetón prvého hráča sa posunie po smere hodinových ručičiek.",
+              "duration": 950
+            }
+          ]
+        }
       },
       "d-p1-rivals": {
         "phase": 1,
@@ -2052,7 +2803,53 @@
             "next": "d-p2-hub",
             "primary": true
           }
-        ]
+        ],
+        "animation": {
+          "title": "Animácia: Príprava Rivalov (1–2 hráči)",
+          "caption": "Rivali obsadzujú políčka cez balíček House Hagal a zbierajú Vplyv aj vojakov.",
+          "initial": [
+            {
+              "id": "ra",
+              "token": "agent-yellow",
+              "at": "bank",
+              "size": 6.0
+            },
+            {
+              "id": "rt",
+              "token": "troop-cube-yellow",
+              "at": "garrison-2",
+              "size": 4.4
+            }
+          ],
+          "steps": [
+            {
+              "action": "spawn",
+              "id": "fp",
+              "token": "first-player",
+              "at": "first-player-pos",
+              "size": 5.8,
+              "badge": "Rivali pripravení",
+              "caption": "Nastav obtiažnosť a priprav balíček House Hagal.",
+              "duration": 900
+            },
+            {
+              "action": "move",
+              "id": "ra",
+              "to": "swordmaster",
+              "badge": "Cieľ Rivala",
+              "caption": "Rival používa vlastného Agenta a na 1. hru má Swordmaster prah ≥8.",
+              "duration": 950
+            },
+            {
+              "action": "move",
+              "id": "rt",
+              "to": "conflict-zone-2",
+              "badge": "Vojaci Rivala",
+              "caption": "Rivalove kocky bojujú v Konflikte rovnako ako ľudskí hráči.",
+              "duration": 900
+            }
+          ]
+        }
       },
       "d-p1-6p": {
         "phase": 1,
@@ -2069,7 +2866,41 @@
             "next": "d-p2-hub",
             "primary": true
           }
-        ]
+        ],
+        "animation": {
+          "title": "Animácia: Príprava hry 6 hráčov (3v3)",
+          "caption": "Dva tímy (Cisár vs. Muad’Dib) s Veliteľmi, Spojencami a 9-kartovým Konfliktom.",
+          "initial": [],
+          "steps": [
+            {
+              "action": "spawn",
+              "id": "c1",
+              "token": "alliance-emperor",
+              "at": "faction-emperor-ally",
+              "size": 6.0,
+              "badge": "Tím Cisára",
+              "caption": "Veliteľ Shaddam IV a jeho 2 Spojenci tvoria prvý tím.",
+              "duration": 900
+            },
+            {
+              "action": "spawn",
+              "id": "c2",
+              "token": "alliance-fremen",
+              "at": "faction-fremen-ally",
+              "size": 6.0,
+              "badge": "Tím Muad’Diba",
+              "caption": "Veliteľ Muad’Dib a jeho 2 Spojenci sedia oproti.",
+              "duration": 900
+            },
+            {
+              "action": "highlight",
+              "at": "accept-contract",
+              "badge": "Povinný CHOAM",
+              "caption": "V 6 hráčoch sa vždy hrá s modulom CHOAM kontraktov a 9 kartami Konfliktu.",
+              "duration": 1000
+            }
+          ]
+        }
       },
       "d-rival-turn": {
         "phase": 2,
@@ -2091,7 +2922,62 @@
             "sub": "Nezabudni otočiť Combat bonus kartu pre Rivala!",
             "next": "d-p3-check"
           }
-        ]
+        ],
+        "animation": {
+          "title": "Animácia: Ťah Rivala (House Hagal)",
+          "caption": "Otoč kartu House Hagal, pošli Rivala na voľné políčko a vyhodnoť ikony karty.",
+          "focus": {
+            "x": 42,
+            "y": 54,
+            "scale": 1.4
+          },
+          "initial": [
+            {
+              "id": "ra",
+              "token": "agent-yellow",
+              "at": "bank",
+              "size": 6.0
+            },
+            {
+              "id": "rs",
+              "token": "spy-yellow",
+              "at": "garrison-2",
+              "size": 5.2
+            },
+            {
+              "id": "rt",
+              "token": "troop-cube-yellow",
+              "at": "garrison",
+              "size": 4.4
+            }
+          ],
+          "steps": [
+            {
+              "action": "move",
+              "id": "rs",
+              "to": "spy-post-hagga",
+              "badge": "Place Spy",
+              "caption": "1. Ak padne Place Spy, Rival položí Špióna a otočí ďalšiu kartu.",
+              "duration": 950
+            },
+            {
+              "action": "move",
+              "id": "ra",
+              "to": "sietch-tabr",
+              "badge": "House Hagal ťah",
+              "caption": "2. Pošli Rivalovho Agenta na prvé voľné políčko z karty (bez platenia nákladov).",
+              "duration": 950
+            },
+            {
+              "action": "move",
+              "id": "rt",
+              "to": "conflict-zone",
+              "badge": "Nasadenie Rivala",
+              "caption": "3. Rival vyhodnotí IBA efekty vytlačené na svojej karte House Hagal.",
+              "duration": 900
+            }
+          ]
+        }
       },
       "d-6p-turn": {
         "phase": 2,
@@ -2113,8 +2999,433 @@
             "sub": "Spojenci v remíze si môžu prepustiť lepšiu odmenu!",
             "next": "d-p3-check"
           }
-        ]
+        ],
+        "animation": {
+          "title": "Animácia: Ťah Veliteľa a aktivácia Spojenca (6P)",
+          "caption": "Šípka na Agentovi Veliteľa určí Spojenca, ktorý preberá vplyv, vojakov a zdroje.",
+          "focus": {
+            "x": 58,
+            "y": 58,
+            "scale": 1.35
+          },
+          "initial": [
+            {
+              "id": "cmd",
+              "token": "agent-yellow",
+              "at": "player-supply",
+              "size": 6.2
+            },
+            {
+              "id": "ally1",
+              "token": "troop-cube-blue",
+              "at": "garrison",
+              "size": 4.4
+            },
+            {
+              "id": "inf",
+              "token": "troop-cube-blue",
+              "at": "faction-fremen",
+              "size": 4.2
+            }
+          ],
+          "steps": [
+            {
+              "action": "move",
+              "id": "cmd",
+              "to": "hagga-basin",
+              "badge": "Veliteľ → Spojenec",
+              "caption": "1. Veliteľ pošle Agenta so šípkou — aktivuje vybraného Spojenca v tíme.",
+              "duration": 950
+            },
+            {
+              "action": "move",
+              "id": "inf",
+              "to": "faction-fremen-up",
+              "badge": "+1 Vplyv Spojenca",
+              "caption": "2. Aktivovaný Spojenec získa Vplyv na hlavnej doske za Veliteľa.",
+              "duration": 900
+            },
+            {
+              "action": "move",
+              "id": "ally1",
+              "to": "conflict-zone",
+              "badge": "Vojaci do boja!",
+              "caption": "3. Spojenec nasadí vojakov do spoločného tímového Konfliktu.",
+              "duration": 900
+            }
+          ]
+        }
       }
+    },
+    "fullRoundAnimation": {
+      "title": "Kompletné 1. kolo (Všetkých 5 fáz v 1 animácii)",
+      "caption": "Sleduj celé 1. kolo od prípravy cez ťahy Agentov, Špióna, Piesočného červa, Konflikt, Tvůrcov až po Upratovanie.",
+      "initial": [],
+      "steps": [
+        {
+          "action": "spawn",
+          "id": "sw",
+          "token": "shield-wall",
+          "at": "shield-wall-pos",
+          "size": 6.4,
+          "phaseLabel": "Fáza 1 · Začiatok kola",
+          "badge": "Štítový val",
+          "caption": "Príprava dosky: Štítový val chráni mestá, Žetón 1. hráča určuje poradie.",
+          "focus": null,
+          "duration": 850
+        },
+        {
+          "action": "spawn",
+          "id": "fp",
+          "token": "first-player",
+          "at": "first-player-pos",
+          "size": 5.8,
+          "duration": 550
+        },
+        {
+          "action": "spawn",
+          "id": "vp_r",
+          "token": "disc-red",
+          "at": "vp-track",
+          "size": 4.4,
+          "badge": "Štart VB",
+          "caption": "Disky skóre sú na štarte (0★ pri 3P, 1★ pri 4P) a otočí sa 1. karta Konfliktu.",
+          "duration": 650
+        },
+        {
+          "action": "spawn",
+          "id": "vp_b",
+          "token": "disc-blue",
+          "at": {
+            "anchor": "vp-track",
+            "dx": 0,
+            "dy": -3.2
+          },
+          "size": 4.4,
+          "duration": 450
+        },
+        {
+          "action": "spawn",
+          "id": "w_r",
+          "token": "water",
+          "at": "player-supply-2",
+          "size": 4.6,
+          "caption": "Hráči majú 1 Vodu, 2 Agentov a 3 vojakov v Posádke.",
+          "duration": 500
+        },
+        {
+          "action": "spawn",
+          "id": "t_r1",
+          "token": "troop-cube-red",
+          "at": "garrison",
+          "size": 4.2,
+          "duration": 400
+        },
+        {
+          "action": "spawn",
+          "id": "t_r2",
+          "token": "troop-cube-red",
+          "at": "garrison-2",
+          "size": 4.2,
+          "duration": 400
+        },
+        {
+          "action": "spawn",
+          "id": "a_r1",
+          "token": "agent-red",
+          "at": "player-supply",
+          "size": 5.8,
+          "duration": 450
+        },
+        {
+          "action": "move",
+          "id": "a_r1",
+          "to": "hagga-basin",
+          "phaseLabel": "Fáza 2 · Ťah Agenta (Červený)",
+          "focus": {
+            "x": 55,
+            "y": 56,
+            "scale": 1.45
+          },
+          "badge": "Hagga Basin",
+          "caption": "Červený hráč zahrá kartu púšte a pošle Agenta na Hagga Basin.",
+          "duration": 1000
+        },
+        {
+          "action": "remove",
+          "id": "w_r",
+          "to": "hagga-basin",
+          "caption": "Zaplatí náklad políčka (1 Voda ide späť do banku).",
+          "duration": 800
+        },
+        {
+          "action": "spawn",
+          "id": "sp_r",
+          "token": "spice-1",
+          "at": "hagga-basin",
+          "size": 4.8,
+          "badge": "+2 Korenie",
+          "caption": "Získa 2 Korenia do svojej zásoby.",
+          "duration": 550
+        },
+        {
+          "action": "move",
+          "id": "sp_r",
+          "to": "player-supply-2",
+          "duration": 850
+        },
+        {
+          "action": "spawn",
+          "id": "inf_b",
+          "token": "troop-cube-blue",
+          "at": "faction-emperor",
+          "size": 4.2,
+          "phaseLabel": "Fáza 2 · Ťah Agenta (Modrý)",
+          "focus": {
+            "x": 16,
+            "y": 20,
+            "scale": 1.6
+          },
+          "caption": "Modrý hráč posiela Agenta na frakčné políčko Sardaukar (Cisár).",
+          "duration": 550
+        },
+        {
+          "action": "move",
+          "id": "a_b1",
+          "token": "agent-blue",
+          "from": "bank",
+          "to": "sardaukar",
+          "size": 5.8,
+          "badge": "Sardaukar",
+          "duration": 950
+        },
+        {
+          "action": "move",
+          "id": "inf_b",
+          "to": "faction-emperor-up",
+          "badge": "+1 Vplyv",
+          "caption": "Modrá kocka Vplyvu postúpi u Cisára o +1 pole nahor.",
+          "duration": 900
+        },
+        {
+          "action": "move",
+          "id": "a_r2",
+          "token": "agent-red",
+          "from": "player-supply",
+          "to": "arrakeen",
+          "size": 5.8,
+          "phaseLabel": "Fáza 2 · Špión & Infiltrácia",
+          "focus": {
+            "x": 76,
+            "y": 38,
+            "scale": 1.55
+          },
+          "badge": "Arrakeen obsadený",
+          "caption": "Červený obsadil Arrakeen — bežne sem iný Agent nemôže.",
+          "duration": 900
+        },
+        {
+          "action": "move",
+          "id": "spy_g",
+          "token": "spy-green",
+          "from": "bank",
+          "to": "spy-post-cities",
+          "size": 5.2,
+          "badge": "Špión nasadený",
+          "caption": "Zelený však nasadil Špióna na Pozorovací post...",
+          "duration": 900
+        },
+        {
+          "action": "remove",
+          "id": "spy_g",
+          "to": "bank",
+          "caption": "...stiahne Špióna pre Infiltráciu...",
+          "duration": 750
+        },
+        {
+          "action": "move",
+          "id": "a_g1",
+          "token": "agent-green",
+          "from": "bank",
+          "to": {
+            "anchor": "arrakeen",
+            "dx": 4.2,
+            "dy": 1.5
+          },
+          "size": 5.8,
+          "badge": "Infiltrácia!",
+          "caption": "...a Zelený Agent vstupuje aj na obsadený Arrakeen!",
+          "duration": 950
+        },
+        {
+          "action": "move",
+          "id": "t_r1",
+          "to": "conflict-zone",
+          "phaseLabel": "Fáza 2 · Boj & Piesočný červ",
+          "focus": {
+            "x": 62,
+            "y": 80,
+            "scale": 1.45
+          },
+          "badge": "Vojaci do boja",
+          "caption": "Červený nasadzuje vojakov z Posádky do Konfliktu.",
+          "duration": 800
+        },
+        {
+          "action": "move",
+          "id": "t_r2",
+          "to": "conflict-zone-2",
+          "duration": 700
+        },
+        {
+          "action": "spawn",
+          "id": "worm",
+          "token": "sandworm",
+          "at": "deep-desert",
+          "size": 7.2,
+          "caption": "S Tvůrcovským hákom privolá Piesočného červa (+3 sila a 2× odmena!).",
+          "duration": 550
+        },
+        {
+          "action": "move",
+          "id": "worm",
+          "to": "conflict-zone-3",
+          "badge": "+3 sila · 2× odmena!",
+          "duration": 950
+        },
+        {
+          "action": "spawn",
+          "id": "cm_r",
+          "token": "combat-marker-red",
+          "at": "combat-track",
+          "size": 4.8,
+          "phaseLabel": "Fáza 2 · Odhalenie (Reveal)",
+          "caption": "V Ťahu Odhalenia sa spočíta sila vojakov, červa a mečov na kartách.",
+          "duration": 550
+        },
+        {
+          "action": "move",
+          "id": "cm_r",
+          "to": "combat-track-high",
+          "badge": "Sila: 9!",
+          "duration": 950
+        },
+        {
+          "action": "move",
+          "id": "vp_r",
+          "to": "vp-track-up",
+          "phaseLabel": "Fáza 3 · Konflikt",
+          "focus": null,
+          "badge": "+2 ★ (Červ 2×!)",
+          "caption": "Červený vyhráva Konflikt — vďaka Piesočnému červovi berie dvojnásobok odmien!",
+          "duration": 950
+        },
+        {
+          "action": "move",
+          "id": "ctrl_r",
+          "token": "control-marker-red",
+          "from": "player-supply",
+          "to": {
+            "anchor": "arrakeen",
+            "dx": -4,
+            "dy": -3
+          },
+          "size": 4.6,
+          "badge": "Kontrola Arrakeenu",
+          "caption": "Víťaz získa kontrolu miesta a všetky jednotky z Konfliktu odchádzajú.",
+          "duration": 900
+        },
+        {
+          "action": "remove",
+          "id": "t_r1",
+          "to": "player-supply",
+          "duration": 550
+        },
+        {
+          "action": "remove",
+          "id": "t_r2",
+          "to": "player-supply",
+          "duration": 550
+        },
+        {
+          "action": "remove",
+          "id": "worm",
+          "to": "deep-desert",
+          "duration": 650
+        },
+        {
+          "action": "highlight",
+          "at": "hagga-basin",
+          "phaseLabel": "Fáza 4 · Tvůrci (Makers)",
+          "focus": {
+            "x": 58,
+            "y": 56,
+            "scale": 1.4
+          },
+          "badge": "Obsadené (0)",
+          "color": "#f87171",
+          "caption": "Hagga Basin má Agenta — bonusové korenie sem neide.",
+          "duration": 850
+        },
+        {
+          "action": "spawn",
+          "id": "mk1",
+          "token": "spice-1",
+          "at": "imperial-basin",
+          "size": 4.8,
+          "badge": "+1 Korenie",
+          "caption": "Prázdne Maker políčka (Imperial Basin, Deep Desert) dostanú +1 bonusové Korenie.",
+          "duration": 750
+        },
+        {
+          "action": "spawn",
+          "id": "mk2",
+          "token": "spice-1",
+          "at": "deep-desert",
+          "size": 4.8,
+          "badge": "+1 Korenie",
+          "duration": 800
+        },
+        {
+          "action": "move",
+          "id": "a_r1",
+          "to": "player-supply",
+          "phaseLabel": "Fáza 5 · Upratovanie (Recall)",
+          "focus": null,
+          "caption": "Všetci hráči stiahnu svojich Agentov späť z dosky do zásoby.",
+          "duration": 750
+        },
+        {
+          "action": "move",
+          "id": "a_r2",
+          "to": "player-supply-2",
+          "duration": 650
+        },
+        {
+          "action": "move",
+          "id": "a_b1",
+          "to": "bank",
+          "duration": 650
+        },
+        {
+          "action": "move",
+          "id": "a_g1",
+          "to": "bank",
+          "duration": 650
+        },
+        {
+          "action": "move",
+          "id": "fp",
+          "to": {
+            "anchor": "first-player-pos",
+            "dx": 14,
+            "dy": 0
+          },
+          "badge": "Nové kolo →",
+          "caption": "Žetón prvého hráča sa posunie ďalej — 1. kolo je úspešne za vami!",
+          "duration": 950
+        }
+      ]
     }
   },
   "boardMap": {

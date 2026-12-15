@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="alGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#134e4a"/>
+    </linearGradient>
+    <filter id="drop" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <g filter="url(#drop)">
+    <path d="M64 10 L110 28 L104 78 C100 100 64 118 64 118 C64 118 28 100 24 78 L18 28 Z"
+          fill="url(#alGrad)" stroke="#99f6e4" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M64 20 L100 34 L95 75 C92 92 64 107 64 107 C64 107 36 92 33 75 L28 34 Z"
+          fill="none" stroke="#99f6e4" stroke-opacity="0.5" stroke-width="2"/>
+    <ellipse cx="64" cy="64" rx="28" ry="12" transform="rotate(-30 64 64)" fill="none" stroke="#ccfbf1" stroke-width="4"/><ellipse cx="64" cy="64" rx="28" ry="12" transform="rotate(30 64 64)" fill="none" stroke="#5eead4" stroke-width="4"/><circle cx="64" cy="64" r="7" fill="#fef08a"/>
+  </g>
+</svg>
