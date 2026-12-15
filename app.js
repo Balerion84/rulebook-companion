@@ -873,7 +873,7 @@ function renderWalkthrough() {
     if (cachedDune2RoundSim) {
       mountSim(cachedDune2RoundSim);
     } else {
-      fetch("./data/dune-2round-simulation.json?v=1")
+      fetch("./data/dune-2round-simulation.json?v=2")
         .then((r) => {
           if (!r.ok) throw new Error(`HTTP ${r.status}`);
           return r.json();

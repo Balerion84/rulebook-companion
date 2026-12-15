@@ -31,12 +31,77 @@
     let currentIdx = 0;
     let activeAnimator = null;
     let destroyed = false;
+    let showDeckGuide = false;
+    const checkedDecks = new Set();
 
     function destroyAnimator() {
       if (activeAnimator) {
         activeAnimator.destroy();
         activeAnimator = null;
       }
+    }
+
+    function renderDeckSetupPanel() {
+      const ds = simData.deckSetup;
+      if (!ds || !Array.isArray(ds.decks)) return "";
+      const doneCount = checkedDecks.size;
+      const totalDecks = ds.decks.length;
+      const colorDot = (c) => ({
+        red: "#ef4444",
+        blue: "#3b82f6",
+        yellow: "#eab308",
+        amber: "#f59e0b",
+        purple: "#a855f7"
+      }[c] || "#f59e0b");
+
+      return `
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--primary)]/45 p-4 space-y-3.5 fade-slide">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-2.5">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Nauč sa hrou · Príprava fyzických balíčkov na stôl</div>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${escapeHtml(ds.intro)}</p>
+            </div>
+            <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-[var(--secondary)] border border-[var(--border)] shrink-0">${doneCount} / ${totalDecks} balíčkov hotovo</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${ds.decks.map((dk) => {
+              const isDone = checkedDecks.has(dk.id);
+              return `
+                <div class="rounded-xl bg-[var(--background)] border ${isDone ? 'border-[var(--success)]/60 bg-[var(--success)]/5' : 'border-[var(--border)]'} p-3 space-y-2 transition">
+                  <label class="flex items-start gap-2 cursor-pointer select-none">
+                    <input type="checkbox" data-deck-check="${escapeHtml(dk.id)}" ${isDone ? "checked" : ""} class="mt-0.5 accent-[var(--success)] shrink-0 cursor-pointer" />
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${colorDot(dk.color)}"></span>
+                        <span class="text-xs font-bold leading-snug ${isDone ? 'line-through opacity-75' : ''}">${escapeHtml(dk.title)}</span>
+                      </div>
+                      <p class="text-[11px] text-[var(--muted-foreground)] mt-0.5">${escapeHtml(dk.instruction)}</p>
+                    </div>
+                  </label>
+
+                  <ol class="space-y-1 pl-1">
+                    ${dk.cards.map((item) => `
+                      <li class="flex items-center justify-between gap-2 text-[11px] px-2 py-1 rounded bg-[var(--card)] border border-[var(--card-border)]">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                          <span class="font-mono font-bold text-[10px] px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--primary)] shrink-0">${escapeHtml(item.pos)}</span>
+                          ${item.cardId && cards[item.cardId]
+                            ? `<button type="button" data-sim-card="${escapeHtml(item.cardId)}" class="font-semibold text-left truncate hover:text-[var(--primary)] underline decoration-dotted cursor-pointer">${escapeHtml(item.name)}</button>`
+                            : `<span class="font-semibold truncate">${escapeHtml(item.name)}</span>`
+                          }
+                        </div>
+                        ${item.note ? `<span class="text-[10px] text-[var(--muted-foreground)] shrink-0">${escapeHtml(item.note)}</span>` : ""}
+                      </li>
+                    `).join("")}
+                  </ol>
+
+                  ${dk.reshuffleTip ? `<div class="text-[10px] text-[var(--muted-foreground)] bg-[var(--warning)]/10 border border-[var(--warning)]/30 rounded-lg px-2.5 py-1.5"><strong>Tip pri premiešaní:</strong> ${escapeHtml(dk.reshuffleTip)}</div>` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
     }
 
     function renderPlayerCard(pkey, p, isActive, isFirst) {
@@ -99,7 +164,7 @@
       const step = steps[currentIdx] || steps[0];
       const st = step.state;
       const actorMeta = ACTOR_STYLES[step.actor] || ACTOR_STYLES.setup;
-      const pct = Math.round(((currentIdx + 1) / Math.max(1, steps.length)) * 100);
+      const showChecklist = Boolean(step.isDeckSetupStep || showDeckGuide);
 
       const featuredHtml = (step.featuredCards || [])
         .map((cid) => cards[cid])
@@ -135,6 +200,7 @@
                 <button type="button" data-jump="0" class="text-xs font-semibold px-2.5 py-1 rounded-lg border cursor-pointer transition ${step.round === 0 ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--secondary)] border-[var(--border)] hover:border-[var(--primary)]'}">Setup</button>
                 ${r1Start >= 0 ? `<button type="button" data-jump="${r1Start}" class="text-xs font-semibold px-2.5 py-1 rounded-lg border cursor-pointer transition ${step.round === 1 ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--secondary)] border-[var(--border)] hover:border-[var(--primary)]'}">1. kolo</button>` : ""}
                 ${r2Start >= 0 ? `<button type="button" data-jump="${r2Start}" class="text-xs font-semibold px-2.5 py-1 rounded-lg border cursor-pointer transition ${step.round === 2 ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--secondary)] border-[var(--border)] hover:border-[var(--primary)]'}">2. kolo</button>` : ""}
+                ${simData.deckSetup && !step.isDeckSetupStep ? `<button id="simDeckGuideBtn" type="button" class="text-xs font-semibold px-2.5 py-1 rounded-lg border cursor-pointer transition ${showDeckGuide ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--secondary)] border-[var(--border)] hover:border-[var(--primary)]'}">📋 Poradie balíčkov</button>` : ""}
                 <span class="text-xs font-mono text-[var(--muted-foreground)] ml-1">Krok <strong>${currentIdx + 1}</strong> / ${steps.length}</span>
               </div>
 
@@ -151,6 +217,8 @@
               `).join("")}
             </div>
           </div>
+
+          ${showChecklist ? renderDeckSetupPanel() : ""}
 
           <!-- Main Stage: Animated Board + Step Explanation & Cards -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
@@ -231,6 +299,23 @@
       const nextBtn = containerEl.querySelector("#simNextBtn");
       if (prevBtn) prevBtn.addEventListener("click", () => { if (currentIdx > 0) { currentIdx--; renderStep(); } });
       if (nextBtn) nextBtn.addEventListener("click", () => { if (currentIdx < steps.length - 1) { currentIdx++; renderStep(); } });
+
+      const deckGuideBtn = containerEl.querySelector("#simDeckGuideBtn");
+      if (deckGuideBtn) {
+        deckGuideBtn.addEventListener("click", () => {
+          showDeckGuide = !showDeckGuide;
+          renderStep();
+        });
+      }
+
+      containerEl.querySelectorAll("[data-deck-check]").forEach((chk) => {
+        chk.addEventListener("change", () => {
+          const did = chk.dataset.deckCheck;
+          if (chk.checked) checkedDecks.add(did);
+          else checkedDecks.delete(did);
+          renderStep();
+        });
+      });
 
       containerEl.querySelectorAll("[data-jump]").forEach((btn) => {
         btn.addEventListener("click", () => {

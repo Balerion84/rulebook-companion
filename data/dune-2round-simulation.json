@@ -199,6 +199,183 @@
   },
   "steps": [
     {
+      "id": "setup-decks",
+      "round": 0,
+      "phase": "Príprava balíčkov",
+      "actor": "setup",
+      "isDeckSetupStep": true,
+      "title": "Nauč sa hrou: Poskladajte si balíčky kariet na stôl",
+      "explanation": "Ak si chcete 2 kolá zahrať naživo na stole bez čítania pravidiel, poskladajte si podľa zoznamu nižšie presné poradie kariet v balíčkoch. Budete si ťahať presne rovnaké karty ako v simulácii a každý ťah vám rovno vysvetlí pravidlo!",
+      "ruleNote": "Nemusíte hľadať celú hru — stačí pripraviť 10 kariet pre každého hráča, 5+3 kariet Impéria, 2 Konflikty a 5 kariet House Hagal. Po 2. kole môžete plynulo pokračovať vo vlastnej hre!",
+      "featuredCards": [
+        "leader-gurney",
+        "leader-irulan",
+        "leader-amber"
+      ],
+      "state": {
+        "round": 0,
+        "phase": "Setup",
+        "firstPlayer": "red",
+        "activeConflict": null,
+        "conflictDeck": [
+          "conflict-1",
+          "conflict-2"
+        ],
+        "imperiumRow": [
+          "imp-sardaukar",
+          "imp-desert-surv",
+          "imp-informant",
+          "imp-stilltent",
+          "imp-bg-op"
+        ],
+        "imperiumDeck": [
+          "imp-maula",
+          "imp-harvester",
+          "imp-spymaster"
+        ],
+        "intrigueDeck": [
+          "int-call",
+          "int-cunning",
+          "int-weakness"
+        ],
+        "houseHagalDeck": [
+          "Arrakeen (+1 vojak do Konfliktu)",
+          "Sardaukar (+1 Vplyv Cisár, +1 vojak)",
+          "Place Spy (Pozorovací post) → Imperial Basin (+1 Korenie, +1 vojak)",
+          "Heighliner (+1 Vplyv Gilda, +2 vojaci)"
+        ],
+        "houseHagalDiscard": [],
+        "players": {
+          "red": {
+            "name": "Červený (Gurney)",
+            "leader": "leader-gurney",
+            "vp": 0,
+            "water": 1,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 3,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 2,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [],
+            "deck": [
+              "Dune, the Desert Planet",
+              "Diplomacy",
+              "Convincing Argument",
+              "Dagger",
+              "Signet Ring",
+              "Reconnaissance",
+              "Seek Allies",
+              "Dune, the Desert Planet",
+              "Convincing Argument",
+              "Dagger"
+            ],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          },
+          "blue": {
+            "name": "Modrý (Irulan)",
+            "leader": "leader-irulan",
+            "vp": 0,
+            "water": 1,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 3,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 2,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [],
+            "deck": [
+              "Seek Allies",
+              "Reconnaissance",
+              "Convincing Argument",
+              "Dune, the Desert Planet",
+              "Dagger",
+              "Signet Ring",
+              "Diplomacy",
+              "Convincing Argument",
+              "Dune, the Desert Planet",
+              "Dagger"
+            ],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          },
+          "yellow": {
+            "name": "Rival (House Hagal)",
+            "leader": "leader-amber",
+            "vp": 0,
+            "water": 0,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 3,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 2,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [],
+            "deck": [],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          }
+        }
+      },
+      "animation": {
+        "title": "Krok 1: Nauč sa hrou: Poskladajte si balíčky kariet na stôl",
+        "caption": "Odklikajte si pripravené balíčky nižšie a potom prejdite na Krok 2 (Rozloženie dosky).",
+        "focus": null,
+        "initial": [],
+        "steps": [
+          {
+            "action": "highlight",
+            "at": "player-supply",
+            "badge": "10 kariet: Červený & Modrý",
+            "duration": 900
+          },
+          {
+            "action": "highlight",
+            "at": "conflict-zone",
+            "badge": "Konflikty I & II",
+            "duration": 900
+          },
+          {
+            "action": "highlight",
+            "at": "bank",
+            "badge": "House Hagal (Rival)",
+            "duration": 900
+          }
+        ]
+      }
+    },
+    {
       "id": "setup-1",
       "round": 0,
       "phase": "Setup",
@@ -348,7 +525,7 @@
         }
       },
       "animation": {
-        "title": "Krok 1: Príprava hry (2 hráči + 1 Rival)",
+        "title": "Krok 2: Príprava hry (2 hráči + 1 Rival)",
         "caption": "Rozložíme dosku, položíme Štítový val, Žetón 1. hráča dostane Červený (Gurney). Každý hráč dostane 1 Vodu, 3 vojakov do Posádky, 2 Agentov a zamiešaný 10-kartový štartovací balíček. Do radu Impéria vyložíme prvých 5 kariet v presnom poradí.",
         "focus": null,
         "initial": [],
@@ -623,7 +800,7 @@
         }
       },
       "animation": {
-        "title": "Krok 2: 1. kolo — Otočenie Konfliktu I a potiahnutie 5 kariet",
+        "title": "Krok 3: 1. kolo — Otočenie Konfliktu I a potiahnutie 5 kariet",
         "caption": "Otočíme vrchnú kartu Konfliktu I: Skirmish (Crysknife) — víťaz získa 1★, druhý 1 Vodu. Červený aj Modrý si potiahnu presných vrchných 5 kariet zo svojho balíčka (5 kariet zostáva v dobieracom balíčku).",
         "focus": {
           "x": 58,
@@ -894,7 +1071,7 @@
         }
       },
       "animation": {
-        "title": "Krok 3: Červený: Agent na Hagga Basin (zber korenia + boj)",
+        "title": "Krok 4: Červený: Agent na Hagga Basin (zber korenia + boj)",
         "caption": "Červený zahrá kartu „Dune, the Desert Planet“ (ikona Púšte), zaplatí 1 Vodu a pošle Agenta na Hagga Basin. Získa +2 Korenia a keďže Hagga Basin je bojové políčko, nasadí 1 vojaka z Posádky do Konfliktu (sila 2).",
         "focus": {
           "x": 56,
@@ -1179,7 +1356,7 @@
         }
       },
       "animation": {
-        "title": "Krok 4: Modrý: Seek Allies (Trash) → Fremkit (+1 Vplyv Fremenov, +1 karta)",
+        "title": "Krok 5: Modrý: Seek Allies (Trash) → Fremkit (+1 Vplyv Fremenov, +1 karta)",
         "caption": "Modrý zahrá „Seek Allies“ (ikona Frakcie) a pošle Agenta zadarmo na políčko Fremkit. Posunie kocku Vplyvu u Fremenov na 1, potiahne 1 kartu z balíčka („Signet Ring“) a kartu Seek Allies natrvalo zničí (Trash) mimo hru!",
         "focus": {
           "x": 18,
@@ -1453,7 +1630,7 @@
         }
       },
       "animation": {
-        "title": "Krok 5: Rival (House Hagal): Arrakeen (+1 vojak do Konfliktu)",
+        "title": "Krok 6: Rival (House Hagal): Arrakeen (+1 vojak do Konfliktu)",
         "caption": "Otočíme vrchnú kartu balíčka House Hagal: „Arrakeen“. Rival položí svojho Agenta na Arrakeen (blokuje ho pre ostatných), ignoruje bežné efekty políčka a podľa karty House Hagal nasadí 1 vojaka do Konfliktu (sila 2).",
         "focus": {
           "x": 74,
@@ -1720,7 +1897,7 @@
         }
       },
       "animation": {
-        "title": "Krok 6: Červený: Diplomacy → Sardaukar (−2 Korenie, +4 vojaci, +1 Vplyv Cisár)",
+        "title": "Krok 7: Červený: Diplomacy → Sardaukar (−2 Korenie, +4 vojaci, +1 Vplyv Cisár)",
         "caption": "Červený zahrá „Diplomacy“, minie práve nazbierané 2 Korenia a pošle 2. Agenta na Sardaukar! Získa +1 Vplyv u Cisára a naverbuje 4 vojakov — 2 pošle rovno do Konfliktu (celkom 3 vojaci = sila 6!) a 2 do Posádky.",
         "focus": {
           "x": 28,
@@ -2008,7 +2185,7 @@
         }
       },
       "animation": {
-        "title": "Krok 7: Modrý: Signet Ring (Irulan) → Gather Support (+2 vojaci, +2 Korenie)",
+        "title": "Krok 8: Modrý: Signet Ring (Irulan) → Gather Support (+2 vojaci, +2 Korenie)",
         "caption": "Modrý zahrá práve potiahnutý „Signet Ring“ (ikona Landsraadu) a pošle 2. Agenta na Gather Support (+2 vojaci do Posádky). Súčasne aktivuje schopnosť Princeznej Irulan: zničí „Dagger“ z ruky a získa +2 Korenia!",
         "focus": {
           "x": 68,
@@ -2285,7 +2462,7 @@
         }
       },
       "animation": {
-        "title": "Krok 8: Rival: Preskočenie obsadeného Sardaukaru → Špión & Imperial Basin",
+        "title": "Krok 9: Rival: Preskočenie obsadeného Sardaukaru → Špión & Imperial Basin",
         "caption": "Rival otočí „Sardaukar“ — to je však obsadené Červeným, takže kartu preskočí! Ďalšia karta je „Place Spy“ (položí žltého Špióna na Pozorovací post) a ihneď otočí „Imperial Basin“, kam pošle 2. Agenta (+1 Korenie, +1 vojak → sila 4).",
         "focus": {
           "x": 72,
@@ -2601,7 +2778,7 @@
         }
       },
       "animation": {
-        "title": "Krok 9: Odhalenie kariet, nákup z radu Impéria a Bojová stupnica",
+        "title": "Krok 10: Odhalenie kariet, nákup z radu Impéria a Bojová stupnica",
         "caption": "Červený odhalí zvyšné 3 karty (3 Persuasion, +1 meč z Dagger → celková sila 7!) a za 3 Persuasion kúpi „Fedaykin Stilltent“. Modrý odhalí 3 karty (4 Persuasion) a kúpi „Reliable Informant“ (2) + „Desert Survival“ (2). Kúpené karty idú na odhadzovací balíček a rad Impéria sa ihneď doplní!",
         "focus": {
           "x": 62,
@@ -2915,7 +3092,7 @@
         }
       },
       "animation": {
-        "title": "Krok 10: Vyhodnotenie 1. Konfliktu: Červený vyhráva 1★!",
+        "title": "Krok 11: Vyhodnotenie 1. Konfliktu: Červený vyhráva 1★!",
         "caption": "Červený (sila 7) víťazí v Konflikte „Skirmish“ a posúva svoj disk skóre na 1 Víťazný bod ★! Rival (sila 4) berie 2. miesto (1 Voda). Všetci vojaci z Konfliktu sa vracajú do zásob a Bojová stupnica sa vynuluje.",
         "focus": null,
         "initial": [
@@ -3250,7 +3427,7 @@
         }
       },
       "animation": {
-        "title": "Krok 11: Koniec 1. kola: +1 Korenie na Deep Desert, stiahnutie Agentov, 1. hráč → Modrý",
+        "title": "Krok 12: Koniec 1. kola: +1 Korenie na Deep Desert, stiahnutie Agentov, 1. hráč → Modrý",
         "caption": "Fáza 4 (Tvůrci): Hagga Basin a Imperial Basin boli obsadené, takže +1 bonusové Korenie pribudne iba na prázdny Deep Desert. Fáza 5 (Recall): Všetci Agenti sa vrátia domov, zahrané karty idú na odhadzovací balíček a Žetón 1. hráča prechádza na Modrého!",
         "focus": null,
         "initial": [
@@ -3563,7 +3740,7 @@
         }
       },
       "animation": {
-        "title": "Krok 12: 2. kolo — Konflikt II (Siege Of Arrakeen) a premiešanie balíčka Modrého!",
+        "title": "Krok 13: 2. kolo — Konflikt II (Siege Of Arrakeen) a premiešanie balíčka Modrého!",
         "caption": "Otočíme 2. Konflikt: „Siege Of Arrakeen“ (1. miesto: 1★ + Kontrola Arrakeenu!). Červený potiahne presných 5 zvyšných kariet. Modrý mal v balíčku už len 4 karty (keďže v 1. kole potiahol kartu na Fremkite) — takže zamieša svoj odhadzovací balíček aj s novokúpenými kartami a potiahne 5. kartu!",
         "focus": {
           "x": 72,
@@ -3834,7 +4011,7 @@
         }
       },
       "animation": {
-        "title": "Krok 13: Modrý (1. hráč): Diplomacy → Espionage (−1 Korenie, +1 Špión, +1 karta)",
+        "title": "Krok 14: Modrý (1. hráč): Diplomacy → Espionage (−1 Korenie, +1 Špión, +1 karta)",
         "caption": "Modrý začína 2. kolo! Zahrá „Diplomacy“, zaplatí 1 Korenie a ide na Espionage (Bene Gesserit). Získa +1 Vplyv u Bene Gesserit, potiahne 1 kartu a nasadí modrého Špióna na Pozorovací post pri púšti!",
         "focus": {
           "x": 32,
@@ -4124,7 +4301,7 @@
         }
       },
       "animation": {
-        "title": "Krok 14: Rival (House Hagal): Heighliner (+1 Vplyv Gilda, +2 vojaci do Konfliktu)",
+        "title": "Krok 15: Rival (House Hagal): Heighliner (+1 Vplyv Gilda, +2 vojaci do Konfliktu)",
         "caption": "Rival otočí „Heighliner“! Položí Agenta na Heighliner, získa +1 Vplyv u Kozmickej Gildy a nasadí rovno 2 vojakov do boja o Arrakeen (sila 4).",
         "focus": {
           "x": 36,
@@ -4441,7 +4618,7 @@
         }
       },
       "animation": {
-        "title": "Krok 15: Červený: Reconnaissance → Arrakeen (+1 vojak, +1 karta → zamiešanie balíčka!)",
+        "title": "Krok 16: Červený: Reconnaissance → Arrakeen (+1 vojak, +1 karta → zamiešanie balíčka!)",
         "caption": "Červený zahrá „Reconnaissance“ (ikona Mesta) a pošle Agenta na Arrakeen. Naverbuje 1 vojaka (+2 z Posádky → 3 vojaci v Konflikte = sila 6!) a potiahne 1 kartu — keďže mal balíček prázdny, zamieša svoj odhadzovací balíček aj s novou kartou „Fedaykin Stilltent“!",
         "focus": {
           "x": 68,
@@ -4762,7 +4939,7 @@
         }
       },
       "animation": {
-        "title": "Krok 16: Modrý: Desert Survival → Hagga Basin (−1 Voda, +2 Korenie, +2 vojaci do boja)",
+        "title": "Krok 17: Modrý: Desert Survival → Hagga Basin (−1 Voda, +2 Korenie, +2 vojaci do boja)",
         "caption": "Modrý zahrá svoju novokúpenú kartu „Desert Survival“ a pošle 2. Agenta na Hagga Basin! Zaplatí 1 Vodu, získa +2 Korenia a z Posádky nasadí 2 vojakov priamo do boja o Arrakeen (sila 4).",
         "focus": {
           "x": 58,
@@ -5093,7 +5270,7 @@
         }
       },
       "animation": {
-        "title": "Krok 17: Rival sťahuje Špióna a INFILTRUJE obsadený Arrakeen!",
+        "title": "Krok 18: Rival sťahuje Špióna a INFILTRUJE obsadený Arrakeen!",
         "caption": "Rival otočí opäť „Arrakeen“. Políčko síce obsadil Červený, ale Rival mal pri Arrakeene žltého Špióna z 1. kola! Stiahne Špióna na Infiltráciu, položí 2. Agenta vedľa Červeného a pridá +1 vojaka do Konfliktu (Rival dorovnáva silu na 6!).",
         "focus": {
           "x": 74,
@@ -5438,7 +5615,7 @@
         }
       },
       "animation": {
-        "title": "Krok 18: Červený: Seek Allies (Trash) → Fremkit (+1 Vplyv Fremenov, +1 karta)",
+        "title": "Krok 19: Červený: Seek Allies (Trash) → Fremkit (+1 Vplyv Fremenov, +1 karta)",
         "caption": "Červený zahrá „Seek Allies“ (zničí ju — Trash) a pošle 2. Agenta na Fremkit. Získa +1 Vplyv u Fremenov a potiahne si ďalšiu kartu do ruky pre silnejšie Odhalenie!",
         "focus": {
           "x": 20,
@@ -5784,7 +5961,7 @@
         }
       },
       "animation": {
-        "title": "Krok 19: Odhalenie v 2. kole: Nákup silných kariet a nastavenie sily (7 vs 6 vs 4)",
+        "title": "Krok 20: Odhalenie v 2. kole: Nákup silných kariet a nastavenie sily (7 vs 6 vs 4)",
         "caption": "Modrý odhalí 4 Persuasion a kúpi „Smuggler's Harvester“ (4). Červený odhalí 3 Persuasion + 1 meč z Dagger (posúva svoju bojovú silu z 6 na 7!) a kúpi „Maula Pistol“ (2). Stav pred bojom: Červený 7 · Rival 6 · Modrý 4.",
         "focus": {
           "x": 62,
@@ -6151,7 +6328,7 @@
         }
       },
       "animation": {
-        "title": "Krok 20: Vyhodnotenie Siege Of Arrakeen: Červený berie 2. bod ★ a Kontrolu Arrakeenu!",
+        "title": "Krok 21: Vyhodnotenie Siege Of Arrakeen: Červený berie 2. bod ★ a Kontrolu Arrakeenu!",
         "caption": "Červený (7) vyhráva 2. Konflikt: získa +1★ (spolu 2★) a položí svoj Žetón kontroly na vlajku Arrakeenu (odteraz dostane +1 Solari vždy, keď niekto navštívi Arrakeen!). Rival (6) berie 2. miesto (2 Solari) a Modrý (4) berie 3. miesto (+1 Korenie).",
         "focus": null,
         "initial": [
@@ -6566,7 +6743,7 @@
         }
       },
       "animation": {
-        "title": "Krok 21: Koniec 2. kola: Bonusové korenie, Recall a zhrnutie stavu hry",
+        "title": "Krok 22: Koniec 2. kola: Bonusové korenie, Recall a zhrnutie stavu hry",
         "caption": "Fáza 4: Prázdny Imperial Basin (+1 Korenie) a Deep Desert (už má 2 bonusové Korenia!). Fáza 5: Všetci Agenti sa vrátia domov, Žetón 1. hráča prechádza na Rivala. Po 2 kolách vedie Červený 2★ (kontrola Arrakeenu), Modrý má 3 Korenia, Špióna a silný deck (Harvester, Desert Survival, Informant) a Rival má 1 Vodu a 2 Solari!",
         "focus": null,
         "initial": [
@@ -6781,5 +6958,268 @@
         ]
       }
     }
-  ]
+  ],
+  "deckSetup": {
+    "intro": "Chcete sa hru naučiť priamo hraním bez čítania pravidiel? Pred začiatkom rozložte fyzické balíčky na stole presne v tomto poradí (1 = vrchná karta balíčka lícom nadol). Potom len klikajte «Ďalší krok» a hrajte presne to, čo vidíte na obrazovke!",
+    "decks": [
+      {
+        "id": "deck-red",
+        "title": "1. Balíček Červeného hráča (Gurney Halleck · 10 kariet)",
+        "color": "red",
+        "instruction": "Zoberte 10 štartovacích kariet Červeného a poskladajte ich lícom nadol od 1 (úplne hore) po 10 (dole):",
+        "cards": [
+          {
+            "pos": 1,
+            "name": "Dune, the Desert Planet",
+            "note": "1. kolo (ruka)"
+          },
+          {
+            "pos": 2,
+            "name": "Diplomacy",
+            "note": "1. kolo (ruka)"
+          },
+          {
+            "pos": 3,
+            "name": "Convincing Argument",
+            "note": "1. kolo (ruka)"
+          },
+          {
+            "pos": 4,
+            "name": "Dagger",
+            "note": "1. kolo (ruka)"
+          },
+          {
+            "pos": 5,
+            "name": "Signet Ring",
+            "note": "1. kolo (ruka)"
+          },
+          {
+            "pos": 6,
+            "name": "Reconnaissance",
+            "note": "2. kolo (ruka)"
+          },
+          {
+            "pos": 7,
+            "name": "Seek Allies",
+            "note": "2. kolo (ruka)"
+          },
+          {
+            "pos": 8,
+            "name": "Dune, the Desert Planet",
+            "note": "2. kolo (ruka)"
+          },
+          {
+            "pos": 9,
+            "name": "Convincing Argument",
+            "note": "2. kolo (ruka)"
+          },
+          {
+            "pos": 10,
+            "name": "Dagger",
+            "note": "2. kolo (ruka)"
+          }
+        ],
+        "reshuffleTip": "V 2. kole (krok Arrakeen) Červený zamieša odhadzovací balíček — pre presnú zhodu so simuláciou dajte na vrch novokúpenú kartu «Fedaykin Stilltent»."
+      },
+      {
+        "id": "deck-blue",
+        "title": "2. Balíček Modrého hráča (Princess Irulan · 10 kariet)",
+        "color": "blue",
+        "instruction": "Zoberte 10 štartovacích kariet Modrého a poskladajte ich lícom nadol od 1 (úplne hore) po 10 (dole):",
+        "cards": [
+          {
+            "pos": 1,
+            "name": "Seek Allies",
+            "note": "1. kolo (ruka · zničí sa na Fremkite)"
+          },
+          {
+            "pos": 2,
+            "name": "Reconnaissance",
+            "note": "1. kolo (ruka)"
+          },
+          {
+            "pos": 3,
+            "name": "Convincing Argument",
+            "note": "1. kolo (ruka)"
+          },
+          {
+            "pos": 4,
+            "name": "Dune, the Desert Planet",
+            "note": "1. kolo (ruka)"
+          },
+          {
+            "pos": 5,
+            "name": "Dagger",
+            "note": "1. kolo (ruka · zničí sa efektom Irulan)"
+          },
+          {
+            "pos": 6,
+            "name": "Signet Ring",
+            "note": "1. kolo (potiahne sa z Fremkitu!)"
+          },
+          {
+            "pos": 7,
+            "name": "Diplomacy",
+            "note": "2. kolo (ruka)"
+          },
+          {
+            "pos": 8,
+            "name": "Convincing Argument",
+            "note": "2. kolo (ruka)"
+          },
+          {
+            "pos": 9,
+            "name": "Dune, the Desert Planet",
+            "note": "2. kolo (ruka)"
+          },
+          {
+            "pos": 10,
+            "name": "Dagger",
+            "note": "2. kolo (ruka)"
+          }
+        ],
+        "reshuffleTip": "Na začiatku 2. kola Modrý zamieša odhadzovací balíček pre 5. kartu — pre presnú zhodu dajte na vrch novokúpenú kartu «Desert Survival»."
+      },
+      {
+        "id": "deck-imperium",
+        "title": "3. Rad Impéria (5 kariet) + Vrch balíčka Impéria",
+        "color": "amber",
+        "instruction": "Týchto 5 kariet vyložte rovno lícom nahor do Radu Impéria, a ďalšie 3 položte lícom nadol na vrch zamiešaného balíčka Impéria:",
+        "cards": [
+          {
+            "pos": "Rad 1",
+            "name": "Sardaukar Soldier",
+            "cardId": "imp-sardaukar",
+            "note": "vyložiť lícom nahor"
+          },
+          {
+            "pos": "Rad 2",
+            "name": "Desert Survival",
+            "cardId": "imp-desert-surv",
+            "note": "vyložiť lícom nahor"
+          },
+          {
+            "pos": "Rad 3",
+            "name": "Reliable Informant",
+            "cardId": "imp-informant",
+            "note": "vyložiť lícom nahor"
+          },
+          {
+            "pos": "Rad 4",
+            "name": "Fedaykin Stilltent",
+            "cardId": "imp-stilltent",
+            "note": "vyložiť lícom nahor"
+          },
+          {
+            "pos": "Rad 5",
+            "name": "Bene Gesserit Operative",
+            "cardId": "imp-bg-op",
+            "note": "vyložiť lícom nahor"
+          },
+          {
+            "pos": "Balík 1",
+            "name": "Maula Pistol",
+            "cardId": "imp-maula",
+            "note": "úplne hore na balíčku"
+          },
+          {
+            "pos": "Balík 2",
+            "name": "Smuggler's Harvester",
+            "cardId": "imp-harvester",
+            "note": "2. karta zhora"
+          },
+          {
+            "pos": "Balík 3",
+            "name": "Imperial Spymaster",
+            "cardId": "imp-spymaster",
+            "note": "3. karta zhora (zvyšok pod ne)"
+          }
+        ]
+      },
+      {
+        "id": "deck-conflict",
+        "title": "4. Balíček Konfliktov (2 vrchné karty + 8 pod ne)",
+        "color": "red",
+        "instruction": "Na vrch 10-kartového balíčka Konfliktov (1× I, 5× II, 4× III) položte lícom nadol tieto 2 karty:",
+        "cards": [
+          {
+            "pos": 1,
+            "name": "Skirmish (Crysknife) — Konflikt I",
+            "cardId": "conflict-1",
+            "note": "1. kolo (úplne hore)"
+          },
+          {
+            "pos": 2,
+            "name": "Siege Of Arrakeen — Konflikt II",
+            "cardId": "conflict-2",
+            "note": "2. kolo (2. zhora)"
+          }
+        ]
+      },
+      {
+        "id": "deck-hagal",
+        "title": "5. Balíček House Hagal (Rival · Žltý)",
+        "color": "yellow",
+        "instruction": "Položte tieto karty House Hagal lícom nadol na vrch balíčka Rivala (zvyšok zamiešajte pod ne):",
+        "cards": [
+          {
+            "pos": 1,
+            "name": "Arrakeen",
+            "note": "1. kolo · 1. ťah Rivala"
+          },
+          {
+            "pos": 2,
+            "name": "Sardaukar",
+            "note": "1. kolo · preskočí sa (obsadené)"
+          },
+          {
+            "pos": 3,
+            "name": "Place Spy",
+            "note": "1. kolo · položí Špióna"
+          },
+          {
+            "pos": 4,
+            "name": "Imperial Basin",
+            "note": "1. kolo · 2. ťah Rivala"
+          },
+          {
+            "pos": 5,
+            "name": "Heighliner",
+            "note": "2. kolo · 1. ťah Rivala"
+          },
+          {
+            "pos": 6,
+            "name": "Arrakeen (alebo 2. kópia / premiešanie)",
+            "note": "2. kolo · Infiltrácia Arrakeenu!"
+          }
+        ]
+      },
+      {
+        "id": "deck-intrigue",
+        "title": "6. Balíček Intríg (3 vrchné karty)",
+        "color": "purple",
+        "instruction": "Na vrch zamiešaného balíčka Intríg položte lícom nadol (zvyšok pod ne):",
+        "cards": [
+          {
+            "pos": 1,
+            "name": "Call to Arms",
+            "cardId": "int-call",
+            "note": "úplne hore"
+          },
+          {
+            "pos": 2,
+            "name": "Cunning",
+            "cardId": "int-cunning",
+            "note": "2. zhora"
+          },
+          {
+            "pos": 3,
+            "name": "Find Weakness",
+            "cardId": "int-weakness",
+            "note": "3. zhora"
+          }
+        ]
+      }
+    ]
+  }
 }
