@@ -1,0 +1,6785 @@
+{
+  "id": "dune-uprising-2round-sim",
+  "gameId": "dune-imperium-uprising",
+  "title": "Simulácia prvých 2 kôl (2 hráči + 1 Rival)",
+  "subtitle": "Kompletná virtuálna partia od prípravy až po koniec 2. kola s presným poradím kariet v balíčkoch a animáciou každého ťahu.",
+  "cards": {
+    "leader-gurney": {
+      "id": "leader-gurney",
+      "title": "Gurney Halleck",
+      "desc": "Líder (Červený) · Signet Ring: +1 vojak",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-leader-gurney-halleck.webp"
+    },
+    "leader-irulan": {
+      "id": "leader-irulan",
+      "title": "Princess Irulan",
+      "desc": "Líder (Modrý) · Signet Ring: Karta ≤1 alebo Trash → +2 Korenie",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-leader-princess-irulan.webp"
+    },
+    "leader-amber": {
+      "id": "leader-amber",
+      "title": "Lady Amber Metulli (Rival)",
+      "desc": "Rival (Žltý) · House Hagal AI",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-leader-lady-amber-metulli.webp"
+    },
+    "conflict-1": {
+      "id": "conflict-1",
+      "title": "Skirmish (Crysknife) — Konflikt I",
+      "desc": "1. miesto: 1★ | 2. miesto: 1 Voda",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-conflict-skirmish-crysknife.webp"
+    },
+    "conflict-2": {
+      "id": "conflict-2",
+      "title": "Siege Of Arrakeen — Konflikt II",
+      "desc": "1. miesto: 1★ + Kontrola Arrakeenu | 2. miesto: 2 Solari + Intriga | 3. miesto: 1 Korenie",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-conflict-siege-of-arrakeen.webp"
+    },
+    "start-convincing": {
+      "id": "start-convincing",
+      "title": "Convincing Argument",
+      "desc": "Štartovacia karta · Odhalenie: +2 Persuasion",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-other-convincing-argument-muad-dib.webp"
+    },
+    "start-signet": {
+      "id": "start-signet",
+      "title": "Signet Ring",
+      "desc": "Štartovacia karta · Aktivuje schopnosť Lídra · +1 Persuasion",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-other-signet-ring-muad-dib.webp"
+    },
+    "start-seek": {
+      "id": "start-seek",
+      "title": "Seek Allies",
+      "desc": "Štartovacia karta · Frakcia (po zahratí sa zničí / Trash)",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-other-seek-allies-muad-dib.webp"
+    },
+    "reserve-prepare": {
+      "id": "reserve-prepare",
+      "title": "Prepare The Way",
+      "desc": "Rezerva (cena 2) · Púšť / Odhalenie: +2 Persuasion",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-other-prepare-the-way.webp"
+    },
+    "reserve-tsmf": {
+      "id": "reserve-tsmf",
+      "title": "The Spice Must Flow",
+      "desc": "Rezerva (cena 9) · Okamžite +1 Víťazný bod ★",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-other-the-spice-must-flow.webp"
+    },
+    "imp-sardaukar": {
+      "id": "imp-sardaukar",
+      "title": "Sardaukar Soldier",
+      "desc": "Impérium (cena 1) · Cisár/Landsraad · +1 vojak",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-imperium-sardaukar-soldier.webp"
+    },
+    "imp-desert-surv": {
+      "id": "imp-desert-surv",
+      "title": "Desert Survival",
+      "desc": "Impérium (cena 2) · Fremeni/Púšť · Odhalenie: +2 Persuasion",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-imperium-desert-survival.webp"
+    },
+    "imp-informant": {
+      "id": "imp-informant",
+      "title": "Reliable Informant",
+      "desc": "Impérium (cena 2) · Bene Gesserit/Mesto · Špión",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-imperium-reliable-informant.webp"
+    },
+    "imp-stilltent": {
+      "id": "imp-stilltent",
+      "title": "Fedaykin Stilltent",
+      "desc": "Impérium (cena 3) · Fremeni/Púšť · +1 Voda / +1 vojak",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-imperium-fedaykin-stilltent.webp"
+    },
+    "imp-bg-op": {
+      "id": "imp-bg-op",
+      "title": "Bene Gesserit Operative",
+      "desc": "Impérium (cena 3) · Bene Gesserit/Landsraad · Špión",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-imperium-bene-gesserit-operative.webp"
+    },
+    "imp-maula": {
+      "id": "imp-maula",
+      "title": "Maula Pistol",
+      "desc": "Impérium (cena 2) · Mesto/Púšť · +1 Meč",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-imperium-maula-pistol.webp"
+    },
+    "imp-harvester": {
+      "id": "imp-harvester",
+      "title": "Smuggler's Harvester",
+      "desc": "Impérium (cena 4) · Púšť · +2 Korenie",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-imperium-smuggler-s-harvester.webp"
+    },
+    "imp-spymaster": {
+      "id": "imp-spymaster",
+      "title": "Imperial Spymaster",
+      "desc": "Impérium (cena 5) · Cisár/Špión · +1 Špión",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-imperium-imperial-spymaster.webp"
+    },
+    "int-call": {
+      "id": "int-call",
+      "title": "Call to Arms",
+      "desc": "Intriga (Combat) · +2 bojová sila v Konflikte",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-intrigue-call-to-arms.webp"
+    },
+    "int-cunning": {
+      "id": "int-cunning",
+      "title": "Cunning",
+      "desc": "Intriga (Plot) · Spustí efekt Signet Ring",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-intrigue-cunning.webp"
+    },
+    "int-weakness": {
+      "id": "int-weakness",
+      "title": "Find Weakness",
+      "desc": "Intriga (Combat) · +2 bojová sila ak máš Špióna",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-intrigue-find-weakness.webp"
+    },
+    "loc-hagga": {
+      "id": "loc-hagga",
+      "title": "Hagga Basin",
+      "desc": "Políčko (Púšť) · Cena: 1 Voda → +2 Korenie (+bonus)",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-location-hagga-basin.webp"
+    },
+    "loc-arrakeen": {
+      "id": "loc-arrakeen",
+      "title": "Arrakeen",
+      "desc": "Políčko (Mesto · Boj) · +1 vojak, +1 karta",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-location-arakeen.webp"
+    },
+    "loc-sardaukar": {
+      "id": "loc-sardaukar",
+      "title": "Sardaukar",
+      "desc": "Políčko (Cisár · Boj) · Cena: 2 Korenie → +4 vojaci, +1 Vplyv",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-location-sardaukar.webp"
+    },
+    "loc-dutiful": {
+      "id": "loc-dutiful",
+      "title": "Dutiful Service",
+      "desc": "Políčko (Cisár) · +1 Vplyv, Kontrakt / 1 Solari",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-location-dutiful-service.webp"
+    },
+    "loc-espionage": {
+      "id": "loc-espionage",
+      "title": "Espionage",
+      "desc": "Políčko (Bene Gesserit) · Cena: 1 Korenie → +1 karta, +1 Špión, +1 Vplyv",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-location-espionage.webp"
+    },
+    "loc-sietch-tabr": {
+      "id": "loc-sietch-tabr",
+      "title": "Sietch Tabr",
+      "desc": "Políčko (Fremeni · Boj) · Vyžaduje 2 Vplyv Fremenov → +1 Voda, +1 vojak, Tvůrcovský hák",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-location-sietch-tabr.webp"
+    },
+    "loc-fremkit": {
+      "id": "loc-fremkit",
+      "title": "Fremkit",
+      "desc": "Políčko (Fremeni) · +1 karta, +1 Vplyv Fremenov",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-location-fremkit.webp"
+    },
+    "loc-deep-desert": {
+      "id": "loc-deep-desert",
+      "title": "Deep Desert",
+      "desc": "Políčko (Púšť · Boj) · Cena: 3 Voda → +4 Korenie alebo 2 Piesočné červy!",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-location-deet-desert.webp"
+    },
+    "loc-imp-basin": {
+      "id": "loc-imp-basin",
+      "title": "Imperial Basin",
+      "desc": "Políčko (Púšť · Boj) · +1 Korenie (+bonus)",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-location-imperial-basin.webp"
+    },
+    "loc-high-council": {
+      "id": "loc-high-council",
+      "title": "High Council",
+      "desc": "Políčko (Landsraad) · Cena: 5 Solari → Kreslo (+2 Persuasion každé kolo)",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-location-hight-council.webp"
+    },
+    "loc-gather": {
+      "id": "loc-gather",
+      "title": "Gather Support",
+      "desc": "Políčko (Landsraad) · +2 vojaci (alebo za 2 Solari +1 Voda)",
+      "img": "./assets/dune-imperium-uprising/sim-cards/uprising-location-gather-support.webp"
+    }
+  },
+  "steps": [
+    {
+      "id": "setup-1",
+      "round": 0,
+      "phase": "Setup",
+      "actor": "setup",
+      "title": "Príprava hry (2 hráči + 1 Rival)",
+      "explanation": "Rozložíme dosku, položíme Štítový val, Žetón 1. hráča dostane Červený (Gurney). Každý hráč dostane 1 Vodu, 3 vojakov do Posádky, 2 Agentov a zamiešaný 10-kartový štartovací balíček. Do radu Impéria vyložíme prvých 5 kariet v presnom poradí.",
+      "ruleNote": "V 2 hráčoch sa hrá vždy s 1 spoločným Rivalom (House Hagal) a disky skóre začínajú na 0 Víťazných bodoch.",
+      "featuredCards": [
+        "leader-gurney",
+        "leader-irulan",
+        "leader-amber"
+      ],
+      "state": {
+        "round": 0,
+        "phase": "Setup",
+        "firstPlayer": "red",
+        "activeConflict": null,
+        "conflictDeck": [
+          "conflict-1",
+          "conflict-2"
+        ],
+        "imperiumRow": [
+          "imp-sardaukar",
+          "imp-desert-surv",
+          "imp-informant",
+          "imp-stilltent",
+          "imp-bg-op"
+        ],
+        "imperiumDeck": [
+          "imp-maula",
+          "imp-harvester",
+          "imp-spymaster"
+        ],
+        "intrigueDeck": [
+          "int-call",
+          "int-cunning",
+          "int-weakness"
+        ],
+        "houseHagalDeck": [
+          "Arrakeen (+1 vojak do Konfliktu)",
+          "Sardaukar (+1 Vplyv Cisár, +1 vojak)",
+          "Place Spy (Pozorovací post) → Imperial Basin (+1 Korenie, +1 vojak)",
+          "Heighliner (+1 Vplyv Gilda, +2 vojaci)"
+        ],
+        "houseHagalDiscard": [],
+        "players": {
+          "red": {
+            "name": "Červený (Gurney)",
+            "leader": "leader-gurney",
+            "vp": 0,
+            "water": 1,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 3,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 2,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [],
+            "deck": [
+              "Dune, the Desert Planet",
+              "Diplomacy",
+              "Convincing Argument",
+              "Dagger",
+              "Signet Ring",
+              "Reconnaissance",
+              "Seek Allies",
+              "Dune, the Desert Planet",
+              "Convincing Argument",
+              "Dagger"
+            ],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          },
+          "blue": {
+            "name": "Modrý (Irulan)",
+            "leader": "leader-irulan",
+            "vp": 0,
+            "water": 1,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 3,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 2,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [],
+            "deck": [
+              "Seek Allies",
+              "Reconnaissance",
+              "Convincing Argument",
+              "Dune, the Desert Planet",
+              "Dagger",
+              "Signet Ring",
+              "Diplomacy",
+              "Convincing Argument",
+              "Dune, the Desert Planet",
+              "Dagger"
+            ],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          },
+          "yellow": {
+            "name": "Rival (House Hagal)",
+            "leader": "leader-amber",
+            "vp": 0,
+            "water": 0,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 3,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 2,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [],
+            "deck": [],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          }
+        }
+      },
+      "animation": {
+        "title": "Krok 1: Príprava hry (2 hráči + 1 Rival)",
+        "caption": "Rozložíme dosku, položíme Štítový val, Žetón 1. hráča dostane Červený (Gurney). Každý hráč dostane 1 Vodu, 3 vojakov do Posádky, 2 Agentov a zamiešaný 10-kartový štartovací balíček. Do radu Impéria vyložíme prvých 5 kariet v presnom poradí.",
+        "focus": null,
+        "initial": [],
+        "steps": [
+          {
+            "action": "spawn",
+            "id": "sw",
+            "token": "shield-wall",
+            "at": "shield-wall-pos",
+            "size": 6.2,
+            "badge": "Štítový val",
+            "duration": 650
+          },
+          {
+            "action": "spawn",
+            "id": "fp",
+            "token": "first-player",
+            "at": "first-player-pos",
+            "size": 5.6,
+            "badge": "1. hráč: Červený",
+            "duration": 600
+          },
+          {
+            "action": "spawn",
+            "id": "vp_r",
+            "token": "disc-red",
+            "at": "vp-track",
+            "size": 4.2,
+            "badge": "0 ★ (3 hráči)",
+            "duration": 500
+          },
+          {
+            "action": "spawn",
+            "id": "vp_b",
+            "token": "disc-blue",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -3.2
+            },
+            "size": 4.2,
+            "duration": 350
+          },
+          {
+            "action": "spawn",
+            "id": "vp_y",
+            "token": "disc-yellow",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -6.4
+            },
+            "size": 4.2,
+            "duration": 350
+          },
+          {
+            "action": "spawn",
+            "id": "tr1",
+            "token": "troop-cube-red",
+            "at": "garrison",
+            "size": 4.0,
+            "badge": "Posádky (3 vojaci)",
+            "duration": 450
+          },
+          {
+            "action": "spawn",
+            "id": "tb1",
+            "token": "troop-cube-blue",
+            "at": "garrison-2",
+            "size": 4.0,
+            "duration": 350
+          },
+          {
+            "action": "spawn",
+            "id": "ty1",
+            "token": "troop-cube-yellow",
+            "at": {
+              "anchor": "garrison-2",
+              "dx": 3.5,
+              "dy": 0
+            },
+            "size": 4.0,
+            "duration": 350
+          },
+          {
+            "action": "spawn",
+            "id": "a_r1",
+            "token": "agent-red",
+            "at": "player-supply",
+            "size": 5.4,
+            "duration": 350
+          },
+          {
+            "action": "spawn",
+            "id": "a_r2",
+            "token": "agent-red",
+            "at": "player-supply-2",
+            "size": 5.4,
+            "duration": 350
+          },
+          {
+            "action": "spawn",
+            "id": "a_b1",
+            "token": "agent-blue",
+            "at": {
+              "anchor": "player-supply",
+              "dx": 14,
+              "dy": 0
+            },
+            "size": 5.4,
+            "duration": 350
+          },
+          {
+            "action": "spawn",
+            "id": "a_y1",
+            "token": "agent-yellow",
+            "at": "bank",
+            "size": 5.4,
+            "duration": 400
+          }
+        ]
+      }
+    },
+    {
+      "id": "r1-p1",
+      "round": 1,
+      "phase": "Fáza 1 · Začiatok kola",
+      "actor": "setup",
+      "title": "1. kolo — Otočenie Konfliktu I a potiahnutie 5 kariet",
+      "explanation": "Otočíme vrchnú kartu Konfliktu I: Skirmish (Crysknife) — víťaz získa 1★, druhý 1 Vodu. Červený aj Modrý si potiahnu presných vrchných 5 kariet zo svojho balíčka (5 kariet zostáva v dobieracom balíčku).",
+      "ruleNote": "Poradie v 1. kole: Červený (Gurney) → Modrý (Irulan) → Rival (House Hagal).",
+      "featuredCards": [
+        "conflict-1",
+        "start-signet",
+        "start-seek"
+      ],
+      "state": {
+        "round": 1,
+        "phase": "Fáza 1 · Začiatok kola",
+        "firstPlayer": "red",
+        "activeConflict": "conflict-1",
+        "conflictDeck": [
+          "conflict-2"
+        ],
+        "imperiumRow": [
+          "imp-sardaukar",
+          "imp-desert-surv",
+          "imp-informant",
+          "imp-stilltent",
+          "imp-bg-op"
+        ],
+        "imperiumDeck": [
+          "imp-maula",
+          "imp-harvester",
+          "imp-spymaster"
+        ],
+        "intrigueDeck": [
+          "int-call",
+          "int-cunning",
+          "int-weakness"
+        ],
+        "houseHagalDeck": [
+          "Arrakeen (+1 vojak do Konfliktu)",
+          "Sardaukar (+1 Vplyv Cisár, +1 vojak)",
+          "Place Spy (Pozorovací post) → Imperial Basin (+1 Korenie, +1 vojak)",
+          "Heighliner (+1 Vplyv Gilda, +2 vojaci)"
+        ],
+        "houseHagalDiscard": [],
+        "players": {
+          "red": {
+            "name": "Červený (Gurney)",
+            "leader": "leader-gurney",
+            "vp": 0,
+            "water": 1,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 3,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 2,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [
+              "Dune, the Desert Planet",
+              "Diplomacy",
+              "Convincing Argument",
+              "Dagger",
+              "Signet Ring"
+            ],
+            "deck": [
+              "Reconnaissance",
+              "Seek Allies",
+              "Dune, the Desert Planet",
+              "Convincing Argument",
+              "Dagger"
+            ],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          },
+          "blue": {
+            "name": "Modrý (Irulan)",
+            "leader": "leader-irulan",
+            "vp": 0,
+            "water": 1,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 3,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 2,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [
+              "Seek Allies",
+              "Reconnaissance",
+              "Convincing Argument",
+              "Dune, the Desert Planet",
+              "Dagger"
+            ],
+            "deck": [
+              "Signet Ring",
+              "Diplomacy",
+              "Convincing Argument",
+              "Dune, the Desert Planet",
+              "Dagger"
+            ],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          },
+          "yellow": {
+            "name": "Rival (House Hagal)",
+            "leader": "leader-amber",
+            "vp": 0,
+            "water": 0,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 3,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 2,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [],
+            "deck": [],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          }
+        }
+      },
+      "animation": {
+        "title": "Krok 2: 1. kolo — Otočenie Konfliktu I a potiahnutie 5 kariet",
+        "caption": "Otočíme vrchnú kartu Konfliktu I: Skirmish (Crysknife) — víťaz získa 1★, druhý 1 Vodu. Červený aj Modrý si potiahnu presných vrchných 5 kariet zo svojho balíčka (5 kariet zostáva v dobieracom balíčku).",
+        "focus": {
+          "x": 58,
+          "y": 78,
+          "scale": 1.35
+        },
+        "initial": [
+          {
+            "id": "sw",
+            "token": "shield-wall",
+            "at": "shield-wall-pos",
+            "size": 6.2
+          },
+          {
+            "id": "fp",
+            "token": "first-player",
+            "at": "first-player-pos",
+            "size": 5.6
+          },
+          {
+            "id": "vp_r",
+            "token": "disc-red",
+            "at": "vp-track",
+            "size": 4.2
+          },
+          {
+            "id": "vp_b",
+            "token": "disc-blue",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -3.2
+            },
+            "size": 4.2
+          },
+          {
+            "id": "vp_y",
+            "token": "disc-yellow",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -6.4
+            },
+            "size": 4.2
+          },
+          {
+            "id": "a_r1",
+            "token": "agent-red",
+            "at": "player-supply",
+            "size": 5.4
+          },
+          {
+            "id": "a_r2",
+            "token": "agent-red",
+            "at": "player-supply-2",
+            "size": 5.4
+          },
+          {
+            "id": "a_b1",
+            "token": "agent-blue",
+            "at": {
+              "anchor": "player-supply",
+              "dx": 14,
+              "dy": 0
+            },
+            "size": 5.4
+          },
+          {
+            "id": "a_y1",
+            "token": "agent-yellow",
+            "at": "bank",
+            "size": 5.4
+          },
+          {
+            "id": "tr1",
+            "token": "troop-cube-red",
+            "at": "garrison",
+            "size": 4.0
+          },
+          {
+            "id": "tb1",
+            "token": "troop-cube-blue",
+            "at": "garrison-2",
+            "size": 4.0
+          },
+          {
+            "id": "ty1",
+            "token": "troop-cube-yellow",
+            "at": {
+              "anchor": "garrison-2",
+              "dx": 3.5,
+              "dy": 0
+            },
+            "size": 4.0
+          }
+        ],
+        "steps": [
+          {
+            "action": "highlight",
+            "at": "conflict-zone",
+            "badge": "Konflikt I: Skirmish (1★)",
+            "duration": 1000
+          },
+          {
+            "action": "spawn",
+            "id": "w_r",
+            "token": "water",
+            "at": "player-supply",
+            "size": 4.4,
+            "badge": "Ruka: 5 kariet",
+            "duration": 700
+          },
+          {
+            "action": "remove",
+            "id": "w_r",
+            "duration": 400
+          }
+        ]
+      }
+    },
+    {
+      "id": "r1-t1-red",
+      "round": 1,
+      "phase": "Fáza 2 · Ťah Agenta",
+      "actor": "red",
+      "title": "Červený: Agent na Hagga Basin (zber korenia + boj)",
+      "explanation": "Červený zahrá kartu „Dune, the Desert Planet“ (ikona Púšte), zaplatí 1 Vodu a pošle Agenta na Hagga Basin. Získa +2 Korenia a keďže Hagga Basin je bojové políčko, nasadí 1 vojaka z Posádky do Konfliktu (sila 2).",
+      "ruleNote": "Na bojovom políčku (symbol skrížených mečov) môžeš nasadiť až 2 vojakov zo svojej Posádky (+ všetkých práve naverbovaných).",
+      "featuredCards": [
+        "loc-hagga"
+      ],
+      "state": {
+        "round": 1,
+        "phase": "Fáza 2 · Ťahy hráčov",
+        "firstPlayer": "red",
+        "activeConflict": "conflict-1",
+        "conflictDeck": [
+          "conflict-2"
+        ],
+        "imperiumRow": [
+          "imp-sardaukar",
+          "imp-desert-surv",
+          "imp-informant",
+          "imp-stilltent",
+          "imp-bg-op"
+        ],
+        "imperiumDeck": [
+          "imp-maula",
+          "imp-harvester",
+          "imp-spymaster"
+        ],
+        "intrigueDeck": [
+          "int-call",
+          "int-cunning",
+          "int-weakness"
+        ],
+        "houseHagalDeck": [
+          "Arrakeen (+1 vojak do Konfliktu)",
+          "Sardaukar (+1 Vplyv Cisár, +1 vojak)",
+          "Place Spy (Pozorovací post) → Imperial Basin (+1 Korenie, +1 vojak)",
+          "Heighliner (+1 Vplyv Gilda, +2 vojaci)"
+        ],
+        "houseHagalDiscard": [],
+        "players": {
+          "red": {
+            "name": "Červený (Gurney)",
+            "leader": "leader-gurney",
+            "vp": 0,
+            "water": 0,
+            "solari": 0,
+            "spice": 2,
+            "garrison": 2,
+            "conflict": 1,
+            "worms": 0,
+            "combatStrength": 2,
+            "agentsLeft": 1,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [
+              "Diplomacy",
+              "Convincing Argument",
+              "Dagger",
+              "Signet Ring"
+            ],
+            "deck": [
+              "Reconnaissance",
+              "Seek Allies",
+              "Dune, the Desert Planet",
+              "Convincing Argument",
+              "Dagger"
+            ],
+            "playArea": [
+              "Dune, the Desert Planet"
+            ],
+            "discard": [],
+            "intrigues": []
+          },
+          "blue": {
+            "name": "Modrý (Irulan)",
+            "leader": "leader-irulan",
+            "vp": 0,
+            "water": 1,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 3,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 2,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [
+              "Seek Allies",
+              "Reconnaissance",
+              "Convincing Argument",
+              "Dune, the Desert Planet",
+              "Dagger"
+            ],
+            "deck": [
+              "Signet Ring",
+              "Diplomacy",
+              "Convincing Argument",
+              "Dune, the Desert Planet",
+              "Dagger"
+            ],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          },
+          "yellow": {
+            "name": "Rival (House Hagal)",
+            "leader": "leader-amber",
+            "vp": 0,
+            "water": 0,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 3,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 2,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [],
+            "deck": [],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          }
+        }
+      },
+      "animation": {
+        "title": "Krok 3: Červený: Agent na Hagga Basin (zber korenia + boj)",
+        "caption": "Červený zahrá kartu „Dune, the Desert Planet“ (ikona Púšte), zaplatí 1 Vodu a pošle Agenta na Hagga Basin. Získa +2 Korenia a keďže Hagga Basin je bojové políčko, nasadí 1 vojaka z Posádky do Konfliktu (sila 2).",
+        "focus": {
+          "x": 56,
+          "y": 62,
+          "scale": 1.4
+        },
+        "initial": [
+          {
+            "id": "sw",
+            "token": "shield-wall",
+            "at": "shield-wall-pos",
+            "size": 6.2
+          },
+          {
+            "id": "fp",
+            "token": "first-player",
+            "at": "first-player-pos",
+            "size": 5.6
+          },
+          {
+            "id": "vp_r",
+            "token": "disc-red",
+            "at": "vp-track",
+            "size": 4.2
+          },
+          {
+            "id": "vp_b",
+            "token": "disc-blue",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -3.2
+            },
+            "size": 4.2
+          },
+          {
+            "id": "vp_y",
+            "token": "disc-yellow",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -6.4
+            },
+            "size": 4.2
+          },
+          {
+            "id": "a_r1",
+            "token": "agent-red",
+            "at": "player-supply",
+            "size": 5.4
+          },
+          {
+            "id": "a_r2",
+            "token": "agent-red",
+            "at": "player-supply-2",
+            "size": 5.4
+          },
+          {
+            "id": "a_b1",
+            "token": "agent-blue",
+            "at": {
+              "anchor": "player-supply",
+              "dx": 14,
+              "dy": 0
+            },
+            "size": 5.4
+          },
+          {
+            "id": "a_y1",
+            "token": "agent-yellow",
+            "at": "bank",
+            "size": 5.4
+          },
+          {
+            "id": "tr1",
+            "token": "troop-cube-red",
+            "at": "garrison",
+            "size": 4.0
+          },
+          {
+            "id": "tb1",
+            "token": "troop-cube-blue",
+            "at": "garrison-2",
+            "size": 4.0
+          },
+          {
+            "id": "ty1",
+            "token": "troop-cube-yellow",
+            "at": {
+              "anchor": "garrison-2",
+              "dx": 3.5,
+              "dy": 0
+            },
+            "size": 4.0
+          }
+        ],
+        "steps": [
+          {
+            "action": "move",
+            "id": "a_r1",
+            "to": "hagga-basin",
+            "badge": "Hagga Basin",
+            "duration": 950
+          },
+          {
+            "action": "spawn",
+            "id": "sp_tmp",
+            "token": "spice-1",
+            "at": "hagga-basin",
+            "size": 4.6,
+            "badge": "−1 Voda → +2 Korenie",
+            "duration": 550
+          },
+          {
+            "action": "move",
+            "id": "sp_tmp",
+            "to": "player-supply",
+            "duration": 750
+          },
+          {
+            "action": "remove",
+            "id": "sp_tmp",
+            "duration": 300
+          },
+          {
+            "action": "move",
+            "id": "tr1",
+            "to": "conflict-zone",
+            "badge": "+1 vojak (sila 2)",
+            "duration": 850
+          }
+        ]
+      }
+    },
+    {
+      "id": "r1-t1-blue",
+      "round": 1,
+      "phase": "Fáza 2 · Ťah Agenta",
+      "actor": "blue",
+      "title": "Modrý: Seek Allies (Trash) → Fremkit (+1 Vplyv Fremenov, +1 karta)",
+      "explanation": "Modrý zahrá „Seek Allies“ (ikona Frakcie) a pošle Agenta zadarmo na políčko Fremkit. Posunie kocku Vplyvu u Fremenov na 1, potiahne 1 kartu z balíčka („Signet Ring“) a kartu Seek Allies natrvalo zničí (Trash) mimo hru!",
+      "ruleNote": "Pravidlo Trash: Seek Allies sa po zahratí neodhadzuje — vracia sa do krabice, čím si zúžiš a zrýchliš balíček.",
+      "featuredCards": [
+        "start-seek",
+        "loc-fremkit"
+      ],
+      "state": {
+        "round": 1,
+        "phase": "Fáza 2 · Ťahy hráčov",
+        "firstPlayer": "red",
+        "activeConflict": "conflict-1",
+        "conflictDeck": [
+          "conflict-2"
+        ],
+        "imperiumRow": [
+          "imp-sardaukar",
+          "imp-desert-surv",
+          "imp-informant",
+          "imp-stilltent",
+          "imp-bg-op"
+        ],
+        "imperiumDeck": [
+          "imp-maula",
+          "imp-harvester",
+          "imp-spymaster"
+        ],
+        "intrigueDeck": [
+          "int-call",
+          "int-cunning",
+          "int-weakness"
+        ],
+        "houseHagalDeck": [
+          "Arrakeen (+1 vojak do Konfliktu)",
+          "Sardaukar (+1 Vplyv Cisár, +1 vojak)",
+          "Place Spy (Pozorovací post) → Imperial Basin (+1 Korenie, +1 vojak)",
+          "Heighliner (+1 Vplyv Gilda, +2 vojaci)"
+        ],
+        "houseHagalDiscard": [],
+        "players": {
+          "red": {
+            "name": "Červený (Gurney)",
+            "leader": "leader-gurney",
+            "vp": 0,
+            "water": 0,
+            "solari": 0,
+            "spice": 2,
+            "garrison": 2,
+            "conflict": 1,
+            "worms": 0,
+            "combatStrength": 2,
+            "agentsLeft": 1,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [
+              "Diplomacy",
+              "Convincing Argument",
+              "Dagger",
+              "Signet Ring"
+            ],
+            "deck": [
+              "Reconnaissance",
+              "Seek Allies",
+              "Dune, the Desert Planet",
+              "Convincing Argument",
+              "Dagger"
+            ],
+            "playArea": [
+              "Dune, the Desert Planet"
+            ],
+            "discard": [],
+            "intrigues": []
+          },
+          "blue": {
+            "name": "Modrý (Irulan)",
+            "leader": "leader-irulan",
+            "vp": 0,
+            "water": 1,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 3,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 1,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 1
+            },
+            "hand": [
+              "Reconnaissance",
+              "Convincing Argument",
+              "Dune, the Desert Planet",
+              "Dagger",
+              "Signet Ring"
+            ],
+            "deck": [
+              "Diplomacy",
+              "Convincing Argument",
+              "Dune, the Desert Planet",
+              "Dagger"
+            ],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          },
+          "yellow": {
+            "name": "Rival (House Hagal)",
+            "leader": "leader-amber",
+            "vp": 0,
+            "water": 0,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 3,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 2,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [],
+            "deck": [],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          }
+        }
+      },
+      "animation": {
+        "title": "Krok 4: Modrý: Seek Allies (Trash) → Fremkit (+1 Vplyv Fremenov, +1 karta)",
+        "caption": "Modrý zahrá „Seek Allies“ (ikona Frakcie) a pošle Agenta zadarmo na políčko Fremkit. Posunie kocku Vplyvu u Fremenov na 1, potiahne 1 kartu z balíčka („Signet Ring“) a kartu Seek Allies natrvalo zničí (Trash) mimo hru!",
+        "focus": {
+          "x": 18,
+          "y": 88,
+          "scale": 1.6
+        },
+        "initial": [
+          {
+            "id": "sw",
+            "token": "shield-wall",
+            "at": "shield-wall-pos",
+            "size": 6.2
+          },
+          {
+            "id": "fp",
+            "token": "first-player",
+            "at": "first-player-pos",
+            "size": 5.6
+          },
+          {
+            "id": "vp_r",
+            "token": "disc-red",
+            "at": "vp-track",
+            "size": 4.2
+          },
+          {
+            "id": "vp_b",
+            "token": "disc-blue",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -3.2
+            },
+            "size": 4.2
+          },
+          {
+            "id": "vp_y",
+            "token": "disc-yellow",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -6.4
+            },
+            "size": 4.2
+          },
+          {
+            "id": "a_r1",
+            "token": "agent-red",
+            "at": "hagga-basin",
+            "size": 5.4
+          },
+          {
+            "id": "a_r2",
+            "token": "agent-red",
+            "at": "player-supply-2",
+            "size": 5.4
+          },
+          {
+            "id": "a_b1",
+            "token": "agent-blue",
+            "at": {
+              "anchor": "player-supply",
+              "dx": 14,
+              "dy": 0
+            },
+            "size": 5.4
+          },
+          {
+            "id": "a_y1",
+            "token": "agent-yellow",
+            "at": "bank",
+            "size": 5.4
+          },
+          {
+            "id": "tr1",
+            "token": "troop-cube-red",
+            "at": "conflict-zone",
+            "size": 4.0
+          },
+          {
+            "id": "tb1",
+            "token": "troop-cube-blue",
+            "at": "garrison-2",
+            "size": 4.0
+          },
+          {
+            "id": "ty1",
+            "token": "troop-cube-yellow",
+            "at": {
+              "anchor": "garrison-2",
+              "dx": 3.5,
+              "dy": 0
+            },
+            "size": 4.0
+          }
+        ],
+        "steps": [
+          {
+            "action": "move",
+            "id": "a_b1",
+            "to": "fremkit",
+            "badge": "Fremkit (Zadarmo)",
+            "duration": 950
+          },
+          {
+            "action": "spawn",
+            "id": "inf_bf",
+            "token": "troop-cube-blue",
+            "at": "faction-fremen",
+            "size": 4.0,
+            "duration": 350
+          },
+          {
+            "action": "move",
+            "id": "inf_bf",
+            "to": "faction-fremen-up",
+            "badge": "+1 Vplyv Fremenov",
+            "duration": 850
+          }
+        ]
+      }
+    },
+    {
+      "id": "r1-t1-rival",
+      "round": 1,
+      "phase": "Fáza 2 · Ťah Rivala",
+      "actor": "yellow",
+      "title": "Rival (House Hagal): Arrakeen (+1 vojak do Konfliktu)",
+      "explanation": "Otočíme vrchnú kartu balíčka House Hagal: „Arrakeen“. Rival položí svojho Agenta na Arrakeen (blokuje ho pre ostatných), ignoruje bežné efekty políčka a podľa karty House Hagal nasadí 1 vojaka do Konfliktu (sila 2).",
+      "ruleNote": "Rival nikdy neplatí náklady políčok ani neťahá karty Impéria — vždy vyhodnotí IBA to, čo je na jeho karte House Hagal.",
+      "featuredCards": [
+        "leader-amber",
+        "loc-arrakeen"
+      ],
+      "state": {
+        "round": 1,
+        "phase": "Fáza 2 · Ťahy hráčov",
+        "firstPlayer": "red",
+        "activeConflict": "conflict-1",
+        "conflictDeck": [
+          "conflict-2"
+        ],
+        "imperiumRow": [
+          "imp-sardaukar",
+          "imp-desert-surv",
+          "imp-informant",
+          "imp-stilltent",
+          "imp-bg-op"
+        ],
+        "imperiumDeck": [
+          "imp-maula",
+          "imp-harvester",
+          "imp-spymaster"
+        ],
+        "intrigueDeck": [
+          "int-call",
+          "int-cunning",
+          "int-weakness"
+        ],
+        "houseHagalDeck": [
+          "Sardaukar (+1 Vplyv Cisár, +1 vojak)",
+          "Place Spy (Pozorovací post) → Imperial Basin (+1 Korenie, +1 vojak)",
+          "Heighliner (+1 Vplyv Gilda, +2 vojaci)"
+        ],
+        "houseHagalDiscard": [
+          "Arrakeen (+1 vojak do Konfliktu)"
+        ],
+        "players": {
+          "red": {
+            "name": "Červený (Gurney)",
+            "leader": "leader-gurney",
+            "vp": 0,
+            "water": 0,
+            "solari": 0,
+            "spice": 2,
+            "garrison": 2,
+            "conflict": 1,
+            "worms": 0,
+            "combatStrength": 2,
+            "agentsLeft": 1,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [
+              "Diplomacy",
+              "Convincing Argument",
+              "Dagger",
+              "Signet Ring"
+            ],
+            "deck": [
+              "Reconnaissance",
+              "Seek Allies",
+              "Dune, the Desert Planet",
+              "Convincing Argument",
+              "Dagger"
+            ],
+            "playArea": [
+              "Dune, the Desert Planet"
+            ],
+            "discard": [],
+            "intrigues": []
+          },
+          "blue": {
+            "name": "Modrý (Irulan)",
+            "leader": "leader-irulan",
+            "vp": 0,
+            "water": 1,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 3,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 1,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 1
+            },
+            "hand": [
+              "Reconnaissance",
+              "Convincing Argument",
+              "Dune, the Desert Planet",
+              "Dagger",
+              "Signet Ring"
+            ],
+            "deck": [
+              "Diplomacy",
+              "Convincing Argument",
+              "Dune, the Desert Planet",
+              "Dagger"
+            ],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          },
+          "yellow": {
+            "name": "Rival (House Hagal)",
+            "leader": "leader-amber",
+            "vp": 0,
+            "water": 0,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 2,
+            "conflict": 1,
+            "worms": 0,
+            "combatStrength": 2,
+            "agentsLeft": 1,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [],
+            "deck": [],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          }
+        }
+      },
+      "animation": {
+        "title": "Krok 5: Rival (House Hagal): Arrakeen (+1 vojak do Konfliktu)",
+        "caption": "Otočíme vrchnú kartu balíčka House Hagal: „Arrakeen“. Rival položí svojho Agenta na Arrakeen (blokuje ho pre ostatných), ignoruje bežné efekty políčka a podľa karty House Hagal nasadí 1 vojaka do Konfliktu (sila 2).",
+        "focus": {
+          "x": 74,
+          "y": 46,
+          "scale": 1.35
+        },
+        "initial": [
+          {
+            "id": "sw",
+            "token": "shield-wall",
+            "at": "shield-wall-pos",
+            "size": 6.2
+          },
+          {
+            "id": "fp",
+            "token": "first-player",
+            "at": "first-player-pos",
+            "size": 5.6
+          },
+          {
+            "id": "vp_r",
+            "token": "disc-red",
+            "at": "vp-track",
+            "size": 4.2
+          },
+          {
+            "id": "vp_b",
+            "token": "disc-blue",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -3.2
+            },
+            "size": 4.2
+          },
+          {
+            "id": "vp_y",
+            "token": "disc-yellow",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -6.4
+            },
+            "size": 4.2
+          },
+          {
+            "id": "a_r1",
+            "token": "agent-red",
+            "at": "hagga-basin",
+            "size": 5.4
+          },
+          {
+            "id": "a_r2",
+            "token": "agent-red",
+            "at": "player-supply-2",
+            "size": 5.4
+          },
+          {
+            "id": "a_b1",
+            "token": "agent-blue",
+            "at": "fremkit",
+            "size": 5.4
+          },
+          {
+            "id": "a_y1",
+            "token": "agent-yellow",
+            "at": "bank",
+            "size": 5.4
+          },
+          {
+            "id": "tr1",
+            "token": "troop-cube-red",
+            "at": "conflict-zone",
+            "size": 4.0
+          },
+          {
+            "id": "tb1",
+            "token": "troop-cube-blue",
+            "at": "garrison-2",
+            "size": 4.0
+          },
+          {
+            "id": "ty1",
+            "token": "troop-cube-yellow",
+            "at": {
+              "anchor": "garrison-2",
+              "dx": 3.5,
+              "dy": 0
+            },
+            "size": 4.0
+          },
+          {
+            "id": "inf_bf",
+            "token": "troop-cube-blue",
+            "at": "faction-fremen-up",
+            "size": 4.0
+          }
+        ],
+        "steps": [
+          {
+            "action": "move",
+            "id": "a_y1",
+            "to": "arrakeen",
+            "badge": "House Hagal: Arrakeen",
+            "duration": 950
+          },
+          {
+            "action": "move",
+            "id": "ty1",
+            "to": "conflict-zone-2",
+            "badge": "Rival sila: 2",
+            "duration": 850
+          }
+        ]
+      }
+    },
+    {
+      "id": "r1-t2-red",
+      "round": 1,
+      "phase": "Fáza 2 · Ťah Agenta",
+      "actor": "red",
+      "title": "Červený: Diplomacy → Sardaukar (−2 Korenie, +4 vojaci, +1 Vplyv Cisár)",
+      "explanation": "Červený zahrá „Diplomacy“, minie práve nazbierané 2 Korenia a pošle 2. Agenta na Sardaukar! Získa +1 Vplyv u Cisára a naverbuje 4 vojakov — 2 pošle rovno do Konfliktu (celkom 3 vojaci = sila 6!) a 2 do Posádky.",
+      "ruleNote": "Všetkých vojakov naverbovaných na bojovom políčku môžeš nasadiť priamo do Konfliktu navyše k limitu 2 z Posádky.",
+      "featuredCards": [
+        "loc-sardaukar"
+      ],
+      "state": {
+        "round": 1,
+        "phase": "Fáza 2 · Ťahy hráčov",
+        "firstPlayer": "red",
+        "activeConflict": "conflict-1",
+        "conflictDeck": [
+          "conflict-2"
+        ],
+        "imperiumRow": [
+          "imp-sardaukar",
+          "imp-desert-surv",
+          "imp-informant",
+          "imp-stilltent",
+          "imp-bg-op"
+        ],
+        "imperiumDeck": [
+          "imp-maula",
+          "imp-harvester",
+          "imp-spymaster"
+        ],
+        "intrigueDeck": [
+          "int-call",
+          "int-cunning",
+          "int-weakness"
+        ],
+        "houseHagalDeck": [
+          "Sardaukar (+1 Vplyv Cisár, +1 vojak)",
+          "Place Spy (Pozorovací post) → Imperial Basin (+1 Korenie, +1 vojak)",
+          "Heighliner (+1 Vplyv Gilda, +2 vojaci)"
+        ],
+        "houseHagalDiscard": [
+          "Arrakeen (+1 vojak do Konfliktu)"
+        ],
+        "players": {
+          "red": {
+            "name": "Červený (Gurney)",
+            "leader": "leader-gurney",
+            "vp": 0,
+            "water": 0,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 4,
+            "conflict": 3,
+            "worms": 0,
+            "combatStrength": 6,
+            "agentsLeft": 0,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 1,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [
+              "Convincing Argument",
+              "Dagger",
+              "Signet Ring"
+            ],
+            "deck": [
+              "Reconnaissance",
+              "Seek Allies",
+              "Dune, the Desert Planet",
+              "Convincing Argument",
+              "Dagger"
+            ],
+            "playArea": [
+              "Dune, the Desert Planet",
+              "Diplomacy"
+            ],
+            "discard": [],
+            "intrigues": []
+          },
+          "blue": {
+            "name": "Modrý (Irulan)",
+            "leader": "leader-irulan",
+            "vp": 0,
+            "water": 1,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 3,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 1,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 1
+            },
+            "hand": [
+              "Reconnaissance",
+              "Convincing Argument",
+              "Dune, the Desert Planet",
+              "Dagger",
+              "Signet Ring"
+            ],
+            "deck": [
+              "Diplomacy",
+              "Convincing Argument",
+              "Dune, the Desert Planet",
+              "Dagger"
+            ],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          },
+          "yellow": {
+            "name": "Rival (House Hagal)",
+            "leader": "leader-amber",
+            "vp": 0,
+            "water": 0,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 2,
+            "conflict": 1,
+            "worms": 0,
+            "combatStrength": 2,
+            "agentsLeft": 1,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [],
+            "deck": [],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          }
+        }
+      },
+      "animation": {
+        "title": "Krok 6: Červený: Diplomacy → Sardaukar (−2 Korenie, +4 vojaci, +1 Vplyv Cisár)",
+        "caption": "Červený zahrá „Diplomacy“, minie práve nazbierané 2 Korenia a pošle 2. Agenta na Sardaukar! Získa +1 Vplyv u Cisára a naverbuje 4 vojakov — 2 pošle rovno do Konfliktu (celkom 3 vojaci = sila 6!) a 2 do Posádky.",
+        "focus": {
+          "x": 28,
+          "y": 32,
+          "scale": 1.35
+        },
+        "initial": [
+          {
+            "id": "sw",
+            "token": "shield-wall",
+            "at": "shield-wall-pos",
+            "size": 6.2
+          },
+          {
+            "id": "fp",
+            "token": "first-player",
+            "at": "first-player-pos",
+            "size": 5.6
+          },
+          {
+            "id": "vp_r",
+            "token": "disc-red",
+            "at": "vp-track",
+            "size": 4.2
+          },
+          {
+            "id": "vp_b",
+            "token": "disc-blue",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -3.2
+            },
+            "size": 4.2
+          },
+          {
+            "id": "vp_y",
+            "token": "disc-yellow",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -6.4
+            },
+            "size": 4.2
+          },
+          {
+            "id": "a_r1",
+            "token": "agent-red",
+            "at": "hagga-basin",
+            "size": 5.4
+          },
+          {
+            "id": "a_r2",
+            "token": "agent-red",
+            "at": "player-supply-2",
+            "size": 5.4
+          },
+          {
+            "id": "a_b1",
+            "token": "agent-blue",
+            "at": "fremkit",
+            "size": 5.4
+          },
+          {
+            "id": "a_y1",
+            "token": "agent-yellow",
+            "at": "arrakeen",
+            "size": 5.4
+          },
+          {
+            "id": "tr1",
+            "token": "troop-cube-red",
+            "at": "conflict-zone",
+            "size": 4.0
+          },
+          {
+            "id": "tb1",
+            "token": "troop-cube-blue",
+            "at": "garrison-2",
+            "size": 4.0
+          },
+          {
+            "id": "ty1",
+            "token": "troop-cube-yellow",
+            "at": "conflict-zone-2",
+            "size": 4.0
+          },
+          {
+            "id": "inf_bf",
+            "token": "troop-cube-blue",
+            "at": "faction-fremen-up",
+            "size": 4.0
+          }
+        ],
+        "steps": [
+          {
+            "action": "move",
+            "id": "a_r2",
+            "to": "sardaukar",
+            "badge": "Sardaukar (−2 Korenie)",
+            "duration": 950
+          },
+          {
+            "action": "spawn",
+            "id": "inf_re",
+            "token": "troop-cube-red",
+            "at": "faction-emperor",
+            "size": 4.0,
+            "duration": 350
+          },
+          {
+            "action": "move",
+            "id": "inf_re",
+            "to": "faction-emperor-up",
+            "badge": "+1 Vplyv Cisár",
+            "duration": 800
+          },
+          {
+            "action": "spawn",
+            "id": "tr2",
+            "token": "troop-cube-red",
+            "at": "sardaukar",
+            "size": 4.0,
+            "duration": 350
+          },
+          {
+            "action": "move",
+            "id": "tr2",
+            "to": "conflict-zone-3",
+            "badge": "Červený sila: 6!",
+            "duration": 900
+          }
+        ]
+      }
+    },
+    {
+      "id": "r1-t2-blue",
+      "round": 1,
+      "phase": "Fáza 2 · Ťah Agenta",
+      "actor": "blue",
+      "title": "Modrý: Signet Ring (Irulan) → Gather Support (+2 vojaci, +2 Korenie)",
+      "explanation": "Modrý zahrá práve potiahnutý „Signet Ring“ (ikona Landsraadu) a pošle 2. Agenta na Gather Support (+2 vojaci do Posádky). Súčasne aktivuje schopnosť Princeznej Irulan: zničí „Dagger“ z ruky a získa +2 Korenia!",
+      "ruleNote": "Efekt Signet Ring sa vyhodnotí vždy, keď kartu Signet Ring zahráš ako Ťah Agenta (nie pri Odhalení).",
+      "featuredCards": [
+        "leader-irulan",
+        "start-signet",
+        "loc-gather"
+      ],
+      "state": {
+        "round": 1,
+        "phase": "Fáza 2 · Ťahy hráčov",
+        "firstPlayer": "red",
+        "activeConflict": "conflict-1",
+        "conflictDeck": [
+          "conflict-2"
+        ],
+        "imperiumRow": [
+          "imp-sardaukar",
+          "imp-desert-surv",
+          "imp-informant",
+          "imp-stilltent",
+          "imp-bg-op"
+        ],
+        "imperiumDeck": [
+          "imp-maula",
+          "imp-harvester",
+          "imp-spymaster"
+        ],
+        "intrigueDeck": [
+          "int-call",
+          "int-cunning",
+          "int-weakness"
+        ],
+        "houseHagalDeck": [
+          "Sardaukar (+1 Vplyv Cisár, +1 vojak)",
+          "Place Spy (Pozorovací post) → Imperial Basin (+1 Korenie, +1 vojak)",
+          "Heighliner (+1 Vplyv Gilda, +2 vojaci)"
+        ],
+        "houseHagalDiscard": [
+          "Arrakeen (+1 vojak do Konfliktu)"
+        ],
+        "players": {
+          "red": {
+            "name": "Červený (Gurney)",
+            "leader": "leader-gurney",
+            "vp": 0,
+            "water": 0,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 4,
+            "conflict": 3,
+            "worms": 0,
+            "combatStrength": 6,
+            "agentsLeft": 0,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 1,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [
+              "Convincing Argument",
+              "Dagger",
+              "Signet Ring"
+            ],
+            "deck": [
+              "Reconnaissance",
+              "Seek Allies",
+              "Dune, the Desert Planet",
+              "Convincing Argument",
+              "Dagger"
+            ],
+            "playArea": [
+              "Dune, the Desert Planet",
+              "Diplomacy"
+            ],
+            "discard": [],
+            "intrigues": []
+          },
+          "blue": {
+            "name": "Modrý (Irulan)",
+            "leader": "leader-irulan",
+            "vp": 0,
+            "water": 1,
+            "solari": 0,
+            "spice": 2,
+            "garrison": 5,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 0,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 1
+            },
+            "hand": [
+              "Reconnaissance",
+              "Convincing Argument",
+              "Dune, the Desert Planet"
+            ],
+            "deck": [
+              "Diplomacy",
+              "Convincing Argument",
+              "Dune, the Desert Planet",
+              "Dagger"
+            ],
+            "playArea": [
+              "Signet Ring"
+            ],
+            "discard": [],
+            "intrigues": []
+          },
+          "yellow": {
+            "name": "Rival (House Hagal)",
+            "leader": "leader-amber",
+            "vp": 0,
+            "water": 0,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 2,
+            "conflict": 1,
+            "worms": 0,
+            "combatStrength": 2,
+            "agentsLeft": 1,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [],
+            "deck": [],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          }
+        }
+      },
+      "animation": {
+        "title": "Krok 7: Modrý: Signet Ring (Irulan) → Gather Support (+2 vojaci, +2 Korenie)",
+        "caption": "Modrý zahrá práve potiahnutý „Signet Ring“ (ikona Landsraadu) a pošle 2. Agenta na Gather Support (+2 vojaci do Posádky). Súčasne aktivuje schopnosť Princeznej Irulan: zničí „Dagger“ z ruky a získa +2 Korenia!",
+        "focus": {
+          "x": 68,
+          "y": 20,
+          "scale": 1.55
+        },
+        "initial": [
+          {
+            "id": "sw",
+            "token": "shield-wall",
+            "at": "shield-wall-pos",
+            "size": 6.2
+          },
+          {
+            "id": "fp",
+            "token": "first-player",
+            "at": "first-player-pos",
+            "size": 5.6
+          },
+          {
+            "id": "vp_r",
+            "token": "disc-red",
+            "at": "vp-track",
+            "size": 4.2
+          },
+          {
+            "id": "vp_b",
+            "token": "disc-blue",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -3.2
+            },
+            "size": 4.2
+          },
+          {
+            "id": "vp_y",
+            "token": "disc-yellow",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -6.4
+            },
+            "size": 4.2
+          },
+          {
+            "id": "a_r1",
+            "token": "agent-red",
+            "at": "hagga-basin",
+            "size": 5.4
+          },
+          {
+            "id": "a_r2",
+            "token": "agent-red",
+            "at": "sardaukar",
+            "size": 5.4
+          },
+          {
+            "id": "a_b1",
+            "token": "agent-blue",
+            "at": "fremkit",
+            "size": 5.4
+          },
+          {
+            "id": "a_y1",
+            "token": "agent-yellow",
+            "at": "arrakeen",
+            "size": 5.4
+          },
+          {
+            "id": "tr1",
+            "token": "troop-cube-red",
+            "at": "conflict-zone",
+            "size": 4.0
+          },
+          {
+            "id": "tb1",
+            "token": "troop-cube-blue",
+            "at": "garrison-2",
+            "size": 4.0
+          },
+          {
+            "id": "ty1",
+            "token": "troop-cube-yellow",
+            "at": "conflict-zone-2",
+            "size": 4.0
+          },
+          {
+            "id": "inf_bf",
+            "token": "troop-cube-blue",
+            "at": "faction-fremen-up",
+            "size": 4.0
+          },
+          {
+            "id": "inf_re",
+            "token": "troop-cube-red",
+            "at": "faction-emperor-up",
+            "size": 4.0
+          },
+          {
+            "id": "tr2",
+            "token": "troop-cube-red",
+            "at": "conflict-zone-3",
+            "size": 4.0
+          }
+        ],
+        "steps": [
+          {
+            "action": "move",
+            "id": "a_b2",
+            "token": "agent-blue",
+            "from": "player-supply-2",
+            "to": "gather-support",
+            "size": 5.4,
+            "badge": "Gather Support (+2 vojaci)",
+            "duration": 950
+          },
+          {
+            "action": "highlight",
+            "at": "gather-support",
+            "badge": "Irulan: Trash → +2 Korenie",
+            "duration": 950
+          }
+        ]
+      }
+    },
+    {
+      "id": "r1-t2-rival",
+      "round": 1,
+      "phase": "Fáza 2 · Ťah Rivala",
+      "actor": "yellow",
+      "title": "Rival: Preskočenie obsadeného Sardaukaru → Špión & Imperial Basin",
+      "explanation": "Rival otočí „Sardaukar“ — to je však obsadené Červeným, takže kartu preskočí! Ďalšia karta je „Place Spy“ (položí žltého Špióna na Pozorovací post) a ihneď otočí „Imperial Basin“, kam pošle 2. Agenta (+1 Korenie, +1 vojak → sila 4).",
+      "ruleNote": "Pravidlo House Hagal: Ak je políčko obsadené (a Rival nemá Špióna na infiltráciu), karta sa odhodí a otočí sa ďalšia.",
+      "featuredCards": [
+        "loc-imp-basin"
+      ],
+      "state": {
+        "round": 1,
+        "phase": "Fáza 2 · Ťahy hráčov",
+        "firstPlayer": "red",
+        "activeConflict": "conflict-1",
+        "conflictDeck": [
+          "conflict-2"
+        ],
+        "imperiumRow": [
+          "imp-sardaukar",
+          "imp-desert-surv",
+          "imp-informant",
+          "imp-stilltent",
+          "imp-bg-op"
+        ],
+        "imperiumDeck": [
+          "imp-maula",
+          "imp-harvester",
+          "imp-spymaster"
+        ],
+        "intrigueDeck": [
+          "int-call",
+          "int-cunning",
+          "int-weakness"
+        ],
+        "houseHagalDeck": [
+          "Heighliner (+1 Vplyv Gilda, +2 vojaci)"
+        ],
+        "houseHagalDiscard": [
+          "Arrakeen (+1 vojak do Konfliktu)",
+          "Sardaukar (+1 Vplyv Cisár, +1 vojak) (obsadené → preskočené)",
+          "Place Spy (Pozorovací post) → Imperial Basin (+1 Korenie, +1 vojak)"
+        ],
+        "players": {
+          "red": {
+            "name": "Červený (Gurney)",
+            "leader": "leader-gurney",
+            "vp": 0,
+            "water": 0,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 4,
+            "conflict": 3,
+            "worms": 0,
+            "combatStrength": 6,
+            "agentsLeft": 0,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 1,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [
+              "Convincing Argument",
+              "Dagger",
+              "Signet Ring"
+            ],
+            "deck": [
+              "Reconnaissance",
+              "Seek Allies",
+              "Dune, the Desert Planet",
+              "Convincing Argument",
+              "Dagger"
+            ],
+            "playArea": [
+              "Dune, the Desert Planet",
+              "Diplomacy"
+            ],
+            "discard": [],
+            "intrigues": []
+          },
+          "blue": {
+            "name": "Modrý (Irulan)",
+            "leader": "leader-irulan",
+            "vp": 0,
+            "water": 1,
+            "solari": 0,
+            "spice": 2,
+            "garrison": 5,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 0,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 1
+            },
+            "hand": [
+              "Reconnaissance",
+              "Convincing Argument",
+              "Dune, the Desert Planet"
+            ],
+            "deck": [
+              "Diplomacy",
+              "Convincing Argument",
+              "Dune, the Desert Planet",
+              "Dagger"
+            ],
+            "playArea": [
+              "Signet Ring"
+            ],
+            "discard": [],
+            "intrigues": []
+          },
+          "yellow": {
+            "name": "Rival (House Hagal)",
+            "leader": "leader-amber",
+            "vp": 0,
+            "water": 0,
+            "solari": 0,
+            "spice": 1,
+            "garrison": 1,
+            "conflict": 2,
+            "worms": 0,
+            "combatStrength": 4,
+            "agentsLeft": 0,
+            "spiesOnBoard": 1,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [],
+            "deck": [],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          }
+        }
+      },
+      "animation": {
+        "title": "Krok 8: Rival: Preskočenie obsadeného Sardaukaru → Špión & Imperial Basin",
+        "caption": "Rival otočí „Sardaukar“ — to je však obsadené Červeným, takže kartu preskočí! Ďalšia karta je „Place Spy“ (položí žltého Špióna na Pozorovací post) a ihneď otočí „Imperial Basin“, kam pošle 2. Agenta (+1 Korenie, +1 vojak → sila 4).",
+        "focus": {
+          "x": 72,
+          "y": 54,
+          "scale": 1.35
+        },
+        "initial": [
+          {
+            "id": "sw",
+            "token": "shield-wall",
+            "at": "shield-wall-pos",
+            "size": 6.2
+          },
+          {
+            "id": "fp",
+            "token": "first-player",
+            "at": "first-player-pos",
+            "size": 5.6
+          },
+          {
+            "id": "vp_r",
+            "token": "disc-red",
+            "at": "vp-track",
+            "size": 4.2
+          },
+          {
+            "id": "vp_b",
+            "token": "disc-blue",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -3.2
+            },
+            "size": 4.2
+          },
+          {
+            "id": "vp_y",
+            "token": "disc-yellow",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -6.4
+            },
+            "size": 4.2
+          },
+          {
+            "id": "a_r1",
+            "token": "agent-red",
+            "at": "hagga-basin",
+            "size": 5.4
+          },
+          {
+            "id": "a_r2",
+            "token": "agent-red",
+            "at": "sardaukar",
+            "size": 5.4
+          },
+          {
+            "id": "a_b1",
+            "token": "agent-blue",
+            "at": "fremkit",
+            "size": 5.4
+          },
+          {
+            "id": "a_y1",
+            "token": "agent-yellow",
+            "at": "arrakeen",
+            "size": 5.4
+          },
+          {
+            "id": "tr1",
+            "token": "troop-cube-red",
+            "at": "conflict-zone",
+            "size": 4.0
+          },
+          {
+            "id": "tb1",
+            "token": "troop-cube-blue",
+            "at": "garrison-2",
+            "size": 4.0
+          },
+          {
+            "id": "ty1",
+            "token": "troop-cube-yellow",
+            "at": "conflict-zone-2",
+            "size": 4.0
+          },
+          {
+            "id": "inf_bf",
+            "token": "troop-cube-blue",
+            "at": "faction-fremen-up",
+            "size": 4.0
+          },
+          {
+            "id": "inf_re",
+            "token": "troop-cube-red",
+            "at": "faction-emperor-up",
+            "size": 4.0
+          },
+          {
+            "id": "tr2",
+            "token": "troop-cube-red",
+            "at": "conflict-zone-3",
+            "size": 4.0
+          },
+          {
+            "id": "a_b2",
+            "token": "agent-blue",
+            "at": "gather-support",
+            "size": 5.4
+          }
+        ],
+        "steps": [
+          {
+            "action": "highlight",
+            "at": "sardaukar",
+            "badge": "Obsadené → preskoč!",
+            "color": "#f87171",
+            "duration": 800
+          },
+          {
+            "action": "move",
+            "id": "spy_y",
+            "token": "spy-yellow",
+            "from": "bank",
+            "to": "spy-post-cities",
+            "size": 4.8,
+            "badge": "Špión Rivala",
+            "duration": 850
+          },
+          {
+            "action": "move",
+            "id": "a_y2",
+            "token": "agent-yellow",
+            "from": "bank",
+            "to": "imperial-basin",
+            "size": 5.4,
+            "badge": "Imperial Basin",
+            "duration": 900
+          },
+          {
+            "action": "spawn",
+            "id": "ty2",
+            "token": "troop-cube-yellow",
+            "at": "garrison-2",
+            "size": 4.0,
+            "duration": 300
+          },
+          {
+            "action": "move",
+            "id": "ty2",
+            "to": {
+              "anchor": "conflict-zone-2",
+              "dx": 3.2,
+              "dy": 0
+            },
+            "badge": "Rival sila: 4",
+            "duration": 800
+          }
+        ]
+      }
+    },
+    {
+      "id": "r1-reveal",
+      "round": 1,
+      "phase": "Fáza 2 · Odhalenie (Reveal)",
+      "actor": "red",
+      "title": "Odhalenie kariet, nákup z radu Impéria a Bojová stupnica",
+      "explanation": "Červený odhalí zvyšné 3 karty (3 Persuasion, +1 meč z Dagger → celková sila 7!) a za 3 Persuasion kúpi „Fedaykin Stilltent“. Modrý odhalí 3 karty (4 Persuasion) a kúpi „Reliable Informant“ (2) + „Desert Survival“ (2). Kúpené karty idú na odhadzovací balíček a rad Impéria sa ihneď doplní!",
+      "ruleNote": "Bojová stupnica: Červený má silu 7 (3 vojaci + 1 meč), Rival má silu 4 (2 vojaci), Modrý nemá jednotky v Konflikte (0).",
+      "featuredCards": [
+        "imp-stilltent",
+        "imp-informant",
+        "imp-desert-surv"
+      ],
+      "state": {
+        "round": 1,
+        "phase": "Fáza 2 · Ťahy hráčov",
+        "firstPlayer": "red",
+        "activeConflict": "conflict-1",
+        "conflictDeck": [
+          "conflict-2"
+        ],
+        "imperiumRow": [
+          "imp-sardaukar",
+          "imp-spymaster",
+          "imp-harvester",
+          "imp-maula",
+          "imp-bg-op"
+        ],
+        "imperiumDeck": [],
+        "intrigueDeck": [
+          "int-call",
+          "int-cunning",
+          "int-weakness"
+        ],
+        "houseHagalDeck": [
+          "Heighliner (+1 Vplyv Gilda, +2 vojaci)"
+        ],
+        "houseHagalDiscard": [
+          "Arrakeen (+1 vojak do Konfliktu)",
+          "Sardaukar (+1 Vplyv Cisár, +1 vojak) (obsadené → preskočené)",
+          "Place Spy (Pozorovací post) → Imperial Basin (+1 Korenie, +1 vojak)"
+        ],
+        "players": {
+          "red": {
+            "name": "Červený (Gurney)",
+            "leader": "leader-gurney",
+            "vp": 0,
+            "water": 0,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 4,
+            "conflict": 3,
+            "worms": 0,
+            "combatStrength": 7,
+            "agentsLeft": 0,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 1,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [
+              "Convincing Argument",
+              "Dagger",
+              "Signet Ring"
+            ],
+            "deck": [
+              "Reconnaissance",
+              "Seek Allies",
+              "Dune, the Desert Planet",
+              "Convincing Argument",
+              "Dagger"
+            ],
+            "playArea": [
+              "Dune, the Desert Planet",
+              "Diplomacy"
+            ],
+            "discard": [
+              "Fedaykin Stilltent"
+            ],
+            "intrigues": []
+          },
+          "blue": {
+            "name": "Modrý (Irulan)",
+            "leader": "leader-irulan",
+            "vp": 0,
+            "water": 1,
+            "solari": 0,
+            "spice": 2,
+            "garrison": 5,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 0,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 1
+            },
+            "hand": [
+              "Reconnaissance",
+              "Convincing Argument",
+              "Dune, the Desert Planet"
+            ],
+            "deck": [
+              "Diplomacy",
+              "Convincing Argument",
+              "Dune, the Desert Planet",
+              "Dagger"
+            ],
+            "playArea": [
+              "Signet Ring"
+            ],
+            "discard": [
+              "Reliable Informant",
+              "Desert Survival"
+            ],
+            "intrigues": []
+          },
+          "yellow": {
+            "name": "Rival (House Hagal)",
+            "leader": "leader-amber",
+            "vp": 0,
+            "water": 0,
+            "solari": 0,
+            "spice": 1,
+            "garrison": 1,
+            "conflict": 2,
+            "worms": 0,
+            "combatStrength": 4,
+            "agentsLeft": 0,
+            "spiesOnBoard": 1,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [],
+            "deck": [],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          }
+        }
+      },
+      "animation": {
+        "title": "Krok 9: Odhalenie kariet, nákup z radu Impéria a Bojová stupnica",
+        "caption": "Červený odhalí zvyšné 3 karty (3 Persuasion, +1 meč z Dagger → celková sila 7!) a za 3 Persuasion kúpi „Fedaykin Stilltent“. Modrý odhalí 3 karty (4 Persuasion) a kúpi „Reliable Informant“ (2) + „Desert Survival“ (2). Kúpené karty idú na odhadzovací balíček a rad Impéria sa ihneď doplní!",
+        "focus": {
+          "x": 62,
+          "y": 90,
+          "scale": 1.55
+        },
+        "initial": [
+          {
+            "id": "sw",
+            "token": "shield-wall",
+            "at": "shield-wall-pos",
+            "size": 6.2
+          },
+          {
+            "id": "fp",
+            "token": "first-player",
+            "at": "first-player-pos",
+            "size": 5.6
+          },
+          {
+            "id": "vp_r",
+            "token": "disc-red",
+            "at": "vp-track",
+            "size": 4.2
+          },
+          {
+            "id": "vp_b",
+            "token": "disc-blue",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -3.2
+            },
+            "size": 4.2
+          },
+          {
+            "id": "vp_y",
+            "token": "disc-yellow",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -6.4
+            },
+            "size": 4.2
+          },
+          {
+            "id": "a_r1",
+            "token": "agent-red",
+            "at": "hagga-basin",
+            "size": 5.4
+          },
+          {
+            "id": "a_r2",
+            "token": "agent-red",
+            "at": "sardaukar",
+            "size": 5.4
+          },
+          {
+            "id": "a_b1",
+            "token": "agent-blue",
+            "at": "fremkit",
+            "size": 5.4
+          },
+          {
+            "id": "a_y1",
+            "token": "agent-yellow",
+            "at": "arrakeen",
+            "size": 5.4
+          },
+          {
+            "id": "tr1",
+            "token": "troop-cube-red",
+            "at": "conflict-zone",
+            "size": 4.0
+          },
+          {
+            "id": "tb1",
+            "token": "troop-cube-blue",
+            "at": "garrison-2",
+            "size": 4.0
+          },
+          {
+            "id": "ty1",
+            "token": "troop-cube-yellow",
+            "at": "conflict-zone-2",
+            "size": 4.0
+          },
+          {
+            "id": "inf_bf",
+            "token": "troop-cube-blue",
+            "at": "faction-fremen-up",
+            "size": 4.0
+          },
+          {
+            "id": "inf_re",
+            "token": "troop-cube-red",
+            "at": "faction-emperor-up",
+            "size": 4.0
+          },
+          {
+            "id": "tr2",
+            "token": "troop-cube-red",
+            "at": "conflict-zone-3",
+            "size": 4.0
+          },
+          {
+            "id": "a_b2",
+            "token": "agent-blue",
+            "at": "gather-support",
+            "size": 5.4
+          },
+          {
+            "id": "spy_y",
+            "token": "spy-yellow",
+            "at": "spy-post-cities",
+            "size": 4.8
+          },
+          {
+            "id": "a_y2",
+            "token": "agent-yellow",
+            "at": "imperial-basin",
+            "size": 5.4
+          },
+          {
+            "id": "ty2",
+            "token": "troop-cube-yellow",
+            "at": {
+              "anchor": "conflict-zone-2",
+              "dx": 3.2,
+              "dy": 0
+            },
+            "size": 4.0
+          }
+        ],
+        "steps": [
+          {
+            "action": "spawn",
+            "id": "cm_y",
+            "token": "combat-marker-yellow",
+            "at": "combat-track",
+            "size": 4.6,
+            "badge": "Rival: 4",
+            "duration": 650
+          },
+          {
+            "action": "spawn",
+            "id": "cm_r",
+            "token": "combat-marker-red",
+            "at": "combat-track",
+            "size": 4.6,
+            "duration": 350
+          },
+          {
+            "action": "move",
+            "id": "cm_r",
+            "to": "combat-track-high",
+            "badge": "Červený: 7!",
+            "duration": 950
+          }
+        ]
+      }
+    },
+    {
+      "id": "r1-p3",
+      "round": 1,
+      "phase": "Fáza 3 · Konflikt",
+      "actor": "red",
+      "title": "Vyhodnotenie 1. Konfliktu: Červený vyhráva 1★!",
+      "explanation": "Červený (sila 7) víťazí v Konflikte „Skirmish“ a posúva svoj disk skóre na 1 Víťazný bod ★! Rival (sila 4) berie 2. miesto (1 Voda). Všetci vojaci z Konfliktu sa vracajú do zásob a Bojová stupnica sa vynuluje.",
+      "ruleNote": "Karta Skirmish má symbol Crysknife — Červený si ju položí k sebe; za zhodu 2 rovnakých symbolov neskôr získa bonus +1★!",
+      "featuredCards": [
+        "conflict-1"
+      ],
+      "state": {
+        "round": 1,
+        "phase": "Fáza 3 · Konflikt",
+        "firstPlayer": "red",
+        "activeConflict": "conflict-1",
+        "conflictDeck": [
+          "conflict-2"
+        ],
+        "imperiumRow": [
+          "imp-sardaukar",
+          "imp-spymaster",
+          "imp-harvester",
+          "imp-maula",
+          "imp-bg-op"
+        ],
+        "imperiumDeck": [],
+        "intrigueDeck": [
+          "int-call",
+          "int-cunning",
+          "int-weakness"
+        ],
+        "houseHagalDeck": [
+          "Heighliner (+1 Vplyv Gilda, +2 vojaci)"
+        ],
+        "houseHagalDiscard": [
+          "Arrakeen (+1 vojak do Konfliktu)",
+          "Sardaukar (+1 Vplyv Cisár, +1 vojak) (obsadené → preskočené)",
+          "Place Spy (Pozorovací post) → Imperial Basin (+1 Korenie, +1 vojak)"
+        ],
+        "players": {
+          "red": {
+            "name": "Červený (Gurney)",
+            "leader": "leader-gurney",
+            "vp": 1,
+            "water": 0,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 4,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 0,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 1,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [
+              "Convincing Argument",
+              "Dagger",
+              "Signet Ring"
+            ],
+            "deck": [
+              "Reconnaissance",
+              "Seek Allies",
+              "Dune, the Desert Planet",
+              "Convincing Argument",
+              "Dagger"
+            ],
+            "playArea": [
+              "Dune, the Desert Planet",
+              "Diplomacy"
+            ],
+            "discard": [
+              "Fedaykin Stilltent"
+            ],
+            "intrigues": []
+          },
+          "blue": {
+            "name": "Modrý (Irulan)",
+            "leader": "leader-irulan",
+            "vp": 0,
+            "water": 1,
+            "solari": 0,
+            "spice": 2,
+            "garrison": 5,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 0,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 1
+            },
+            "hand": [
+              "Reconnaissance",
+              "Convincing Argument",
+              "Dune, the Desert Planet"
+            ],
+            "deck": [
+              "Diplomacy",
+              "Convincing Argument",
+              "Dune, the Desert Planet",
+              "Dagger"
+            ],
+            "playArea": [
+              "Signet Ring"
+            ],
+            "discard": [
+              "Reliable Informant",
+              "Desert Survival"
+            ],
+            "intrigues": []
+          },
+          "yellow": {
+            "name": "Rival (House Hagal)",
+            "leader": "leader-amber",
+            "vp": 0,
+            "water": 1,
+            "solari": 0,
+            "spice": 1,
+            "garrison": 1,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 0,
+            "spiesOnBoard": 1,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [],
+            "deck": [],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          }
+        }
+      },
+      "animation": {
+        "title": "Krok 10: Vyhodnotenie 1. Konfliktu: Červený vyhráva 1★!",
+        "caption": "Červený (sila 7) víťazí v Konflikte „Skirmish“ a posúva svoj disk skóre na 1 Víťazný bod ★! Rival (sila 4) berie 2. miesto (1 Voda). Všetci vojaci z Konfliktu sa vracajú do zásob a Bojová stupnica sa vynuluje.",
+        "focus": null,
+        "initial": [
+          {
+            "id": "sw",
+            "token": "shield-wall",
+            "at": "shield-wall-pos",
+            "size": 6.2
+          },
+          {
+            "id": "fp",
+            "token": "first-player",
+            "at": "first-player-pos",
+            "size": 5.6
+          },
+          {
+            "id": "vp_r",
+            "token": "disc-red",
+            "at": "vp-track",
+            "size": 4.2
+          },
+          {
+            "id": "vp_b",
+            "token": "disc-blue",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -3.2
+            },
+            "size": 4.2
+          },
+          {
+            "id": "vp_y",
+            "token": "disc-yellow",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -6.4
+            },
+            "size": 4.2
+          },
+          {
+            "id": "a_r1",
+            "token": "agent-red",
+            "at": "hagga-basin",
+            "size": 5.4
+          },
+          {
+            "id": "a_r2",
+            "token": "agent-red",
+            "at": "sardaukar",
+            "size": 5.4
+          },
+          {
+            "id": "a_b1",
+            "token": "agent-blue",
+            "at": "fremkit",
+            "size": 5.4
+          },
+          {
+            "id": "a_y1",
+            "token": "agent-yellow",
+            "at": "arrakeen",
+            "size": 5.4
+          },
+          {
+            "id": "tr1",
+            "token": "troop-cube-red",
+            "at": "conflict-zone",
+            "size": 4.0
+          },
+          {
+            "id": "tb1",
+            "token": "troop-cube-blue",
+            "at": "garrison-2",
+            "size": 4.0
+          },
+          {
+            "id": "ty1",
+            "token": "troop-cube-yellow",
+            "at": "conflict-zone-2",
+            "size": 4.0
+          },
+          {
+            "id": "inf_bf",
+            "token": "troop-cube-blue",
+            "at": "faction-fremen-up",
+            "size": 4.0
+          },
+          {
+            "id": "inf_re",
+            "token": "troop-cube-red",
+            "at": "faction-emperor-up",
+            "size": 4.0
+          },
+          {
+            "id": "tr2",
+            "token": "troop-cube-red",
+            "at": "conflict-zone-3",
+            "size": 4.0
+          },
+          {
+            "id": "a_b2",
+            "token": "agent-blue",
+            "at": "gather-support",
+            "size": 5.4
+          },
+          {
+            "id": "spy_y",
+            "token": "spy-yellow",
+            "at": "spy-post-cities",
+            "size": 4.8
+          },
+          {
+            "id": "a_y2",
+            "token": "agent-yellow",
+            "at": "imperial-basin",
+            "size": 5.4
+          },
+          {
+            "id": "ty2",
+            "token": "troop-cube-yellow",
+            "at": {
+              "anchor": "conflict-zone-2",
+              "dx": 3.2,
+              "dy": 0
+            },
+            "size": 4.0
+          },
+          {
+            "id": "cm_r",
+            "token": "combat-marker-red",
+            "at": "combat-track-high",
+            "size": 4.6
+          },
+          {
+            "id": "cm_y",
+            "token": "combat-marker-yellow",
+            "at": "combat-track",
+            "size": 4.6
+          }
+        ],
+        "steps": [
+          {
+            "action": "move",
+            "id": "vp_r",
+            "to": "vp-track-up",
+            "badge": "Červený: 1 ★!",
+            "duration": 950
+          },
+          {
+            "action": "remove",
+            "id": "tr1",
+            "to": "player-supply",
+            "duration": 450
+          },
+          {
+            "action": "remove",
+            "id": "tr2",
+            "to": "player-supply",
+            "duration": 450
+          },
+          {
+            "action": "remove",
+            "id": "ty1",
+            "to": "bank",
+            "duration": 450
+          },
+          {
+            "action": "remove",
+            "id": "ty2",
+            "to": "bank",
+            "duration": 450
+          },
+          {
+            "action": "remove",
+            "id": "cm_r",
+            "duration": 350
+          },
+          {
+            "action": "remove",
+            "id": "cm_y",
+            "duration": 350
+          }
+        ]
+      }
+    },
+    {
+      "id": "r1-p45",
+      "round": 1,
+      "phase": "Fáza 4 & 5 · Tvůrci a Upratovanie",
+      "actor": "setup",
+      "title": "Koniec 1. kola: +1 Korenie na Deep Desert, stiahnutie Agentov, 1. hráč → Modrý",
+      "explanation": "Fáza 4 (Tvůrci): Hagga Basin a Imperial Basin boli obsadené, takže +1 bonusové Korenie pribudne iba na prázdny Deep Desert. Fáza 5 (Recall): Všetci Agenti sa vrátia domov, zahrané karty idú na odhadzovací balíček a Žetón 1. hráča prechádza na Modrého!",
+      "ruleNote": "Pozor: Žltý Špión Rivala na Pozorovacom poste pri Arrakeene ZOSTÁVA na doske aj do ďalšieho kola!",
+      "featuredCards": [
+        "loc-deep-desert"
+      ],
+      "state": {
+        "round": 1,
+        "phase": "Fáza 4 & 5 · Tvůrci a Upratovanie",
+        "firstPlayer": "blue",
+        "activeConflict": "conflict-1",
+        "conflictDeck": [
+          "conflict-2"
+        ],
+        "imperiumRow": [
+          "imp-sardaukar",
+          "imp-spymaster",
+          "imp-harvester",
+          "imp-maula",
+          "imp-bg-op"
+        ],
+        "imperiumDeck": [],
+        "intrigueDeck": [
+          "int-call",
+          "int-cunning",
+          "int-weakness"
+        ],
+        "houseHagalDeck": [
+          "Heighliner (+1 Vplyv Gilda, +2 vojaci)"
+        ],
+        "houseHagalDiscard": [
+          "Arrakeen (+1 vojak do Konfliktu)",
+          "Sardaukar (+1 Vplyv Cisár, +1 vojak) (obsadené → preskočené)",
+          "Place Spy (Pozorovací post) → Imperial Basin (+1 Korenie, +1 vojak)"
+        ],
+        "players": {
+          "red": {
+            "name": "Červený (Gurney)",
+            "leader": "leader-gurney",
+            "vp": 1,
+            "water": 0,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 4,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 2,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 1,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [],
+            "deck": [
+              "Reconnaissance",
+              "Seek Allies",
+              "Dune, the Desert Planet",
+              "Convincing Argument",
+              "Dagger"
+            ],
+            "playArea": [],
+            "discard": [
+              "Fedaykin Stilltent",
+              "Dune, the Desert Planet",
+              "Diplomacy",
+              "Convincing Argument",
+              "Dagger",
+              "Signet Ring"
+            ],
+            "intrigues": []
+          },
+          "blue": {
+            "name": "Modrý (Irulan)",
+            "leader": "leader-irulan",
+            "vp": 0,
+            "water": 1,
+            "solari": 0,
+            "spice": 2,
+            "garrison": 5,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 2,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 1
+            },
+            "hand": [],
+            "deck": [
+              "Diplomacy",
+              "Convincing Argument",
+              "Dune, the Desert Planet",
+              "Dagger"
+            ],
+            "playArea": [],
+            "discard": [
+              "Reliable Informant",
+              "Desert Survival",
+              "Signet Ring",
+              "Reconnaissance",
+              "Convincing Argument",
+              "Dune, the Desert Planet"
+            ],
+            "intrigues": []
+          },
+          "yellow": {
+            "name": "Rival (House Hagal)",
+            "leader": "leader-amber",
+            "vp": 0,
+            "water": 1,
+            "solari": 0,
+            "spice": 1,
+            "garrison": 1,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 2,
+            "spiesOnBoard": 1,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [],
+            "deck": [],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          }
+        }
+      },
+      "animation": {
+        "title": "Krok 11: Koniec 1. kola: +1 Korenie na Deep Desert, stiahnutie Agentov, 1. hráč → Modrý",
+        "caption": "Fáza 4 (Tvůrci): Hagga Basin a Imperial Basin boli obsadené, takže +1 bonusové Korenie pribudne iba na prázdny Deep Desert. Fáza 5 (Recall): Všetci Agenti sa vrátia domov, zahrané karty idú na odhadzovací balíček a Žetón 1. hráča prechádza na Modrého!",
+        "focus": null,
+        "initial": [
+          {
+            "id": "sw",
+            "token": "shield-wall",
+            "at": "shield-wall-pos",
+            "size": 6.2
+          },
+          {
+            "id": "fp",
+            "token": "first-player",
+            "at": "first-player-pos",
+            "size": 5.6
+          },
+          {
+            "id": "vp_r",
+            "token": "disc-red",
+            "at": "vp-track-up",
+            "size": 4.2
+          },
+          {
+            "id": "vp_b",
+            "token": "disc-blue",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -3.2
+            },
+            "size": 4.2
+          },
+          {
+            "id": "vp_y",
+            "token": "disc-yellow",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -6.4
+            },
+            "size": 4.2
+          },
+          {
+            "id": "a_r1",
+            "token": "agent-red",
+            "at": "hagga-basin",
+            "size": 5.4
+          },
+          {
+            "id": "a_r2",
+            "token": "agent-red",
+            "at": "sardaukar",
+            "size": 5.4
+          },
+          {
+            "id": "a_b1",
+            "token": "agent-blue",
+            "at": "fremkit",
+            "size": 5.4
+          },
+          {
+            "id": "a_y1",
+            "token": "agent-yellow",
+            "at": "arrakeen",
+            "size": 5.4
+          },
+          {
+            "id": "tb1",
+            "token": "troop-cube-blue",
+            "at": "garrison-2",
+            "size": 4.0
+          },
+          {
+            "id": "inf_bf",
+            "token": "troop-cube-blue",
+            "at": "faction-fremen-up",
+            "size": 4.0
+          },
+          {
+            "id": "inf_re",
+            "token": "troop-cube-red",
+            "at": "faction-emperor-up",
+            "size": 4.0
+          },
+          {
+            "id": "a_b2",
+            "token": "agent-blue",
+            "at": "gather-support",
+            "size": 5.4
+          },
+          {
+            "id": "spy_y",
+            "token": "spy-yellow",
+            "at": "spy-post-cities",
+            "size": 4.8
+          },
+          {
+            "id": "a_y2",
+            "token": "agent-yellow",
+            "at": "imperial-basin",
+            "size": 5.4
+          }
+        ],
+        "steps": [
+          {
+            "action": "spawn",
+            "id": "mk_dd",
+            "token": "spice-1",
+            "at": "deep-desert",
+            "size": 4.6,
+            "badge": "+1 bonus Korenie",
+            "duration": 800
+          },
+          {
+            "action": "move",
+            "id": "a_r1",
+            "to": "player-supply",
+            "duration": 650
+          },
+          {
+            "action": "move",
+            "id": "a_r2",
+            "to": "player-supply-2",
+            "duration": 600
+          },
+          {
+            "action": "move",
+            "id": "a_b1",
+            "to": {
+              "anchor": "player-supply",
+              "dx": 14,
+              "dy": 0
+            },
+            "duration": 600
+          },
+          {
+            "action": "remove",
+            "id": "a_b2",
+            "to": "player-supply-2",
+            "duration": 500
+          },
+          {
+            "action": "move",
+            "id": "a_y1",
+            "to": "bank",
+            "duration": 550
+          },
+          {
+            "action": "remove",
+            "id": "a_y2",
+            "to": "bank",
+            "duration": 450
+          },
+          {
+            "action": "move",
+            "id": "fp",
+            "to": {
+              "anchor": "first-player-pos",
+              "dx": 14,
+              "dy": 0
+            },
+            "badge": "1. hráč: Modrý!",
+            "duration": 850
+          }
+        ]
+      }
+    },
+    {
+      "id": "r2-p1",
+      "round": 2,
+      "phase": "Fáza 1 · Začiatok 2. kola",
+      "actor": "setup",
+      "title": "2. kolo — Konflikt II (Siege Of Arrakeen) a premiešanie balíčka Modrého!",
+      "explanation": "Otočíme 2. Konflikt: „Siege Of Arrakeen“ (1. miesto: 1★ + Kontrola Arrakeenu!). Červený potiahne presných 5 zvyšných kariet. Modrý mal v balíčku už len 4 karty (keďže v 1. kole potiahol kartu na Fremkite) — takže zamieša svoj odhadzovací balíček aj s novokúpenými kartami a potiahne 5. kartu!",
+      "ruleNote": "Toto je jadro deck-buildingu: Modrý si už v 2. kole prvýkrát potiahne svoju novokúpenú kartu „Desert Survival“!",
+      "featuredCards": [
+        "conflict-2",
+        "imp-desert-surv"
+      ],
+      "state": {
+        "round": 2,
+        "phase": "Fáza 1 · Začiatok 2. kola",
+        "firstPlayer": "blue",
+        "activeConflict": "conflict-2",
+        "conflictDeck": [],
+        "imperiumRow": [
+          "imp-sardaukar",
+          "imp-spymaster",
+          "imp-harvester",
+          "imp-maula",
+          "imp-bg-op"
+        ],
+        "imperiumDeck": [],
+        "intrigueDeck": [
+          "int-call",
+          "int-cunning",
+          "int-weakness"
+        ],
+        "houseHagalDeck": [
+          "Heighliner (+1 Vplyv Gilda, +2 vojaci)"
+        ],
+        "houseHagalDiscard": [
+          "Arrakeen (+1 vojak do Konfliktu)",
+          "Sardaukar (+1 Vplyv Cisár, +1 vojak) (obsadené → preskočené)",
+          "Place Spy (Pozorovací post) → Imperial Basin (+1 Korenie, +1 vojak)"
+        ],
+        "players": {
+          "red": {
+            "name": "Červený (Gurney)",
+            "leader": "leader-gurney",
+            "vp": 1,
+            "water": 0,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 4,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 2,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 1,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [
+              "Reconnaissance",
+              "Seek Allies",
+              "Dune, the Desert Planet",
+              "Convincing Argument",
+              "Dagger"
+            ],
+            "deck": [],
+            "playArea": [],
+            "discard": [
+              "Fedaykin Stilltent",
+              "Dune, the Desert Planet",
+              "Diplomacy",
+              "Convincing Argument",
+              "Dagger",
+              "Signet Ring"
+            ],
+            "intrigues": []
+          },
+          "blue": {
+            "name": "Modrý (Irulan)",
+            "leader": "leader-irulan",
+            "vp": 0,
+            "water": 1,
+            "solari": 0,
+            "spice": 2,
+            "garrison": 5,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 2,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 1
+            },
+            "hand": [
+              "Diplomacy",
+              "Convincing Argument",
+              "Dune, the Desert Planet",
+              "Dagger",
+              "Dune, the Desert Planet"
+            ],
+            "deck": [
+              "Convincing Argument",
+              "Reconnaissance",
+              "Signet Ring",
+              "Desert Survival",
+              "Reliable Informant"
+            ],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          },
+          "yellow": {
+            "name": "Rival (House Hagal)",
+            "leader": "leader-amber",
+            "vp": 0,
+            "water": 1,
+            "solari": 0,
+            "spice": 1,
+            "garrison": 1,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 2,
+            "spiesOnBoard": 1,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [],
+            "deck": [],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          }
+        }
+      },
+      "animation": {
+        "title": "Krok 12: 2. kolo — Konflikt II (Siege Of Arrakeen) a premiešanie balíčka Modrého!",
+        "caption": "Otočíme 2. Konflikt: „Siege Of Arrakeen“ (1. miesto: 1★ + Kontrola Arrakeenu!). Červený potiahne presných 5 zvyšných kariet. Modrý mal v balíčku už len 4 karty (keďže v 1. kole potiahol kartu na Fremkite) — takže zamieša svoj odhadzovací balíček aj s novokúpenými kartami a potiahne 5. kartu!",
+        "focus": {
+          "x": 72,
+          "y": 54,
+          "scale": 1.3
+        },
+        "initial": [
+          {
+            "id": "sw",
+            "token": "shield-wall",
+            "at": "shield-wall-pos",
+            "size": 6.2
+          },
+          {
+            "id": "fp",
+            "token": "first-player",
+            "at": {
+              "anchor": "first-player-pos",
+              "dx": 14,
+              "dy": 0
+            },
+            "size": 5.6
+          },
+          {
+            "id": "vp_r",
+            "token": "disc-red",
+            "at": "vp-track-up",
+            "size": 4.2
+          },
+          {
+            "id": "vp_b",
+            "token": "disc-blue",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -3.2
+            },
+            "size": 4.2
+          },
+          {
+            "id": "vp_y",
+            "token": "disc-yellow",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -6.4
+            },
+            "size": 4.2
+          },
+          {
+            "id": "a_r1",
+            "token": "agent-red",
+            "at": "player-supply",
+            "size": 5.4
+          },
+          {
+            "id": "a_r2",
+            "token": "agent-red",
+            "at": "player-supply-2",
+            "size": 5.4
+          },
+          {
+            "id": "a_b1",
+            "token": "agent-blue",
+            "at": {
+              "anchor": "player-supply",
+              "dx": 14,
+              "dy": 0
+            },
+            "size": 5.4
+          },
+          {
+            "id": "a_y1",
+            "token": "agent-yellow",
+            "at": "bank",
+            "size": 5.4
+          },
+          {
+            "id": "tb1",
+            "token": "troop-cube-blue",
+            "at": "garrison-2",
+            "size": 4.0
+          },
+          {
+            "id": "inf_bf",
+            "token": "troop-cube-blue",
+            "at": "faction-fremen-up",
+            "size": 4.0
+          },
+          {
+            "id": "inf_re",
+            "token": "troop-cube-red",
+            "at": "faction-emperor-up",
+            "size": 4.0
+          },
+          {
+            "id": "spy_y",
+            "token": "spy-yellow",
+            "at": "spy-post-cities",
+            "size": 4.8
+          },
+          {
+            "id": "mk_dd",
+            "token": "spice-1",
+            "at": "deep-desert",
+            "size": 4.6
+          }
+        ],
+        "steps": [
+          {
+            "action": "highlight",
+            "at": "conflict-zone",
+            "badge": "Konflikt II: Siege Of Arrakeen",
+            "duration": 950
+          },
+          {
+            "action": "highlight",
+            "at": "arrakeen",
+            "badge": "Boj o kontrolu Arrakeenu!",
+            "duration": 950
+          }
+        ]
+      }
+    },
+    {
+      "id": "r2-t1-blue",
+      "round": 2,
+      "phase": "Fáza 2 · Ťah Agenta",
+      "actor": "blue",
+      "title": "Modrý (1. hráč): Diplomacy → Espionage (−1 Korenie, +1 Špión, +1 karta)",
+      "explanation": "Modrý začína 2. kolo! Zahrá „Diplomacy“, zaplatí 1 Korenie a ide na Espionage (Bene Gesserit). Získa +1 Vplyv u Bene Gesserit, potiahne 1 kartu a nasadí modrého Špióna na Pozorovací post pri púšti!",
+      "ruleNote": "Špión na Pozorovacom poste umožní Modrému nabudúce infiltrovať obsadené políčko alebo pri stiahnutí získať kartu.",
+      "featuredCards": [
+        "loc-espionage"
+      ],
+      "state": {
+        "round": 2,
+        "phase": "Fáza 2 · Ťahy hráčov (2. kolo)",
+        "firstPlayer": "blue",
+        "activeConflict": "conflict-2",
+        "conflictDeck": [],
+        "imperiumRow": [
+          "imp-sardaukar",
+          "imp-spymaster",
+          "imp-harvester",
+          "imp-maula",
+          "imp-bg-op"
+        ],
+        "imperiumDeck": [],
+        "intrigueDeck": [
+          "int-call",
+          "int-cunning",
+          "int-weakness"
+        ],
+        "houseHagalDeck": [
+          "Heighliner (+1 Vplyv Gilda, +2 vojaci)"
+        ],
+        "houseHagalDiscard": [
+          "Arrakeen (+1 vojak do Konfliktu)",
+          "Sardaukar (+1 Vplyv Cisár, +1 vojak) (obsadené → preskočené)",
+          "Place Spy (Pozorovací post) → Imperial Basin (+1 Korenie, +1 vojak)"
+        ],
+        "players": {
+          "red": {
+            "name": "Červený (Gurney)",
+            "leader": "leader-gurney",
+            "vp": 1,
+            "water": 0,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 4,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 2,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 1,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [
+              "Reconnaissance",
+              "Seek Allies",
+              "Dune, the Desert Planet",
+              "Convincing Argument",
+              "Dagger"
+            ],
+            "deck": [],
+            "playArea": [],
+            "discard": [
+              "Fedaykin Stilltent",
+              "Dune, the Desert Planet",
+              "Diplomacy",
+              "Convincing Argument",
+              "Dagger",
+              "Signet Ring"
+            ],
+            "intrigues": []
+          },
+          "blue": {
+            "name": "Modrý (Irulan)",
+            "leader": "leader-irulan",
+            "vp": 0,
+            "water": 1,
+            "solari": 0,
+            "spice": 1,
+            "garrison": 5,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 1,
+            "spiesOnBoard": 1,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 1,
+              "fremen": 1
+            },
+            "hand": [
+              "Convincing Argument",
+              "Dune, the Desert Planet",
+              "Dagger",
+              "Dune, the Desert Planet",
+              "Convincing Argument"
+            ],
+            "deck": [
+              "Reconnaissance",
+              "Signet Ring",
+              "Desert Survival",
+              "Reliable Informant"
+            ],
+            "playArea": [
+              "Diplomacy"
+            ],
+            "discard": [],
+            "intrigues": []
+          },
+          "yellow": {
+            "name": "Rival (House Hagal)",
+            "leader": "leader-amber",
+            "vp": 0,
+            "water": 1,
+            "solari": 0,
+            "spice": 1,
+            "garrison": 1,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 2,
+            "spiesOnBoard": 1,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [],
+            "deck": [],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          }
+        }
+      },
+      "animation": {
+        "title": "Krok 13: Modrý (1. hráč): Diplomacy → Espionage (−1 Korenie, +1 Špión, +1 karta)",
+        "caption": "Modrý začína 2. kolo! Zahrá „Diplomacy“, zaplatí 1 Korenie a ide na Espionage (Bene Gesserit). Získa +1 Vplyv u Bene Gesserit, potiahne 1 kartu a nasadí modrého Špióna na Pozorovací post pri púšti!",
+        "focus": {
+          "x": 32,
+          "y": 58,
+          "scale": 1.45
+        },
+        "initial": [
+          {
+            "id": "sw",
+            "token": "shield-wall",
+            "at": "shield-wall-pos",
+            "size": 6.2
+          },
+          {
+            "id": "fp",
+            "token": "first-player",
+            "at": {
+              "anchor": "first-player-pos",
+              "dx": 14,
+              "dy": 0
+            },
+            "size": 5.6
+          },
+          {
+            "id": "vp_r",
+            "token": "disc-red",
+            "at": "vp-track-up",
+            "size": 4.2
+          },
+          {
+            "id": "vp_b",
+            "token": "disc-blue",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -3.2
+            },
+            "size": 4.2
+          },
+          {
+            "id": "vp_y",
+            "token": "disc-yellow",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -6.4
+            },
+            "size": 4.2
+          },
+          {
+            "id": "a_r1",
+            "token": "agent-red",
+            "at": "player-supply",
+            "size": 5.4
+          },
+          {
+            "id": "a_r2",
+            "token": "agent-red",
+            "at": "player-supply-2",
+            "size": 5.4
+          },
+          {
+            "id": "a_b1",
+            "token": "agent-blue",
+            "at": {
+              "anchor": "player-supply",
+              "dx": 14,
+              "dy": 0
+            },
+            "size": 5.4
+          },
+          {
+            "id": "a_y1",
+            "token": "agent-yellow",
+            "at": "bank",
+            "size": 5.4
+          },
+          {
+            "id": "tb1",
+            "token": "troop-cube-blue",
+            "at": "garrison-2",
+            "size": 4.0
+          },
+          {
+            "id": "inf_bf",
+            "token": "troop-cube-blue",
+            "at": "faction-fremen-up",
+            "size": 4.0
+          },
+          {
+            "id": "inf_re",
+            "token": "troop-cube-red",
+            "at": "faction-emperor-up",
+            "size": 4.0
+          },
+          {
+            "id": "spy_y",
+            "token": "spy-yellow",
+            "at": "spy-post-cities",
+            "size": 4.8
+          },
+          {
+            "id": "mk_dd",
+            "token": "spice-1",
+            "at": "deep-desert",
+            "size": 4.6
+          }
+        ],
+        "steps": [
+          {
+            "action": "move",
+            "id": "a_b1",
+            "to": "espionage",
+            "badge": "Espionage (−1 Korenie)",
+            "duration": 950
+          },
+          {
+            "action": "spawn",
+            "id": "inf_bbg",
+            "token": "troop-cube-blue",
+            "at": "faction-bg",
+            "size": 4.0,
+            "duration": 300
+          },
+          {
+            "action": "move",
+            "id": "inf_bbg",
+            "to": "faction-bg-up",
+            "badge": "+1 Vplyv BG",
+            "duration": 750
+          },
+          {
+            "action": "move",
+            "id": "spy_b",
+            "token": "spy-blue",
+            "from": "player-supply-2",
+            "to": "spy-post-hagga",
+            "size": 4.8,
+            "badge": "Špión nasadený!",
+            "duration": 900
+          }
+        ]
+      }
+    },
+    {
+      "id": "r2-t1-rival",
+      "round": 2,
+      "phase": "Fáza 2 · Ťah Rivala",
+      "actor": "yellow",
+      "title": "Rival (House Hagal): Heighliner (+1 Vplyv Gilda, +2 vojaci do Konfliktu)",
+      "explanation": "Rival otočí „Heighliner“! Položí Agenta na Heighliner, získa +1 Vplyv u Kozmickej Gildy a nasadí rovno 2 vojakov do boja o Arrakeen (sila 4).",
+      "ruleNote": "Heighliner patrí medzi najsilnejšie bojové karty v balíčku House Hagal — Rival hneď vytvára silný tlak v Konflikte.",
+      "featuredCards": [
+        "leader-amber"
+      ],
+      "state": {
+        "round": 2,
+        "phase": "Fáza 2 · Ťahy hráčov (2. kolo)",
+        "firstPlayer": "blue",
+        "activeConflict": "conflict-2",
+        "conflictDeck": [],
+        "imperiumRow": [
+          "imp-sardaukar",
+          "imp-spymaster",
+          "imp-harvester",
+          "imp-maula",
+          "imp-bg-op"
+        ],
+        "imperiumDeck": [],
+        "intrigueDeck": [
+          "int-call",
+          "int-cunning",
+          "int-weakness"
+        ],
+        "houseHagalDeck": [],
+        "houseHagalDiscard": [
+          "Arrakeen (+1 vojak do Konfliktu)",
+          "Sardaukar (+1 Vplyv Cisár, +1 vojak) (obsadené → preskočené)",
+          "Place Spy (Pozorovací post) → Imperial Basin (+1 Korenie, +1 vojak)",
+          "Heighliner (+1 Vplyv Gilda, +2 vojaci)"
+        ],
+        "players": {
+          "red": {
+            "name": "Červený (Gurney)",
+            "leader": "leader-gurney",
+            "vp": 1,
+            "water": 0,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 4,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 2,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 1,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [
+              "Reconnaissance",
+              "Seek Allies",
+              "Dune, the Desert Planet",
+              "Convincing Argument",
+              "Dagger"
+            ],
+            "deck": [],
+            "playArea": [],
+            "discard": [
+              "Fedaykin Stilltent",
+              "Dune, the Desert Planet",
+              "Diplomacy",
+              "Convincing Argument",
+              "Dagger",
+              "Signet Ring"
+            ],
+            "intrigues": []
+          },
+          "blue": {
+            "name": "Modrý (Irulan)",
+            "leader": "leader-irulan",
+            "vp": 0,
+            "water": 1,
+            "solari": 0,
+            "spice": 1,
+            "garrison": 5,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 1,
+            "spiesOnBoard": 1,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 1,
+              "fremen": 1
+            },
+            "hand": [
+              "Convincing Argument",
+              "Dune, the Desert Planet",
+              "Dagger",
+              "Dune, the Desert Planet",
+              "Convincing Argument"
+            ],
+            "deck": [
+              "Reconnaissance",
+              "Signet Ring",
+              "Desert Survival",
+              "Reliable Informant"
+            ],
+            "playArea": [
+              "Diplomacy"
+            ],
+            "discard": [],
+            "intrigues": []
+          },
+          "yellow": {
+            "name": "Rival (House Hagal)",
+            "leader": "leader-amber",
+            "vp": 0,
+            "water": 1,
+            "solari": 0,
+            "spice": 1,
+            "garrison": 1,
+            "conflict": 2,
+            "worms": 0,
+            "combatStrength": 4,
+            "agentsLeft": 1,
+            "spiesOnBoard": 1,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 1,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [],
+            "deck": [],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          }
+        }
+      },
+      "animation": {
+        "title": "Krok 14: Rival (House Hagal): Heighliner (+1 Vplyv Gilda, +2 vojaci do Konfliktu)",
+        "caption": "Rival otočí „Heighliner“! Položí Agenta na Heighliner, získa +1 Vplyv u Kozmickej Gildy a nasadí rovno 2 vojakov do boja o Arrakeen (sila 4).",
+        "focus": {
+          "x": 36,
+          "y": 56,
+          "scale": 1.3
+        },
+        "initial": [
+          {
+            "id": "sw",
+            "token": "shield-wall",
+            "at": "shield-wall-pos",
+            "size": 6.2
+          },
+          {
+            "id": "fp",
+            "token": "first-player",
+            "at": {
+              "anchor": "first-player-pos",
+              "dx": 14,
+              "dy": 0
+            },
+            "size": 5.6
+          },
+          {
+            "id": "vp_r",
+            "token": "disc-red",
+            "at": "vp-track-up",
+            "size": 4.2
+          },
+          {
+            "id": "vp_b",
+            "token": "disc-blue",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -3.2
+            },
+            "size": 4.2
+          },
+          {
+            "id": "vp_y",
+            "token": "disc-yellow",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -6.4
+            },
+            "size": 4.2
+          },
+          {
+            "id": "a_r1",
+            "token": "agent-red",
+            "at": "player-supply",
+            "size": 5.4
+          },
+          {
+            "id": "a_r2",
+            "token": "agent-red",
+            "at": "player-supply-2",
+            "size": 5.4
+          },
+          {
+            "id": "a_b1",
+            "token": "agent-blue",
+            "at": "espionage",
+            "size": 5.4
+          },
+          {
+            "id": "a_y1",
+            "token": "agent-yellow",
+            "at": "bank",
+            "size": 5.4
+          },
+          {
+            "id": "tb1",
+            "token": "troop-cube-blue",
+            "at": "garrison-2",
+            "size": 4.0
+          },
+          {
+            "id": "inf_bf",
+            "token": "troop-cube-blue",
+            "at": "faction-fremen-up",
+            "size": 4.0
+          },
+          {
+            "id": "inf_re",
+            "token": "troop-cube-red",
+            "at": "faction-emperor-up",
+            "size": 4.0
+          },
+          {
+            "id": "spy_y",
+            "token": "spy-yellow",
+            "at": "spy-post-cities",
+            "size": 4.8
+          },
+          {
+            "id": "mk_dd",
+            "token": "spice-1",
+            "at": "deep-desert",
+            "size": 4.6
+          },
+          {
+            "id": "inf_bbg",
+            "token": "troop-cube-blue",
+            "at": "faction-bg-up",
+            "size": 4.0
+          },
+          {
+            "id": "spy_b",
+            "token": "spy-blue",
+            "at": "spy-post-hagga",
+            "size": 4.8
+          }
+        ],
+        "steps": [
+          {
+            "action": "move",
+            "id": "a_y1",
+            "to": "heighliner",
+            "badge": "Heighliner",
+            "duration": 900
+          },
+          {
+            "action": "spawn",
+            "id": "inf_yg",
+            "token": "troop-cube-yellow",
+            "at": "faction-guild",
+            "size": 4.0,
+            "duration": 300
+          },
+          {
+            "action": "move",
+            "id": "inf_yg",
+            "to": "faction-guild-up",
+            "badge": "+1 Vplyv Gilda",
+            "duration": 750
+          },
+          {
+            "action": "spawn",
+            "id": "ty_r2a",
+            "token": "troop-cube-yellow",
+            "at": "heighliner",
+            "size": 4.0,
+            "duration": 300
+          },
+          {
+            "action": "move",
+            "id": "ty_r2a",
+            "to": "conflict-zone-2",
+            "badge": "Rival sila: 4",
+            "duration": 800
+          },
+          {
+            "action": "spawn",
+            "id": "ty_r2b",
+            "token": "troop-cube-yellow",
+            "at": {
+              "anchor": "conflict-zone-2",
+              "dx": 3.2,
+              "dy": 0
+            },
+            "size": 4.0,
+            "duration": 400
+          }
+        ]
+      }
+    },
+    {
+      "id": "r2-t1-red",
+      "round": 2,
+      "phase": "Fáza 2 · Ťah Agenta",
+      "actor": "red",
+      "title": "Červený: Reconnaissance → Arrakeen (+1 vojak, +1 karta → zamiešanie balíčka!)",
+      "explanation": "Červený zahrá „Reconnaissance“ (ikona Mesta) a pošle Agenta na Arrakeen. Naverbuje 1 vojaka (+2 z Posádky → 3 vojaci v Konflikte = sila 6!) a potiahne 1 kartu — keďže mal balíček prázdny, zamieša svoj odhadzovací balíček aj s novou kartou „Fedaykin Stilltent“!",
+      "ruleNote": "Pravidlo zamiešania: Balíček sa zamieša presne v okamihu, keď potrebuješ potiahnuť kartu a dobierací balíček je prázdny.",
+      "featuredCards": [
+        "loc-arrakeen",
+        "imp-stilltent"
+      ],
+      "state": {
+        "round": 2,
+        "phase": "Fáza 2 · Ťahy hráčov (2. kolo)",
+        "firstPlayer": "blue",
+        "activeConflict": "conflict-2",
+        "conflictDeck": [],
+        "imperiumRow": [
+          "imp-sardaukar",
+          "imp-spymaster",
+          "imp-harvester",
+          "imp-maula",
+          "imp-bg-op"
+        ],
+        "imperiumDeck": [],
+        "intrigueDeck": [
+          "int-call",
+          "int-cunning",
+          "int-weakness"
+        ],
+        "houseHagalDeck": [],
+        "houseHagalDiscard": [
+          "Arrakeen (+1 vojak do Konfliktu)",
+          "Sardaukar (+1 Vplyv Cisár, +1 vojak) (obsadené → preskočené)",
+          "Place Spy (Pozorovací post) → Imperial Basin (+1 Korenie, +1 vojak)",
+          "Heighliner (+1 Vplyv Gilda, +2 vojaci)"
+        ],
+        "players": {
+          "red": {
+            "name": "Červený (Gurney)",
+            "leader": "leader-gurney",
+            "vp": 1,
+            "water": 0,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 2,
+            "conflict": 3,
+            "worms": 0,
+            "combatStrength": 6,
+            "agentsLeft": 1,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 1,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [
+              "Seek Allies",
+              "Dune, the Desert Planet",
+              "Convincing Argument",
+              "Dagger",
+              "Signet Ring"
+            ],
+            "deck": [
+              "Dagger",
+              "Convincing Argument",
+              "Diplomacy",
+              "Dune, the Desert Planet",
+              "Fedaykin Stilltent"
+            ],
+            "playArea": [
+              "Reconnaissance"
+            ],
+            "discard": [],
+            "intrigues": []
+          },
+          "blue": {
+            "name": "Modrý (Irulan)",
+            "leader": "leader-irulan",
+            "vp": 0,
+            "water": 1,
+            "solari": 0,
+            "spice": 1,
+            "garrison": 5,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 1,
+            "spiesOnBoard": 1,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 1,
+              "fremen": 1
+            },
+            "hand": [
+              "Convincing Argument",
+              "Dune, the Desert Planet",
+              "Dagger",
+              "Dune, the Desert Planet",
+              "Convincing Argument"
+            ],
+            "deck": [
+              "Reconnaissance",
+              "Signet Ring",
+              "Desert Survival",
+              "Reliable Informant"
+            ],
+            "playArea": [
+              "Diplomacy"
+            ],
+            "discard": [],
+            "intrigues": []
+          },
+          "yellow": {
+            "name": "Rival (House Hagal)",
+            "leader": "leader-amber",
+            "vp": 0,
+            "water": 1,
+            "solari": 0,
+            "spice": 1,
+            "garrison": 1,
+            "conflict": 2,
+            "worms": 0,
+            "combatStrength": 4,
+            "agentsLeft": 1,
+            "spiesOnBoard": 1,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 1,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [],
+            "deck": [],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          }
+        }
+      },
+      "animation": {
+        "title": "Krok 15: Červený: Reconnaissance → Arrakeen (+1 vojak, +1 karta → zamiešanie balíčka!)",
+        "caption": "Červený zahrá „Reconnaissance“ (ikona Mesta) a pošle Agenta na Arrakeen. Naverbuje 1 vojaka (+2 z Posádky → 3 vojaci v Konflikte = sila 6!) a potiahne 1 kartu — keďže mal balíček prázdny, zamieša svoj odhadzovací balíček aj s novou kartou „Fedaykin Stilltent“!",
+        "focus": {
+          "x": 68,
+          "y": 54,
+          "scale": 1.35
+        },
+        "initial": [
+          {
+            "id": "sw",
+            "token": "shield-wall",
+            "at": "shield-wall-pos",
+            "size": 6.2
+          },
+          {
+            "id": "fp",
+            "token": "first-player",
+            "at": {
+              "anchor": "first-player-pos",
+              "dx": 14,
+              "dy": 0
+            },
+            "size": 5.6
+          },
+          {
+            "id": "vp_r",
+            "token": "disc-red",
+            "at": "vp-track-up",
+            "size": 4.2
+          },
+          {
+            "id": "vp_b",
+            "token": "disc-blue",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -3.2
+            },
+            "size": 4.2
+          },
+          {
+            "id": "vp_y",
+            "token": "disc-yellow",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -6.4
+            },
+            "size": 4.2
+          },
+          {
+            "id": "a_r1",
+            "token": "agent-red",
+            "at": "player-supply",
+            "size": 5.4
+          },
+          {
+            "id": "a_r2",
+            "token": "agent-red",
+            "at": "player-supply-2",
+            "size": 5.4
+          },
+          {
+            "id": "a_b1",
+            "token": "agent-blue",
+            "at": "espionage",
+            "size": 5.4
+          },
+          {
+            "id": "a_y1",
+            "token": "agent-yellow",
+            "at": "heighliner",
+            "size": 5.4
+          },
+          {
+            "id": "tb1",
+            "token": "troop-cube-blue",
+            "at": "garrison-2",
+            "size": 4.0
+          },
+          {
+            "id": "inf_bf",
+            "token": "troop-cube-blue",
+            "at": "faction-fremen-up",
+            "size": 4.0
+          },
+          {
+            "id": "inf_re",
+            "token": "troop-cube-red",
+            "at": "faction-emperor-up",
+            "size": 4.0
+          },
+          {
+            "id": "spy_y",
+            "token": "spy-yellow",
+            "at": "spy-post-cities",
+            "size": 4.8
+          },
+          {
+            "id": "mk_dd",
+            "token": "spice-1",
+            "at": "deep-desert",
+            "size": 4.6
+          },
+          {
+            "id": "inf_bbg",
+            "token": "troop-cube-blue",
+            "at": "faction-bg-up",
+            "size": 4.0
+          },
+          {
+            "id": "spy_b",
+            "token": "spy-blue",
+            "at": "spy-post-hagga",
+            "size": 4.8
+          },
+          {
+            "id": "inf_yg",
+            "token": "troop-cube-yellow",
+            "at": "faction-guild-up",
+            "size": 4.0
+          },
+          {
+            "id": "ty_r2a",
+            "token": "troop-cube-yellow",
+            "at": "conflict-zone-2",
+            "size": 4.0
+          },
+          {
+            "id": "ty_r2b",
+            "token": "troop-cube-yellow",
+            "at": {
+              "anchor": "conflict-zone-2",
+              "dx": 3.2,
+              "dy": 0
+            },
+            "size": 4.0
+          }
+        ],
+        "steps": [
+          {
+            "action": "move",
+            "id": "a_r1",
+            "to": "arrakeen",
+            "badge": "Arrakeen (+1 karta)",
+            "duration": 950
+          },
+          {
+            "action": "spawn",
+            "id": "tr_r2a",
+            "token": "troop-cube-red",
+            "at": "arrakeen",
+            "size": 4.0,
+            "duration": 300
+          },
+          {
+            "action": "move",
+            "id": "tr_r2a",
+            "to": "conflict-zone",
+            "badge": "3 vojaci (sila 6)",
+            "duration": 850
+          },
+          {
+            "action": "spawn",
+            "id": "tr_r2b",
+            "token": "troop-cube-red",
+            "at": "conflict-zone-3",
+            "size": 4.0,
+            "duration": 400
+          }
+        ]
+      }
+    },
+    {
+      "id": "r2-t2-blue",
+      "round": 2,
+      "phase": "Fáza 2 · Ťah Agenta",
+      "actor": "blue",
+      "title": "Modrý: Desert Survival → Hagga Basin (−1 Voda, +2 Korenie, +2 vojaci do boja)",
+      "explanation": "Modrý zahrá svoju novokúpenú kartu „Desert Survival“ a pošle 2. Agenta na Hagga Basin! Zaplatí 1 Vodu, získa +2 Korenia a z Posádky nasadí 2 vojakov priamo do boja o Arrakeen (sila 4).",
+      "ruleNote": "Všetci traja hráči sú teraz zapojení do Konfliktu II: Červený (6), Modrý (4), Rival (4)!",
+      "featuredCards": [
+        "imp-desert-surv",
+        "loc-hagga"
+      ],
+      "state": {
+        "round": 2,
+        "phase": "Fáza 2 · Ťahy hráčov (2. kolo)",
+        "firstPlayer": "blue",
+        "activeConflict": "conflict-2",
+        "conflictDeck": [],
+        "imperiumRow": [
+          "imp-sardaukar",
+          "imp-spymaster",
+          "imp-harvester",
+          "imp-maula",
+          "imp-bg-op"
+        ],
+        "imperiumDeck": [],
+        "intrigueDeck": [
+          "int-call",
+          "int-cunning",
+          "int-weakness"
+        ],
+        "houseHagalDeck": [],
+        "houseHagalDiscard": [
+          "Arrakeen (+1 vojak do Konfliktu)",
+          "Sardaukar (+1 Vplyv Cisár, +1 vojak) (obsadené → preskočené)",
+          "Place Spy (Pozorovací post) → Imperial Basin (+1 Korenie, +1 vojak)",
+          "Heighliner (+1 Vplyv Gilda, +2 vojaci)"
+        ],
+        "players": {
+          "red": {
+            "name": "Červený (Gurney)",
+            "leader": "leader-gurney",
+            "vp": 1,
+            "water": 0,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 2,
+            "conflict": 3,
+            "worms": 0,
+            "combatStrength": 6,
+            "agentsLeft": 1,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 1,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [
+              "Seek Allies",
+              "Dune, the Desert Planet",
+              "Convincing Argument",
+              "Dagger",
+              "Signet Ring"
+            ],
+            "deck": [
+              "Dagger",
+              "Convincing Argument",
+              "Diplomacy",
+              "Dune, the Desert Planet",
+              "Fedaykin Stilltent"
+            ],
+            "playArea": [
+              "Reconnaissance"
+            ],
+            "discard": [],
+            "intrigues": []
+          },
+          "blue": {
+            "name": "Modrý (Irulan)",
+            "leader": "leader-irulan",
+            "vp": 0,
+            "water": 0,
+            "solari": 0,
+            "spice": 3,
+            "garrison": 3,
+            "conflict": 2,
+            "worms": 0,
+            "combatStrength": 4,
+            "agentsLeft": 0,
+            "spiesOnBoard": 1,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 1,
+              "fremen": 1
+            },
+            "hand": [
+              "Convincing Argument",
+              "Dune, the Desert Planet",
+              "Dagger",
+              "Dune, the Desert Planet",
+              "Convincing Argument"
+            ],
+            "deck": [
+              "Reconnaissance",
+              "Signet Ring",
+              "Desert Survival",
+              "Reliable Informant"
+            ],
+            "playArea": [
+              "Diplomacy",
+              "Desert Survival"
+            ],
+            "discard": [],
+            "intrigues": []
+          },
+          "yellow": {
+            "name": "Rival (House Hagal)",
+            "leader": "leader-amber",
+            "vp": 0,
+            "water": 1,
+            "solari": 0,
+            "spice": 1,
+            "garrison": 1,
+            "conflict": 2,
+            "worms": 0,
+            "combatStrength": 4,
+            "agentsLeft": 1,
+            "spiesOnBoard": 1,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 1,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [],
+            "deck": [],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          }
+        }
+      },
+      "animation": {
+        "title": "Krok 16: Modrý: Desert Survival → Hagga Basin (−1 Voda, +2 Korenie, +2 vojaci do boja)",
+        "caption": "Modrý zahrá svoju novokúpenú kartu „Desert Survival“ a pošle 2. Agenta na Hagga Basin! Zaplatí 1 Vodu, získa +2 Korenia a z Posádky nasadí 2 vojakov priamo do boja o Arrakeen (sila 4).",
+        "focus": {
+          "x": 58,
+          "y": 66,
+          "scale": 1.4
+        },
+        "initial": [
+          {
+            "id": "sw",
+            "token": "shield-wall",
+            "at": "shield-wall-pos",
+            "size": 6.2
+          },
+          {
+            "id": "fp",
+            "token": "first-player",
+            "at": {
+              "anchor": "first-player-pos",
+              "dx": 14,
+              "dy": 0
+            },
+            "size": 5.6
+          },
+          {
+            "id": "vp_r",
+            "token": "disc-red",
+            "at": "vp-track-up",
+            "size": 4.2
+          },
+          {
+            "id": "vp_b",
+            "token": "disc-blue",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -3.2
+            },
+            "size": 4.2
+          },
+          {
+            "id": "vp_y",
+            "token": "disc-yellow",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -6.4
+            },
+            "size": 4.2
+          },
+          {
+            "id": "a_r1",
+            "token": "agent-red",
+            "at": "arrakeen",
+            "size": 5.4
+          },
+          {
+            "id": "a_r2",
+            "token": "agent-red",
+            "at": "player-supply-2",
+            "size": 5.4
+          },
+          {
+            "id": "a_b1",
+            "token": "agent-blue",
+            "at": "espionage",
+            "size": 5.4
+          },
+          {
+            "id": "a_y1",
+            "token": "agent-yellow",
+            "at": "heighliner",
+            "size": 5.4
+          },
+          {
+            "id": "tb1",
+            "token": "troop-cube-blue",
+            "at": "garrison-2",
+            "size": 4.0
+          },
+          {
+            "id": "inf_bf",
+            "token": "troop-cube-blue",
+            "at": "faction-fremen-up",
+            "size": 4.0
+          },
+          {
+            "id": "inf_re",
+            "token": "troop-cube-red",
+            "at": "faction-emperor-up",
+            "size": 4.0
+          },
+          {
+            "id": "spy_y",
+            "token": "spy-yellow",
+            "at": "spy-post-cities",
+            "size": 4.8
+          },
+          {
+            "id": "mk_dd",
+            "token": "spice-1",
+            "at": "deep-desert",
+            "size": 4.6
+          },
+          {
+            "id": "inf_bbg",
+            "token": "troop-cube-blue",
+            "at": "faction-bg-up",
+            "size": 4.0
+          },
+          {
+            "id": "spy_b",
+            "token": "spy-blue",
+            "at": "spy-post-hagga",
+            "size": 4.8
+          },
+          {
+            "id": "inf_yg",
+            "token": "troop-cube-yellow",
+            "at": "faction-guild-up",
+            "size": 4.0
+          },
+          {
+            "id": "ty_r2a",
+            "token": "troop-cube-yellow",
+            "at": "conflict-zone-2",
+            "size": 4.0
+          },
+          {
+            "id": "ty_r2b",
+            "token": "troop-cube-yellow",
+            "at": {
+              "anchor": "conflict-zone-2",
+              "dx": 3.2,
+              "dy": 0
+            },
+            "size": 4.0
+          },
+          {
+            "id": "tr_r2a",
+            "token": "troop-cube-red",
+            "at": "conflict-zone",
+            "size": 4.0
+          },
+          {
+            "id": "tr_r2b",
+            "token": "troop-cube-red",
+            "at": "conflict-zone-3",
+            "size": 4.0
+          }
+        ],
+        "steps": [
+          {
+            "action": "move",
+            "id": "a_b2",
+            "token": "agent-blue",
+            "from": "player-supply-2",
+            "to": "hagga-basin",
+            "size": 5.4,
+            "badge": "Hagga Basin (+2 Korenie)",
+            "duration": 950
+          },
+          {
+            "action": "spawn",
+            "id": "tb_r2a",
+            "token": "troop-cube-blue",
+            "at": "garrison-2",
+            "size": 4.0,
+            "duration": 300
+          },
+          {
+            "action": "move",
+            "id": "tb_r2a",
+            "to": {
+              "anchor": "conflict-zone",
+              "dx": 0,
+              "dy": 4.2
+            },
+            "badge": "Modrý sila: 4",
+            "duration": 850
+          }
+        ]
+      }
+    },
+    {
+      "id": "r2-t2-rival",
+      "round": 2,
+      "phase": "Fáza 2 · Infiltrácia Rivala",
+      "actor": "yellow",
+      "title": "Rival sťahuje Špióna a INFILTRUJE obsadený Arrakeen!",
+      "explanation": "Rival otočí opäť „Arrakeen“. Políčko síce obsadil Červený, ale Rival mal pri Arrakeene žltého Špióna z 1. kola! Stiahne Špióna na Infiltráciu, položí 2. Agenta vedľa Červeného a pridá +1 vojaka do Konfliktu (Rival dorovnáva silu na 6!).",
+      "ruleNote": "Pravidlo Infiltrácie: Stiahnutím Špióna z priľahlého Pozorovacieho postu môžeš poslať Agenta aj na už obsadené políčko!",
+      "featuredCards": [
+        "loc-arrakeen"
+      ],
+      "state": {
+        "round": 2,
+        "phase": "Fáza 2 · Ťahy hráčov (2. kolo)",
+        "firstPlayer": "blue",
+        "activeConflict": "conflict-2",
+        "conflictDeck": [],
+        "imperiumRow": [
+          "imp-sardaukar",
+          "imp-spymaster",
+          "imp-harvester",
+          "imp-maula",
+          "imp-bg-op"
+        ],
+        "imperiumDeck": [],
+        "intrigueDeck": [
+          "int-call",
+          "int-cunning",
+          "int-weakness"
+        ],
+        "houseHagalDeck": [],
+        "houseHagalDiscard": [
+          "Arrakeen (+1 vojak do Konfliktu)",
+          "Sardaukar (+1 Vplyv Cisár, +1 vojak) (obsadené → preskočené)",
+          "Place Spy (Pozorovací post) → Imperial Basin (+1 Korenie, +1 vojak)",
+          "Heighliner (+1 Vplyv Gilda, +2 vojaci)"
+        ],
+        "players": {
+          "red": {
+            "name": "Červený (Gurney)",
+            "leader": "leader-gurney",
+            "vp": 1,
+            "water": 0,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 2,
+            "conflict": 3,
+            "worms": 0,
+            "combatStrength": 6,
+            "agentsLeft": 1,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 1,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [
+              "Seek Allies",
+              "Dune, the Desert Planet",
+              "Convincing Argument",
+              "Dagger",
+              "Signet Ring"
+            ],
+            "deck": [
+              "Dagger",
+              "Convincing Argument",
+              "Diplomacy",
+              "Dune, the Desert Planet",
+              "Fedaykin Stilltent"
+            ],
+            "playArea": [
+              "Reconnaissance"
+            ],
+            "discard": [],
+            "intrigues": []
+          },
+          "blue": {
+            "name": "Modrý (Irulan)",
+            "leader": "leader-irulan",
+            "vp": 0,
+            "water": 0,
+            "solari": 0,
+            "spice": 3,
+            "garrison": 3,
+            "conflict": 2,
+            "worms": 0,
+            "combatStrength": 4,
+            "agentsLeft": 0,
+            "spiesOnBoard": 1,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 1,
+              "fremen": 1
+            },
+            "hand": [
+              "Convincing Argument",
+              "Dune, the Desert Planet",
+              "Dagger",
+              "Dune, the Desert Planet",
+              "Convincing Argument"
+            ],
+            "deck": [
+              "Reconnaissance",
+              "Signet Ring",
+              "Desert Survival",
+              "Reliable Informant"
+            ],
+            "playArea": [
+              "Diplomacy",
+              "Desert Survival"
+            ],
+            "discard": [],
+            "intrigues": []
+          },
+          "yellow": {
+            "name": "Rival (House Hagal)",
+            "leader": "leader-amber",
+            "vp": 0,
+            "water": 1,
+            "solari": 0,
+            "spice": 1,
+            "garrison": 1,
+            "conflict": 3,
+            "worms": 0,
+            "combatStrength": 6,
+            "agentsLeft": 0,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 1,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [],
+            "deck": [],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          }
+        }
+      },
+      "animation": {
+        "title": "Krok 17: Rival sťahuje Špióna a INFILTRUJE obsadený Arrakeen!",
+        "caption": "Rival otočí opäť „Arrakeen“. Políčko síce obsadil Červený, ale Rival mal pri Arrakeene žltého Špióna z 1. kola! Stiahne Špióna na Infiltráciu, položí 2. Agenta vedľa Červeného a pridá +1 vojaka do Konfliktu (Rival dorovnáva silu na 6!).",
+        "focus": {
+          "x": 74,
+          "y": 46,
+          "scale": 1.45
+        },
+        "initial": [
+          {
+            "id": "sw",
+            "token": "shield-wall",
+            "at": "shield-wall-pos",
+            "size": 6.2
+          },
+          {
+            "id": "fp",
+            "token": "first-player",
+            "at": {
+              "anchor": "first-player-pos",
+              "dx": 14,
+              "dy": 0
+            },
+            "size": 5.6
+          },
+          {
+            "id": "vp_r",
+            "token": "disc-red",
+            "at": "vp-track-up",
+            "size": 4.2
+          },
+          {
+            "id": "vp_b",
+            "token": "disc-blue",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -3.2
+            },
+            "size": 4.2
+          },
+          {
+            "id": "vp_y",
+            "token": "disc-yellow",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -6.4
+            },
+            "size": 4.2
+          },
+          {
+            "id": "a_r1",
+            "token": "agent-red",
+            "at": "arrakeen",
+            "size": 5.4
+          },
+          {
+            "id": "a_r2",
+            "token": "agent-red",
+            "at": "player-supply-2",
+            "size": 5.4
+          },
+          {
+            "id": "a_b1",
+            "token": "agent-blue",
+            "at": "espionage",
+            "size": 5.4
+          },
+          {
+            "id": "a_y1",
+            "token": "agent-yellow",
+            "at": "heighliner",
+            "size": 5.4
+          },
+          {
+            "id": "tb1",
+            "token": "troop-cube-blue",
+            "at": "garrison-2",
+            "size": 4.0
+          },
+          {
+            "id": "inf_bf",
+            "token": "troop-cube-blue",
+            "at": "faction-fremen-up",
+            "size": 4.0
+          },
+          {
+            "id": "inf_re",
+            "token": "troop-cube-red",
+            "at": "faction-emperor-up",
+            "size": 4.0
+          },
+          {
+            "id": "spy_y",
+            "token": "spy-yellow",
+            "at": "spy-post-cities",
+            "size": 4.8
+          },
+          {
+            "id": "mk_dd",
+            "token": "spice-1",
+            "at": "deep-desert",
+            "size": 4.6
+          },
+          {
+            "id": "inf_bbg",
+            "token": "troop-cube-blue",
+            "at": "faction-bg-up",
+            "size": 4.0
+          },
+          {
+            "id": "spy_b",
+            "token": "spy-blue",
+            "at": "spy-post-hagga",
+            "size": 4.8
+          },
+          {
+            "id": "inf_yg",
+            "token": "troop-cube-yellow",
+            "at": "faction-guild-up",
+            "size": 4.0
+          },
+          {
+            "id": "ty_r2a",
+            "token": "troop-cube-yellow",
+            "at": "conflict-zone-2",
+            "size": 4.0
+          },
+          {
+            "id": "ty_r2b",
+            "token": "troop-cube-yellow",
+            "at": {
+              "anchor": "conflict-zone-2",
+              "dx": 3.2,
+              "dy": 0
+            },
+            "size": 4.0
+          },
+          {
+            "id": "tr_r2a",
+            "token": "troop-cube-red",
+            "at": "conflict-zone",
+            "size": 4.0
+          },
+          {
+            "id": "tr_r2b",
+            "token": "troop-cube-red",
+            "at": "conflict-zone-3",
+            "size": 4.0
+          },
+          {
+            "id": "a_b2",
+            "token": "agent-blue",
+            "at": "hagga-basin",
+            "size": 5.4
+          },
+          {
+            "id": "tb_r2a",
+            "token": "troop-cube-blue",
+            "at": {
+              "anchor": "conflict-zone",
+              "dx": 0,
+              "dy": 4.2
+            },
+            "size": 4.0
+          }
+        ],
+        "steps": [
+          {
+            "action": "remove",
+            "id": "spy_y",
+            "to": "bank",
+            "caption": "Rival sťahuje Špióna pre Infiltráciu...",
+            "duration": 750
+          },
+          {
+            "action": "move",
+            "id": "a_y2",
+            "token": "agent-yellow",
+            "from": "bank",
+            "to": {
+              "anchor": "arrakeen",
+              "dx": 4.2,
+              "dy": 1.5
+            },
+            "size": 5.4,
+            "badge": "Infiltrácia Arrakeenu!",
+            "duration": 950
+          },
+          {
+            "action": "highlight",
+            "at": "conflict-zone-2",
+            "badge": "Rival sila: 6!",
+            "duration": 850
+          }
+        ]
+      }
+    },
+    {
+      "id": "r2-t2-red",
+      "round": 2,
+      "phase": "Fáza 2 · Ťah Agenta",
+      "actor": "red",
+      "title": "Červený: Seek Allies (Trash) → Fremkit (+1 Vplyv Fremenov, +1 karta)",
+      "explanation": "Červený zahrá „Seek Allies“ (zničí ju — Trash) a pošle 2. Agenta na Fremkit. Získa +1 Vplyv u Fremenov a potiahne si ďalšiu kartu do ruky pre silnejšie Odhalenie!",
+      "ruleNote": "Pri ťahaní kariet na konci ťahu máš viac Persuasion a Mečov v nasledujúcom Ťahu Odhalenia.",
+      "featuredCards": [
+        "start-seek",
+        "loc-fremkit"
+      ],
+      "state": {
+        "round": 2,
+        "phase": "Fáza 2 · Ťahy hráčov (2. kolo)",
+        "firstPlayer": "blue",
+        "activeConflict": "conflict-2",
+        "conflictDeck": [],
+        "imperiumRow": [
+          "imp-sardaukar",
+          "imp-spymaster",
+          "imp-harvester",
+          "imp-maula",
+          "imp-bg-op"
+        ],
+        "imperiumDeck": [],
+        "intrigueDeck": [
+          "int-call",
+          "int-cunning",
+          "int-weakness"
+        ],
+        "houseHagalDeck": [],
+        "houseHagalDiscard": [
+          "Arrakeen (+1 vojak do Konfliktu)",
+          "Sardaukar (+1 Vplyv Cisár, +1 vojak) (obsadené → preskočené)",
+          "Place Spy (Pozorovací post) → Imperial Basin (+1 Korenie, +1 vojak)",
+          "Heighliner (+1 Vplyv Gilda, +2 vojaci)"
+        ],
+        "players": {
+          "red": {
+            "name": "Červený (Gurney)",
+            "leader": "leader-gurney",
+            "vp": 1,
+            "water": 0,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 2,
+            "conflict": 3,
+            "worms": 0,
+            "combatStrength": 6,
+            "agentsLeft": 0,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 1,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 1
+            },
+            "hand": [
+              "Dune, the Desert Planet",
+              "Convincing Argument",
+              "Dagger",
+              "Signet Ring",
+              "Dagger"
+            ],
+            "deck": [
+              "Convincing Argument",
+              "Diplomacy",
+              "Dune, the Desert Planet",
+              "Fedaykin Stilltent"
+            ],
+            "playArea": [
+              "Reconnaissance"
+            ],
+            "discard": [],
+            "intrigues": []
+          },
+          "blue": {
+            "name": "Modrý (Irulan)",
+            "leader": "leader-irulan",
+            "vp": 0,
+            "water": 0,
+            "solari": 0,
+            "spice": 3,
+            "garrison": 3,
+            "conflict": 2,
+            "worms": 0,
+            "combatStrength": 4,
+            "agentsLeft": 0,
+            "spiesOnBoard": 1,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 1,
+              "fremen": 1
+            },
+            "hand": [
+              "Convincing Argument",
+              "Dune, the Desert Planet",
+              "Dagger",
+              "Dune, the Desert Planet",
+              "Convincing Argument"
+            ],
+            "deck": [
+              "Reconnaissance",
+              "Signet Ring",
+              "Desert Survival",
+              "Reliable Informant"
+            ],
+            "playArea": [
+              "Diplomacy",
+              "Desert Survival"
+            ],
+            "discard": [],
+            "intrigues": []
+          },
+          "yellow": {
+            "name": "Rival (House Hagal)",
+            "leader": "leader-amber",
+            "vp": 0,
+            "water": 1,
+            "solari": 0,
+            "spice": 1,
+            "garrison": 1,
+            "conflict": 3,
+            "worms": 0,
+            "combatStrength": 6,
+            "agentsLeft": 0,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 1,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [],
+            "deck": [],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          }
+        }
+      },
+      "animation": {
+        "title": "Krok 18: Červený: Seek Allies (Trash) → Fremkit (+1 Vplyv Fremenov, +1 karta)",
+        "caption": "Červený zahrá „Seek Allies“ (zničí ju — Trash) a pošle 2. Agenta na Fremkit. Získa +1 Vplyv u Fremenov a potiahne si ďalšiu kartu do ruky pre silnejšie Odhalenie!",
+        "focus": {
+          "x": 20,
+          "y": 88,
+          "scale": 1.55
+        },
+        "initial": [
+          {
+            "id": "sw",
+            "token": "shield-wall",
+            "at": "shield-wall-pos",
+            "size": 6.2
+          },
+          {
+            "id": "fp",
+            "token": "first-player",
+            "at": {
+              "anchor": "first-player-pos",
+              "dx": 14,
+              "dy": 0
+            },
+            "size": 5.6
+          },
+          {
+            "id": "vp_r",
+            "token": "disc-red",
+            "at": "vp-track-up",
+            "size": 4.2
+          },
+          {
+            "id": "vp_b",
+            "token": "disc-blue",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -3.2
+            },
+            "size": 4.2
+          },
+          {
+            "id": "vp_y",
+            "token": "disc-yellow",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -6.4
+            },
+            "size": 4.2
+          },
+          {
+            "id": "a_r1",
+            "token": "agent-red",
+            "at": "arrakeen",
+            "size": 5.4
+          },
+          {
+            "id": "a_r2",
+            "token": "agent-red",
+            "at": "player-supply-2",
+            "size": 5.4
+          },
+          {
+            "id": "a_b1",
+            "token": "agent-blue",
+            "at": "espionage",
+            "size": 5.4
+          },
+          {
+            "id": "a_y1",
+            "token": "agent-yellow",
+            "at": "heighliner",
+            "size": 5.4
+          },
+          {
+            "id": "tb1",
+            "token": "troop-cube-blue",
+            "at": "garrison-2",
+            "size": 4.0
+          },
+          {
+            "id": "inf_bf",
+            "token": "troop-cube-blue",
+            "at": "faction-fremen-up",
+            "size": 4.0
+          },
+          {
+            "id": "inf_re",
+            "token": "troop-cube-red",
+            "at": "faction-emperor-up",
+            "size": 4.0
+          },
+          {
+            "id": "mk_dd",
+            "token": "spice-1",
+            "at": "deep-desert",
+            "size": 4.6
+          },
+          {
+            "id": "inf_bbg",
+            "token": "troop-cube-blue",
+            "at": "faction-bg-up",
+            "size": 4.0
+          },
+          {
+            "id": "spy_b",
+            "token": "spy-blue",
+            "at": "spy-post-hagga",
+            "size": 4.8
+          },
+          {
+            "id": "inf_yg",
+            "token": "troop-cube-yellow",
+            "at": "faction-guild-up",
+            "size": 4.0
+          },
+          {
+            "id": "ty_r2a",
+            "token": "troop-cube-yellow",
+            "at": "conflict-zone-2",
+            "size": 4.0
+          },
+          {
+            "id": "ty_r2b",
+            "token": "troop-cube-yellow",
+            "at": {
+              "anchor": "conflict-zone-2",
+              "dx": 3.2,
+              "dy": 0
+            },
+            "size": 4.0
+          },
+          {
+            "id": "tr_r2a",
+            "token": "troop-cube-red",
+            "at": "conflict-zone",
+            "size": 4.0
+          },
+          {
+            "id": "tr_r2b",
+            "token": "troop-cube-red",
+            "at": "conflict-zone-3",
+            "size": 4.0
+          },
+          {
+            "id": "a_b2",
+            "token": "agent-blue",
+            "at": "hagga-basin",
+            "size": 5.4
+          },
+          {
+            "id": "tb_r2a",
+            "token": "troop-cube-blue",
+            "at": {
+              "anchor": "conflict-zone",
+              "dx": 0,
+              "dy": 4.2
+            },
+            "size": 4.0
+          },
+          {
+            "id": "a_y2",
+            "token": "agent-yellow",
+            "at": {
+              "anchor": "arrakeen",
+              "dx": 4.2,
+              "dy": 1.5
+            },
+            "size": 5.4
+          }
+        ],
+        "steps": [
+          {
+            "action": "move",
+            "id": "a_r2",
+            "to": "fremkit",
+            "badge": "Fremkit (+1 karta)",
+            "duration": 950
+          },
+          {
+            "action": "spawn",
+            "id": "inf_rf",
+            "token": "troop-cube-red",
+            "at": "faction-fremen",
+            "size": 4.0,
+            "duration": 300
+          },
+          {
+            "action": "move",
+            "id": "inf_rf",
+            "to": "faction-fremen-up",
+            "badge": "+1 Vplyv Fremenov",
+            "duration": 800
+          }
+        ]
+      }
+    },
+    {
+      "id": "r2-reveal",
+      "round": 2,
+      "phase": "Fáza 2 · Odhalenie (2. kolo)",
+      "actor": "red",
+      "title": "Odhalenie v 2. kole: Nákup silných kariet a nastavenie sily (7 vs 6 vs 4)",
+      "explanation": "Modrý odhalí 4 Persuasion a kúpi „Smuggler's Harvester“ (4). Červený odhalí 3 Persuasion + 1 meč z Dagger (posúva svoju bojovú silu z 6 na 7!) a kúpi „Maula Pistol“ (2). Stav pred bojom: Červený 7 · Rival 6 · Modrý 4.",
+      "ruleNote": "Meč z karty Dagger v Ťahu Odhalenia rozhodol remízu 6:6 s Rivalom v prospech Červeného!",
+      "featuredCards": [
+        "imp-harvester",
+        "imp-maula"
+      ],
+      "state": {
+        "round": 2,
+        "phase": "Fáza 2 · Ťahy hráčov (2. kolo)",
+        "firstPlayer": "blue",
+        "activeConflict": "conflict-2",
+        "conflictDeck": [],
+        "imperiumRow": [
+          "imp-sardaukar",
+          "imp-spymaster",
+          "imp-bg-op"
+        ],
+        "imperiumDeck": [],
+        "intrigueDeck": [
+          "int-call",
+          "int-cunning",
+          "int-weakness"
+        ],
+        "houseHagalDeck": [],
+        "houseHagalDiscard": [
+          "Arrakeen (+1 vojak do Konfliktu)",
+          "Sardaukar (+1 Vplyv Cisár, +1 vojak) (obsadené → preskočené)",
+          "Place Spy (Pozorovací post) → Imperial Basin (+1 Korenie, +1 vojak)",
+          "Heighliner (+1 Vplyv Gilda, +2 vojaci)"
+        ],
+        "players": {
+          "red": {
+            "name": "Červený (Gurney)",
+            "leader": "leader-gurney",
+            "vp": 1,
+            "water": 0,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 2,
+            "conflict": 3,
+            "worms": 0,
+            "combatStrength": 7,
+            "agentsLeft": 0,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 1,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 1
+            },
+            "hand": [
+              "Dune, the Desert Planet",
+              "Convincing Argument",
+              "Dagger",
+              "Signet Ring",
+              "Dagger"
+            ],
+            "deck": [
+              "Convincing Argument",
+              "Diplomacy",
+              "Dune, the Desert Planet",
+              "Fedaykin Stilltent"
+            ],
+            "playArea": [
+              "Reconnaissance"
+            ],
+            "discard": [
+              "Maula Pistol"
+            ],
+            "intrigues": []
+          },
+          "blue": {
+            "name": "Modrý (Irulan)",
+            "leader": "leader-irulan",
+            "vp": 0,
+            "water": 0,
+            "solari": 0,
+            "spice": 3,
+            "garrison": 3,
+            "conflict": 2,
+            "worms": 0,
+            "combatStrength": 4,
+            "agentsLeft": 0,
+            "spiesOnBoard": 1,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 1,
+              "fremen": 1
+            },
+            "hand": [
+              "Convincing Argument",
+              "Dune, the Desert Planet",
+              "Dagger",
+              "Dune, the Desert Planet",
+              "Convincing Argument"
+            ],
+            "deck": [
+              "Reconnaissance",
+              "Signet Ring",
+              "Desert Survival",
+              "Reliable Informant"
+            ],
+            "playArea": [
+              "Diplomacy",
+              "Desert Survival"
+            ],
+            "discard": [
+              "Smuggler's Harvester"
+            ],
+            "intrigues": []
+          },
+          "yellow": {
+            "name": "Rival (House Hagal)",
+            "leader": "leader-amber",
+            "vp": 0,
+            "water": 1,
+            "solari": 0,
+            "spice": 1,
+            "garrison": 1,
+            "conflict": 3,
+            "worms": 0,
+            "combatStrength": 6,
+            "agentsLeft": 0,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 1,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [],
+            "deck": [],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          }
+        }
+      },
+      "animation": {
+        "title": "Krok 19: Odhalenie v 2. kole: Nákup silných kariet a nastavenie sily (7 vs 6 vs 4)",
+        "caption": "Modrý odhalí 4 Persuasion a kúpi „Smuggler's Harvester“ (4). Červený odhalí 3 Persuasion + 1 meč z Dagger (posúva svoju bojovú silu z 6 na 7!) a kúpi „Maula Pistol“ (2). Stav pred bojom: Červený 7 · Rival 6 · Modrý 4.",
+        "focus": {
+          "x": 62,
+          "y": 90,
+          "scale": 1.55
+        },
+        "initial": [
+          {
+            "id": "sw",
+            "token": "shield-wall",
+            "at": "shield-wall-pos",
+            "size": 6.2
+          },
+          {
+            "id": "fp",
+            "token": "first-player",
+            "at": {
+              "anchor": "first-player-pos",
+              "dx": 14,
+              "dy": 0
+            },
+            "size": 5.6
+          },
+          {
+            "id": "vp_r",
+            "token": "disc-red",
+            "at": "vp-track-up",
+            "size": 4.2
+          },
+          {
+            "id": "vp_b",
+            "token": "disc-blue",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -3.2
+            },
+            "size": 4.2
+          },
+          {
+            "id": "vp_y",
+            "token": "disc-yellow",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -6.4
+            },
+            "size": 4.2
+          },
+          {
+            "id": "a_r1",
+            "token": "agent-red",
+            "at": "arrakeen",
+            "size": 5.4
+          },
+          {
+            "id": "a_r2",
+            "token": "agent-red",
+            "at": "fremkit",
+            "size": 5.4
+          },
+          {
+            "id": "a_b1",
+            "token": "agent-blue",
+            "at": "espionage",
+            "size": 5.4
+          },
+          {
+            "id": "a_y1",
+            "token": "agent-yellow",
+            "at": "heighliner",
+            "size": 5.4
+          },
+          {
+            "id": "tb1",
+            "token": "troop-cube-blue",
+            "at": "garrison-2",
+            "size": 4.0
+          },
+          {
+            "id": "inf_bf",
+            "token": "troop-cube-blue",
+            "at": "faction-fremen-up",
+            "size": 4.0
+          },
+          {
+            "id": "inf_re",
+            "token": "troop-cube-red",
+            "at": "faction-emperor-up",
+            "size": 4.0
+          },
+          {
+            "id": "mk_dd",
+            "token": "spice-1",
+            "at": "deep-desert",
+            "size": 4.6
+          },
+          {
+            "id": "inf_bbg",
+            "token": "troop-cube-blue",
+            "at": "faction-bg-up",
+            "size": 4.0
+          },
+          {
+            "id": "spy_b",
+            "token": "spy-blue",
+            "at": "spy-post-hagga",
+            "size": 4.8
+          },
+          {
+            "id": "inf_yg",
+            "token": "troop-cube-yellow",
+            "at": "faction-guild-up",
+            "size": 4.0
+          },
+          {
+            "id": "ty_r2a",
+            "token": "troop-cube-yellow",
+            "at": "conflict-zone-2",
+            "size": 4.0
+          },
+          {
+            "id": "ty_r2b",
+            "token": "troop-cube-yellow",
+            "at": {
+              "anchor": "conflict-zone-2",
+              "dx": 3.2,
+              "dy": 0
+            },
+            "size": 4.0
+          },
+          {
+            "id": "tr_r2a",
+            "token": "troop-cube-red",
+            "at": "conflict-zone",
+            "size": 4.0
+          },
+          {
+            "id": "tr_r2b",
+            "token": "troop-cube-red",
+            "at": "conflict-zone-3",
+            "size": 4.0
+          },
+          {
+            "id": "a_b2",
+            "token": "agent-blue",
+            "at": "hagga-basin",
+            "size": 5.4
+          },
+          {
+            "id": "tb_r2a",
+            "token": "troop-cube-blue",
+            "at": {
+              "anchor": "conflict-zone",
+              "dx": 0,
+              "dy": 4.2
+            },
+            "size": 4.0
+          },
+          {
+            "id": "a_y2",
+            "token": "agent-yellow",
+            "at": {
+              "anchor": "arrakeen",
+              "dx": 4.2,
+              "dy": 1.5
+            },
+            "size": 5.4
+          },
+          {
+            "id": "inf_rf",
+            "token": "troop-cube-red",
+            "at": "faction-fremen-up",
+            "size": 4.0
+          }
+        ],
+        "steps": [
+          {
+            "action": "spawn",
+            "id": "cm_b2",
+            "token": "combat-marker-blue",
+            "at": "combat-track",
+            "size": 4.6,
+            "badge": "Modrý: 4",
+            "duration": 550
+          },
+          {
+            "action": "spawn",
+            "id": "cm_y2",
+            "token": "combat-marker-yellow",
+            "at": {
+              "anchor": "combat-track",
+              "dx": 9,
+              "dy": 0
+            },
+            "size": 4.6,
+            "badge": "Rival: 6",
+            "duration": 550
+          },
+          {
+            "action": "spawn",
+            "id": "cm_r2",
+            "token": "combat-marker-red",
+            "at": "combat-track",
+            "size": 4.6,
+            "duration": 300
+          },
+          {
+            "action": "move",
+            "id": "cm_r2",
+            "to": "combat-track-high",
+            "badge": "Červený: 7 (víťazí!)",
+            "duration": 950
+          }
+        ]
+      }
+    },
+    {
+      "id": "r2-p3",
+      "round": 2,
+      "phase": "Fáza 3 · Konflikt II",
+      "actor": "red",
+      "title": "Vyhodnotenie Siege Of Arrakeen: Červený berie 2. bod ★ a Kontrolu Arrakeenu!",
+      "explanation": "Červený (7) vyhráva 2. Konflikt: získa +1★ (spolu 2★) a položí svoj Žetón kontroly na vlajku Arrakeenu (odteraz dostane +1 Solari vždy, keď niekto navštívi Arrakeen!). Rival (6) berie 2. miesto (2 Solari) a Modrý (4) berie 3. miesto (+1 Korenie).",
+      "ruleNote": "V 3 hráčoch (2 hráči + Rival) sa pri Konflikte II rozdeľujú všetky 3 odmeny (1., 2. aj 3. miesto).",
+      "featuredCards": [
+        "conflict-2",
+        "int-call"
+      ],
+      "state": {
+        "round": 2,
+        "phase": "Fáza 3 · Konflikt II",
+        "firstPlayer": "blue",
+        "activeConflict": "conflict-2",
+        "conflictDeck": [],
+        "imperiumRow": [
+          "imp-sardaukar",
+          "imp-spymaster",
+          "imp-bg-op"
+        ],
+        "imperiumDeck": [],
+        "intrigueDeck": [
+          "int-call",
+          "int-cunning",
+          "int-weakness"
+        ],
+        "houseHagalDeck": [],
+        "houseHagalDiscard": [
+          "Arrakeen (+1 vojak do Konfliktu)",
+          "Sardaukar (+1 Vplyv Cisár, +1 vojak) (obsadené → preskočené)",
+          "Place Spy (Pozorovací post) → Imperial Basin (+1 Korenie, +1 vojak)",
+          "Heighliner (+1 Vplyv Gilda, +2 vojaci)"
+        ],
+        "players": {
+          "red": {
+            "name": "Červený (Gurney)",
+            "leader": "leader-gurney",
+            "vp": 2,
+            "water": 0,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 2,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 0,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 1,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 1
+            },
+            "hand": [
+              "Dune, the Desert Planet",
+              "Convincing Argument",
+              "Dagger",
+              "Signet Ring",
+              "Dagger"
+            ],
+            "deck": [
+              "Convincing Argument",
+              "Diplomacy",
+              "Dune, the Desert Planet",
+              "Fedaykin Stilltent"
+            ],
+            "playArea": [
+              "Reconnaissance"
+            ],
+            "discard": [
+              "Maula Pistol"
+            ],
+            "intrigues": []
+          },
+          "blue": {
+            "name": "Modrý (Irulan)",
+            "leader": "leader-irulan",
+            "vp": 0,
+            "water": 0,
+            "solari": 0,
+            "spice": 4,
+            "garrison": 3,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 0,
+            "spiesOnBoard": 1,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 1,
+              "fremen": 1
+            },
+            "hand": [
+              "Convincing Argument",
+              "Dune, the Desert Planet",
+              "Dagger",
+              "Dune, the Desert Planet",
+              "Convincing Argument"
+            ],
+            "deck": [
+              "Reconnaissance",
+              "Signet Ring",
+              "Desert Survival",
+              "Reliable Informant"
+            ],
+            "playArea": [
+              "Diplomacy",
+              "Desert Survival"
+            ],
+            "discard": [
+              "Smuggler's Harvester"
+            ],
+            "intrigues": []
+          },
+          "yellow": {
+            "name": "Rival (House Hagal)",
+            "leader": "leader-amber",
+            "vp": 0,
+            "water": 1,
+            "solari": 2,
+            "spice": 1,
+            "garrison": 1,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 0,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 1,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [],
+            "deck": [],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          }
+        }
+      },
+      "animation": {
+        "title": "Krok 20: Vyhodnotenie Siege Of Arrakeen: Červený berie 2. bod ★ a Kontrolu Arrakeenu!",
+        "caption": "Červený (7) vyhráva 2. Konflikt: získa +1★ (spolu 2★) a položí svoj Žetón kontroly na vlajku Arrakeenu (odteraz dostane +1 Solari vždy, keď niekto navštívi Arrakeen!). Rival (6) berie 2. miesto (2 Solari) a Modrý (4) berie 3. miesto (+1 Korenie).",
+        "focus": null,
+        "initial": [
+          {
+            "id": "sw",
+            "token": "shield-wall",
+            "at": "shield-wall-pos",
+            "size": 6.2
+          },
+          {
+            "id": "fp",
+            "token": "first-player",
+            "at": {
+              "anchor": "first-player-pos",
+              "dx": 14,
+              "dy": 0
+            },
+            "size": 5.6
+          },
+          {
+            "id": "vp_r",
+            "token": "disc-red",
+            "at": "vp-track-up",
+            "size": 4.2
+          },
+          {
+            "id": "vp_b",
+            "token": "disc-blue",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -3.2
+            },
+            "size": 4.2
+          },
+          {
+            "id": "vp_y",
+            "token": "disc-yellow",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -6.4
+            },
+            "size": 4.2
+          },
+          {
+            "id": "a_r1",
+            "token": "agent-red",
+            "at": "arrakeen",
+            "size": 5.4
+          },
+          {
+            "id": "a_r2",
+            "token": "agent-red",
+            "at": "fremkit",
+            "size": 5.4
+          },
+          {
+            "id": "a_b1",
+            "token": "agent-blue",
+            "at": "espionage",
+            "size": 5.4
+          },
+          {
+            "id": "a_y1",
+            "token": "agent-yellow",
+            "at": "heighliner",
+            "size": 5.4
+          },
+          {
+            "id": "tb1",
+            "token": "troop-cube-blue",
+            "at": "garrison-2",
+            "size": 4.0
+          },
+          {
+            "id": "inf_bf",
+            "token": "troop-cube-blue",
+            "at": "faction-fremen-up",
+            "size": 4.0
+          },
+          {
+            "id": "inf_re",
+            "token": "troop-cube-red",
+            "at": "faction-emperor-up",
+            "size": 4.0
+          },
+          {
+            "id": "mk_dd",
+            "token": "spice-1",
+            "at": "deep-desert",
+            "size": 4.6
+          },
+          {
+            "id": "inf_bbg",
+            "token": "troop-cube-blue",
+            "at": "faction-bg-up",
+            "size": 4.0
+          },
+          {
+            "id": "spy_b",
+            "token": "spy-blue",
+            "at": "spy-post-hagga",
+            "size": 4.8
+          },
+          {
+            "id": "inf_yg",
+            "token": "troop-cube-yellow",
+            "at": "faction-guild-up",
+            "size": 4.0
+          },
+          {
+            "id": "ty_r2a",
+            "token": "troop-cube-yellow",
+            "at": "conflict-zone-2",
+            "size": 4.0
+          },
+          {
+            "id": "ty_r2b",
+            "token": "troop-cube-yellow",
+            "at": {
+              "anchor": "conflict-zone-2",
+              "dx": 3.2,
+              "dy": 0
+            },
+            "size": 4.0
+          },
+          {
+            "id": "tr_r2a",
+            "token": "troop-cube-red",
+            "at": "conflict-zone",
+            "size": 4.0
+          },
+          {
+            "id": "tr_r2b",
+            "token": "troop-cube-red",
+            "at": "conflict-zone-3",
+            "size": 4.0
+          },
+          {
+            "id": "a_b2",
+            "token": "agent-blue",
+            "at": "hagga-basin",
+            "size": 5.4
+          },
+          {
+            "id": "tb_r2a",
+            "token": "troop-cube-blue",
+            "at": {
+              "anchor": "conflict-zone",
+              "dx": 0,
+              "dy": 4.2
+            },
+            "size": 4.0
+          },
+          {
+            "id": "a_y2",
+            "token": "agent-yellow",
+            "at": {
+              "anchor": "arrakeen",
+              "dx": 4.2,
+              "dy": 1.5
+            },
+            "size": 5.4
+          },
+          {
+            "id": "inf_rf",
+            "token": "troop-cube-red",
+            "at": "faction-fremen-up",
+            "size": 4.0
+          },
+          {
+            "id": "cm_r2",
+            "token": "combat-marker-red",
+            "at": "combat-track-high",
+            "size": 4.6
+          },
+          {
+            "id": "cm_y2",
+            "token": "combat-marker-yellow",
+            "at": {
+              "anchor": "combat-track",
+              "dx": 9,
+              "dy": 0
+            },
+            "size": 4.6
+          },
+          {
+            "id": "cm_b2",
+            "token": "combat-marker-blue",
+            "at": "combat-track",
+            "size": 4.6
+          }
+        ],
+        "steps": [
+          {
+            "action": "move",
+            "id": "vp_r",
+            "to": {
+              "anchor": "vp-track-up",
+              "dx": 0,
+              "dy": -8
+            },
+            "badge": "Červený: 2 ★!",
+            "duration": 900
+          },
+          {
+            "action": "move",
+            "id": "ctrl_arr",
+            "token": "control-marker-red",
+            "from": "player-supply",
+            "to": {
+              "anchor": "arrakeen",
+              "dx": -4.2,
+              "dy": -3.2
+            },
+            "size": 4.6,
+            "badge": "Kontrola Arrakeenu!",
+            "duration": 950
+          },
+          {
+            "action": "remove",
+            "id": "tr_r2a",
+            "to": "player-supply",
+            "duration": 400
+          },
+          {
+            "action": "remove",
+            "id": "tr_r2b",
+            "to": "player-supply",
+            "duration": 400
+          },
+          {
+            "action": "remove",
+            "id": "tb_r2a",
+            "to": "player-supply-2",
+            "duration": 400
+          },
+          {
+            "action": "remove",
+            "id": "ty_r2a",
+            "to": "bank",
+            "duration": 400
+          },
+          {
+            "action": "remove",
+            "id": "ty_r2b",
+            "to": "bank",
+            "duration": 400
+          },
+          {
+            "action": "remove",
+            "id": "cm_r2",
+            "duration": 300
+          },
+          {
+            "action": "remove",
+            "id": "cm_y2",
+            "duration": 300
+          },
+          {
+            "action": "remove",
+            "id": "cm_b2",
+            "duration": 300
+          }
+        ]
+      }
+    },
+    {
+      "id": "r2-end",
+      "round": 2,
+      "phase": "Fáza 4 & 5 · Koniec 2. kola",
+      "actor": "setup",
+      "title": "Koniec 2. kola: Bonusové korenie, Recall a zhrnutie stavu hry",
+      "explanation": "Fáza 4: Prázdny Imperial Basin (+1 Korenie) a Deep Desert (už má 2 bonusové Korenia!). Fáza 5: Všetci Agenti sa vrátia domov, Žetón 1. hráča prechádza na Rivala. Po 2 kolách vedie Červený 2★ (kontrola Arrakeenu), Modrý má 3 Korenia, Špióna a silný deck (Harvester, Desert Survival, Informant) a Rival má 1 Vodu a 2 Solari!",
+      "ruleNote": "Gratulujeme! Práve si videl kompletné 2 kolá vrátane deck-buildingu, Trashovania, Špióna, Infiltrácie, House Hagal Rivala aj Kontroly miesta.",
+      "featuredCards": [
+        "leader-gurney",
+        "leader-irulan",
+        "leader-amber"
+      ],
+      "state": {
+        "round": 2,
+        "phase": "Fáza 4 & 5 · Koniec 2. kola",
+        "firstPlayer": "yellow",
+        "activeConflict": "conflict-2",
+        "conflictDeck": [],
+        "imperiumRow": [
+          "imp-sardaukar",
+          "imp-spymaster",
+          "imp-bg-op"
+        ],
+        "imperiumDeck": [],
+        "intrigueDeck": [
+          "int-call",
+          "int-cunning",
+          "int-weakness"
+        ],
+        "houseHagalDeck": [],
+        "houseHagalDiscard": [
+          "Arrakeen (+1 vojak do Konfliktu)",
+          "Sardaukar (+1 Vplyv Cisár, +1 vojak) (obsadené → preskočené)",
+          "Place Spy (Pozorovací post) → Imperial Basin (+1 Korenie, +1 vojak)",
+          "Heighliner (+1 Vplyv Gilda, +2 vojaci)"
+        ],
+        "players": {
+          "red": {
+            "name": "Červený (Gurney)",
+            "leader": "leader-gurney",
+            "vp": 2,
+            "water": 0,
+            "solari": 0,
+            "spice": 0,
+            "garrison": 2,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 2,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 1,
+              "guild": 0,
+              "bg": 0,
+              "fremen": 1
+            },
+            "hand": [],
+            "deck": [
+              "Convincing Argument",
+              "Diplomacy",
+              "Dune, the Desert Planet",
+              "Fedaykin Stilltent"
+            ],
+            "playArea": [],
+            "discard": [
+              "Maula Pistol",
+              "Reconnaissance",
+              "Dune, the Desert Planet",
+              "Convincing Argument",
+              "Dagger",
+              "Signet Ring",
+              "Dagger"
+            ],
+            "intrigues": []
+          },
+          "blue": {
+            "name": "Modrý (Irulan)",
+            "leader": "leader-irulan",
+            "vp": 0,
+            "water": 0,
+            "solari": 0,
+            "spice": 4,
+            "garrison": 3,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 2,
+            "spiesOnBoard": 1,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 0,
+              "bg": 1,
+              "fremen": 1
+            },
+            "hand": [],
+            "deck": [
+              "Reconnaissance",
+              "Signet Ring",
+              "Desert Survival",
+              "Reliable Informant"
+            ],
+            "playArea": [],
+            "discard": [
+              "Smuggler's Harvester",
+              "Diplomacy",
+              "Desert Survival",
+              "Convincing Argument",
+              "Dune, the Desert Planet",
+              "Dagger",
+              "Dune, the Desert Planet",
+              "Convincing Argument"
+            ],
+            "intrigues": []
+          },
+          "yellow": {
+            "name": "Rival (House Hagal)",
+            "leader": "leader-amber",
+            "vp": 0,
+            "water": 1,
+            "solari": 2,
+            "spice": 1,
+            "garrison": 1,
+            "conflict": 0,
+            "worms": 0,
+            "combatStrength": 0,
+            "agentsLeft": 2,
+            "spiesOnBoard": 0,
+            "makerHook": false,
+            "influence": {
+              "emperor": 0,
+              "guild": 1,
+              "bg": 0,
+              "fremen": 0
+            },
+            "hand": [],
+            "deck": [],
+            "playArea": [],
+            "discard": [],
+            "intrigues": []
+          }
+        }
+      },
+      "animation": {
+        "title": "Krok 21: Koniec 2. kola: Bonusové korenie, Recall a zhrnutie stavu hry",
+        "caption": "Fáza 4: Prázdny Imperial Basin (+1 Korenie) a Deep Desert (už má 2 bonusové Korenia!). Fáza 5: Všetci Agenti sa vrátia domov, Žetón 1. hráča prechádza na Rivala. Po 2 kolách vedie Červený 2★ (kontrola Arrakeenu), Modrý má 3 Korenia, Špióna a silný deck (Harvester, Desert Survival, Informant) a Rival má 1 Vodu a 2 Solari!",
+        "focus": null,
+        "initial": [
+          {
+            "id": "sw",
+            "token": "shield-wall",
+            "at": "shield-wall-pos",
+            "size": 6.2
+          },
+          {
+            "id": "fp",
+            "token": "first-player",
+            "at": {
+              "anchor": "first-player-pos",
+              "dx": 14,
+              "dy": 0
+            },
+            "size": 5.6
+          },
+          {
+            "id": "vp_r",
+            "token": "disc-red",
+            "at": {
+              "anchor": "vp-track-up",
+              "dx": 0,
+              "dy": -8
+            },
+            "size": 4.2
+          },
+          {
+            "id": "vp_b",
+            "token": "disc-blue",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -3.2
+            },
+            "size": 4.2
+          },
+          {
+            "id": "vp_y",
+            "token": "disc-yellow",
+            "at": {
+              "anchor": "vp-track",
+              "dx": 0,
+              "dy": -6.4
+            },
+            "size": 4.2
+          },
+          {
+            "id": "a_r1",
+            "token": "agent-red",
+            "at": "arrakeen",
+            "size": 5.4
+          },
+          {
+            "id": "a_r2",
+            "token": "agent-red",
+            "at": "fremkit",
+            "size": 5.4
+          },
+          {
+            "id": "a_b1",
+            "token": "agent-blue",
+            "at": "espionage",
+            "size": 5.4
+          },
+          {
+            "id": "a_y1",
+            "token": "agent-yellow",
+            "at": "heighliner",
+            "size": 5.4
+          },
+          {
+            "id": "tb1",
+            "token": "troop-cube-blue",
+            "at": "garrison-2",
+            "size": 4.0
+          },
+          {
+            "id": "inf_bf",
+            "token": "troop-cube-blue",
+            "at": "faction-fremen-up",
+            "size": 4.0
+          },
+          {
+            "id": "inf_re",
+            "token": "troop-cube-red",
+            "at": "faction-emperor-up",
+            "size": 4.0
+          },
+          {
+            "id": "mk_dd",
+            "token": "spice-1",
+            "at": "deep-desert",
+            "size": 4.6
+          },
+          {
+            "id": "inf_bbg",
+            "token": "troop-cube-blue",
+            "at": "faction-bg-up",
+            "size": 4.0
+          },
+          {
+            "id": "spy_b",
+            "token": "spy-blue",
+            "at": "spy-post-hagga",
+            "size": 4.8
+          },
+          {
+            "id": "inf_yg",
+            "token": "troop-cube-yellow",
+            "at": "faction-guild-up",
+            "size": 4.0
+          },
+          {
+            "id": "a_b2",
+            "token": "agent-blue",
+            "at": "hagga-basin",
+            "size": 5.4
+          },
+          {
+            "id": "a_y2",
+            "token": "agent-yellow",
+            "at": {
+              "anchor": "arrakeen",
+              "dx": 4.2,
+              "dy": 1.5
+            },
+            "size": 5.4
+          },
+          {
+            "id": "inf_rf",
+            "token": "troop-cube-red",
+            "at": "faction-fremen-up",
+            "size": 4.0
+          },
+          {
+            "id": "ctrl_arr",
+            "token": "control-marker-red",
+            "at": {
+              "anchor": "arrakeen",
+              "dx": -4.2,
+              "dy": -3.2
+            },
+            "size": 4.6
+          }
+        ],
+        "steps": [
+          {
+            "action": "spawn",
+            "id": "mk_ib",
+            "token": "spice-1",
+            "at": "imperial-basin",
+            "size": 4.6,
+            "badge": "+1 Korenie",
+            "duration": 700
+          },
+          {
+            "action": "highlight",
+            "at": "deep-desert",
+            "badge": "Deep Desert: 2 bonus Korenia!",
+            "duration": 750
+          },
+          {
+            "action": "move",
+            "id": "a_r1",
+            "to": "player-supply",
+            "duration": 600
+          },
+          {
+            "action": "move",
+            "id": "a_r2",
+            "to": "player-supply-2",
+            "duration": 550
+          },
+          {
+            "action": "move",
+            "id": "a_b1",
+            "to": {
+              "anchor": "player-supply",
+              "dx": 14,
+              "dy": 0
+            },
+            "duration": 550
+          },
+          {
+            "action": "remove",
+            "id": "a_b2",
+            "to": "player-supply-2",
+            "duration": 450
+          },
+          {
+            "action": "move",
+            "id": "a_y1",
+            "to": "bank",
+            "duration": 550
+          },
+          {
+            "action": "remove",
+            "id": "a_y2",
+            "to": "bank",
+            "duration": 450
+          },
+          {
+            "action": "move",
+            "id": "fp",
+            "to": "bank",
+            "badge": "3. kolo začína Rival!",
+            "duration": 850
+          }
+        ]
+      }
+    }
+  ]
+}

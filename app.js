@@ -719,12 +719,28 @@ function getWtState() {
 }
 
 let activeWalkthroughAnimator = null;
+let activeSimulationPlayer = null;
 let wtFullTourMode = false;
+let wtSim2RoundMode = false;
+let cachedDune2RoundSim = null;
+
+function openDirectLightbox(src, title, caption) {
+  document.getElementById("lightboxTitle").textContent = title || "";
+  document.getElementById("lightboxCaption").textContent = caption || "";
+  const el = document.getElementById("lightboxImg");
+  el.src = src;
+  el.alt = title || "";
+  document.getElementById("imageLightbox").classList.remove("hidden");
+}
 
 function renderWalkthrough() {
   if (activeWalkthroughAnimator) {
     activeWalkthroughAnimator.destroy();
     activeWalkthroughAnimator = null;
+  }
+  if (activeSimulationPlayer) {
+    activeSimulationPlayer.destroy();
+    activeSimulationPlayer = null;
   }
   const root = document.getElementById("walkthroughRoot");
   const wt = currentGame.walkthrough;
@@ -734,7 +750,9 @@ function renderWalkthrough() {
   }
 
   const hasFullTour = Boolean(wt.fullRoundAnimation && window.TutorialAnimator && currentGame.boardMap);
+  const hasSim2Round = Boolean(currentGame.id === "dune-imperium-uprising" && window.SimulationPlayer && window.TutorialAnimator);
   if (!hasFullTour) wtFullTourMode = false;
+  if (!hasSim2Round) wtSim2RoundMode = false;
 
   const st = getWtState();
   const node = wt.nodes[st.current] || wt.nodes[wt.startNode];
@@ -742,6 +760,7 @@ function renderWalkthrough() {
   const hasImg = node.image && getImageObj(node.image);
   const hasAnim = Boolean(node.animation && window.TutorialAnimator && currentGame.boardMap);
   const hasVisual = hasAnim || hasImg;
+  const inSubMode = wtFullTourMode || wtSim2RoundMode;
 
   root.innerHTML = `
     <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
@@ -752,12 +771,13 @@ function renderWalkthrough() {
           <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(localizeText(wt.subtitle))}</p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
+          ${hasSim2Round ? `<button id="wtSim2RoundBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border transition cursor-pointer ${wtSim2RoundMode ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--success)]/15 text-[var(--success)] border-[var(--success)]/45 hover:bg-[var(--success)] hover:text-black'}">${wtSim2RoundMode ? '← Späť na sprievodcu' : '🎲 Simulácia 2 kôl (2P + Rival)'}</button>` : ""}
           ${hasFullTour ? `<button id="wtFullTourBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border transition cursor-pointer ${wtFullTourMode ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--primary)]/15 text-[var(--primary)] border-[var(--primary)]/40 hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)]'}">${wtFullTourMode ? '← Späť na kroky' : '▶ Celé 1. kolo (Animácia)'}</button>` : ""}
-          ${!wtFullTourMode && st.history.length > 0 ? `<button id="wtBackBtn" type="button" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer">${escapeHtml(t("back"))}</button>` : ""}
-          ${!wtFullTourMode ? `<button id="wtRestartBtn" type="button" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer">${escapeHtml(t("restart"))}</button>` : ""}
+          ${!inSubMode && st.history.length > 0 ? `<button id="wtBackBtn" type="button" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer">${escapeHtml(t("back"))}</button>` : ""}
+          ${!inSubMode ? `<button id="wtRestartBtn" type="button" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer">${escapeHtml(t("restart"))}</button>` : ""}
         </div>
       </div>
-      ${!wtFullTourMode ? `
+      ${!inSubMode ? `
       <div class="flex items-center gap-3">
         <div class="flex-1 h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
           <div class="h-full bg-[var(--primary)] transition-all duration-300" style="width: ${pct}%"></div>
@@ -767,7 +787,11 @@ function renderWalkthrough() {
       ` : ""}
     </div>
 
-    ${wtFullTourMode ? `
+    ${wtSim2RoundMode ? `
+      <div id="wtSim2RoundRoot" class="space-y-4">
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-6 text-center text-sm text-[var(--muted-foreground)]">Načítavam simuláciu 2 kôl (2 hráči + 1 Rival)…</div>
+      </div>
+    ` : (wtFullTourMode ? `
       <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3 fade-slide">
         <div id="wtFullTourAnimatorRoot"></div>
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] pt-1">
@@ -813,15 +837,58 @@ function renderWalkthrough() {
         </div>
       </div>
     </div>
-    `}
+    `)}
   `;
+
+  const sim2Btn = root.querySelector("#wtSim2RoundBtn");
+  if (sim2Btn) {
+    sim2Btn.addEventListener("click", () => {
+      wtSim2RoundMode = !wtSim2RoundMode;
+      if (wtSim2RoundMode) wtFullTourMode = false;
+      renderWalkthrough();
+    });
+  }
 
   const fullTourBtn = root.querySelector("#wtFullTourBtn");
   if (fullTourBtn) {
     fullTourBtn.addEventListener("click", () => {
       wtFullTourMode = !wtFullTourMode;
+      if (wtFullTourMode) wtSim2RoundMode = false;
       renderWalkthrough();
     });
+  }
+
+  if (wtSim2RoundMode) {
+    const simRoot = root.querySelector("#wtSim2RoundRoot");
+    const mountSim = (simData) => {
+      if (!wtSim2RoundMode || !simRoot) return;
+      activeSimulationPlayer = window.SimulationPlayer.mount(simRoot, {
+        game: currentGame,
+        lang: currentLang,
+        simData,
+        localizeFn: localizeText,
+        openLightboxFn: openDirectLightbox
+      });
+    };
+    if (cachedDune2RoundSim) {
+      mountSim(cachedDune2RoundSim);
+    } else {
+      fetch("./data/dune-2round-simulation.json?v=1")
+        .then((r) => {
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          return r.json();
+        })
+        .then((simData) => {
+          cachedDune2RoundSim = simData;
+          mountSim(simData);
+        })
+        .catch((err) => {
+          if (simRoot) {
+            simRoot.innerHTML = `<div class="rounded-xl bg-[var(--error)]/15 border border-[var(--error)] p-4 text-sm">Nepodarilo sa načítať simuláciu (${escapeHtml(err.message)}).</div>`;
+          }
+        });
+    }
+    return;
   }
 
   if (wtFullTourMode) {
